@@ -1,0 +1,231 @@
+/* Film files: one calm disclosure list, with the most relevant section open.
+   This sheet is scoped to the dossier, never the award or snubs page itself. */
+#film-file-dialog { --file-gutter: clamp(16px,2.2vw,26px); }
+#film-file-dialog .film-file-header { padding: 15px var(--file-gutter); }
+/* The title receives programmatic focus for dialogue announcements; only
+   the actual interactive controls need a visible keyboard focus ring. */
+#film-file-title:focus { outline: none; }
+#film-file-content { scrollbar-width: thin; scrollbar-color: var(--surface-border) transparent; }
+#film-file-dialog .film-file-meta { padding: 18px var(--file-gutter) 20px; }
+#film-file-dialog .film-file-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 var(--file-gutter) 23px;
+}
+#film-file-dialog .film-file-section { min-width: 0; }
+#film-file-dialog .film-file-section h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font: 600 .92rem/1.35 var(--body);
+  letter-spacing: -.01em;
+  margin: 0 0 7px;
+  color: var(--text);
+}
+#film-file-dialog .film-file-section h3 > span {
+  margin: 0;
+  font: 500 .76rem/1.3 var(--body);
+  color: var(--paper-accent);
+  font-variant-numeric: tabular-nums;
+}
+#film-file-dialog .film-file-section ul { padding: 0; margin: 0; list-style: none; }
+#film-file-dialog .file-dossier-group {
+  min-width: 0;
+  border-top: 1px solid var(--hairline);
+  margin: 0;
+  padding: 0;
+}
+#film-file-dialog .file-group-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+  min-height: 41px;
+  padding: 10px 0;
+  color: var(--text-subtle);
+  font: 600 .91rem/1.4 var(--body);
+  cursor: pointer;
+  border-radius: 2px;
+}
+#film-file-dialog .file-group-summary::-webkit-details-marker { display: none; }
+.file-group-heading { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; }
+.file-group-label { overflow-wrap: anywhere; }
+.file-group-count { color: var(--muted); font: 500 .76rem/1.3 var(--body); font-variant-numeric: tabular-nums; }
+#film-file-dialog .file-dossier-group[open] > .file-group-summary { color: var(--text); }
+#film-file-dialog .file-dossier-group[open] > .file-group-summary .file-group-count { color: var(--paper-accent); }
+#film-file-dialog .file-group-summary:hover { color: var(--paper-accent); }
+.file-group-summary > svg { flex: none; color: var(--muted); transition: transform .15s; }
+.file-dossier-group[open] > .file-group-summary > svg { transform: rotate(180deg); }
+#film-file-dialog .file-dossier-group:not([open]) > .file-dossier-content { display: none; }
+.file-dossier-content { padding: 1px 0 13px; min-width: 0; }
+#film-file-dialog .film-award-row {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  display: block;
+  padding: 5px 0;
+  min-height: 29px;
+  border-radius: 2px;
+  text-align: start;
+}
+.file-award-copy { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 3px clamp(18px,3vw,38px); align-items: baseline; min-width: 0; }
+.file-award-copy > strong:only-child { grid-column: 1 / -1; }
+#film-file-dialog .film-award-row strong,
+#film-file-dialog .file-snub-name {
+  display: block;
+  font: 500 .92rem/1.38 var(--body);
+  color: var(--text);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+#film-file-dialog .film-award-row small {
+  display: block;
+  font: 400 .81rem/1.42 var(--body);
+  color: var(--muted);
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+#film-file-dialog .film-award-row:hover strong { color: var(--paper-accent); text-decoration-color: var(--surface-border); }
+
+/* One entry per won award. Keep the original film frames, and use
+   small, consistent captions instead of a second list of the awards. */
+#film-file-dialog .file-won-list {
+  list-style: none;
+  margin: 0;
+  padding: 5px 0 7px;
+  display: grid;
+  gap: 15px 16px;
+}
+#film-file-dialog .file-won-list > li { min-width: 0; margin: 0; padding: 0; }
+#film-file-dialog .file-won-list[data-layout="grid"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#film-file-dialog .file-won-award {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  min-height: 38px;
+  border-radius: 3px;
+  text-decoration: none;
+  color: var(--text);
+}
+#film-file-dialog .file-award-image {
+  display: block;
+  overflow: hidden;
+  min-width: 0;
+  aspect-ratio: 2.15;
+  background: var(--deep);
+  border-radius: 3px;
+}
+#film-file-dialog .file-award-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--file-focal,center) center;
+}
+#film-file-dialog .file-won-copy { display: block; min-width: 0; }
+#film-file-dialog .file-won-copy strong,
+#film-file-dialog .file-won-copy small { display: block; overflow-wrap: anywhere; text-wrap: pretty; }
+#film-file-dialog .file-won-copy strong { font: 500 .9rem/1.35 var(--body); color: var(--text); }
+#film-file-dialog .file-won-copy small { margin-top: 2px; font: 400 .8rem/1.4 var(--body); color: var(--muted); }
+#film-file-dialog .file-won-list[data-layout="rows"] { gap: 10px; }
+#film-file-dialog .file-won-list[data-layout="rows"] .file-won-award { align-items: center; }
+#film-file-dialog .file-won-list[data-layout="rows"] .file-won-award.has-file-frame {
+  grid-template-columns: clamp(104px,17vw,154px) minmax(0,1fr);
+  gap: 12px;
+}
+#film-file-dialog .film-award-row.has-file-frame {
+  display: grid;
+  grid-template-columns: clamp(94px,14vw,112px) minmax(0,1fr);
+  gap: 12px;
+  align-items: center;
+}
+#film-file-dialog .film-award-row.has-file-frame .file-award-copy { display: block; }
+#film-file-dialog .film-award-row.has-file-frame .file-award-copy small { margin-top: 2px; }
+#film-file-dialog .file-won-award:focus-visible { outline: 2px solid var(--paper-accent); outline-offset: 3px; }
+/* Independent award and person links, without nesting interactive controls. */
+.file-has-credit { position:relative; }
+.file-has-credit .file-award-target::after { content:""; position:absolute; inset:0; }
+.file-has-credit .person-link { position:relative; z-index:1; }
+.file-has-credit:focus-within { outline:1px solid var(--surface-border); outline-offset:3px; }
+.comparison-winner.has-person-credit { position:relative; }
+.comparison-winner.has-person-credit .comparison-open::after { content:"";position:absolute;inset:0; }
+.comparison-winner.has-person-credit .person-link { position:relative;z-index:1; }
+.comparison-winner.has-person-credit:hover { border-color:var(--paper-accent);background:var(--surface-hover); }
+@media (hover: hover) {
+  #film-file-dialog .file-won-award:hover strong { color: var(--paper-accent); }
+  #film-file-dialog .file-won-award:hover .file-award-image { outline: 1px solid var(--paper-accent); }
+}
+
+/* Optional credits. A film with music and artists uses a single group. */
+.file-credit-content {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 4px 0;
+  min-width: 0;
+}
+#film-file-dialog .file-people,
+#film-file-dialog .file-music {
+  display: grid;
+  grid-template-columns: minmax(0,108px) minmax(0,1fr);
+  align-items: baseline;
+  gap: 5px 16px;
+}
+#film-file-dialog :is(.file-people,.file-music) h3 { margin: 0; }
+#film-file-dialog .file-credit-content[data-credit-sections="1"] :is(.file-people,.file-music) { grid-template-columns: minmax(0,1fr); }
+#film-file-dialog .file-credit-content[data-credit-sections="1"] :is(.file-people,.file-music) h3 { display: none; }
+#film-file-dialog .file-people-list,
+#film-file-dialog .file-music ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 13px;
+  align-items: baseline;
+  color: var(--text-subtle);
+  font: 400 .84rem/1.48 var(--body);
+  min-width: 0;
+}
+#film-file-dialog .file-people-list .person-link { overflow-wrap: anywhere; text-decoration-color: var(--surface-border); }
+#film-file-dialog .file-credit-groups { display:grid; gap:9px; min-width:0; }
+#film-file-dialog .file-credit-group { display:grid; grid-template-columns:minmax(0,96px) minmax(0,1fr); gap:5px 10px; align-items:baseline; min-width:0; }
+#film-file-dialog .file-credit-group > small { color:var(--muted); font:400 .74rem/1.35 var(--body); }
+@media(max-width:520px){#film-file-dialog .file-credit-group{grid-template-columns:76px minmax(0,1fr);gap:5px 8px;}}
+#film-file-dialog .file-music li { padding: 0; min-width: 0; overflow-wrap: anywhere; }
+#film-file-dialog .file-music-link { font: inherit; overflow-wrap: anywhere; }
+#film-file-dialog .file-ballot-link { display: inline-block; margin: 9px 0 0; font: 500 .78rem/1.35 var(--body); color: var(--text-subtle); text-decoration-color: var(--surface-border); }
+#film-file-dialog .file-snubs li { padding: 0; }
+#film-file-dialog .file-snub-comparison { margin: 0; }
+#film-file-dialog .file-snub-summary {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,45%) 12px;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 6px 0;
+  border-radius: 2px;
+}
+#film-file-dialog .file-snub-status { font: 400 .8rem/1.38 var(--body); color: var(--muted); text-align: end; overflow-wrap: anywhere; }
+#film-file-dialog .file-snub-comparison > summary:hover .file-snub-name { color: var(--paper-accent); }
+#film-file-dialog .file-snub-comparison > summary svg { justify-self: end; color: var(--muted); }
+#film-file-dialog .file-snub-comparison .academy-result { margin: 2px 0 10px; border-color: var(--hairline); padding: 5px 0 8px 11px; }
+#film-file-dialog .file-snub-comparison .academy-result .academy-category { font-size: .73rem; }
+
+@media (max-width: 680px) {
+  #film-file-dialog { --file-gutter: 14px; }
+  #film-file-dialog .film-file-header { padding-block: 12px; }
+  #film-file-dialog .film-file-meta { padding-block: 14px 20px; }
+  #film-file-dialog .film-file-sections { gap: 0; padding-bottom: 19px; }
+  .file-award-copy { display: block; }
+  #film-file-dialog .film-award-row small { margin-top: 2px; }
+  #film-file-dialog .file-won-list[data-layout="grid"] { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 12px; }
+  .file-credit-content { gap: 13px; }
+  #film-file-dialog :is(.file-people,.file-music) { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  #film-file-dialog .file-snub-summary { gap: 7px; grid-template-columns: minmax(0,1fr) minmax(0,46%) 12px; }
+}
+@media (pointer: coarse) {
+  #film-file-dialog :is(.film-award-row,.file-snub-summary,.file-group-summary,.file-won-award) { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .file-group-summary > svg { transition: none; } }
