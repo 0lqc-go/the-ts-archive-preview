@@ -515,11 +515,75 @@
     }},
     '2026-11-28': guestDailyFrame('2026-11-28','chungking-express','Chungking Express',1994,'https://letterboxd.com/film/chungking-express/',1149,'A woman in sunglasses and Cop 223'),
     '2026-11-29': guestDailyFrame('2026-11-29','dark-city','Dark City',1998,'https://letterboxd.com/film/dark-city-1998/',808,'A street under the city lights'),
-    '2026-11-30': {edition:'2010-2019', film:'anna-karenina-2012', frame:{
-      path:'assets/films/anna-karenina-2012-daily-frame-20261130.webp', width:1024, height:576,
-      label:'Anna arriving at the station',
+    '2026-11-30': {
+      externalFilm:{key:'2010-2019/a-short-film-about-love', slug:'a-short-film-about-love', title:'A Short Film About Love', year:1988, href:'awards.html?edition=2010-2019&film=a-short-film-about-love', external:false},
+      frame:{
+        path:'assets/films/a-short-film-about-love-red-cover.jpg', width:1024, height:576,
+        label:'Tomek and Magda by the red glass window',
+        credit:'Film still provided by the curator'
+      }
+    },
+    '2026-12-01': {edition:'2010-2019', film:'three-colours-red', frame:{
+      path:'assets/films/three-colours-red-daily-20261201.png', width:1024, height:510,
+      label:'Valentine at the red photoshoot',
       credit:'Film still provided by the curator'
-    }}
+    }},
+    '2026-12-02': {edition:'2010-2019', film:'phantom-thread', frame:{
+      path:'assets/films/phantom-thread-daily-20261202.jpg', width:1024, height:576,
+      label:'Reynolds and Alma on New Year’s Eve',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-03': {edition:'2020-2026', film:'succession', frame:{
+      path:'assets/films/succession-daily-20261203.jpg', width:1024, height:576,
+      label:'Kendall Roy on the Waystar rooftop',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-04': {edition:'2010-2019', film:'le-samourai', frame:{
+      path:'assets/films/le-samourai-daily-20261204.png', width:1024, height:642,
+      label:'Jef Costello in shadow',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-05': {edition:'2020-2026', film:'succession', frame:{
+      path:'assets/films/succession-daily-20261205.jpg', width:1024, height:576,
+      label:'Kendall Roy at the ferry rail',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-06': {edition:'2010-2019', film:'the-blacklist', frame:{
+      path:'assets/films/the-blacklist-daily-20261206.jpg', width:736, height:586,
+      label:'Raymond Reddington and Elizabeth Keen on the park bench',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-07': {edition:'2010-2019', film:'three-colours-red', frame:{
+      path:'assets/films/three-colours-red-daily-20261207.jpg', width:1024, height:554,
+      label:'The red billboard and the traffic light',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-08': {edition:'2020-2026', film:'f1-2025', frame:{
+      path:'assets/films/f1-2025-george-russell-daily-20261208.jpg', width:1024, height:575,
+      label:'George Russell under the paddock light',
+      credit:'Photo provided by the curator'
+    }},
+    '2026-12-09': {edition:'2020-2026', film:'succession', frame:{
+      path:'assets/films/succession-daily-20261209.jpg', width:736, height:414,
+      label:'Kendall Roy along the dusk shore',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-10': {
+      externalFilm:{key:'daily/nicholas-britell', slug:'nicholas-britell', title:'Nicholas Britell', year:'Composer', href:'screening-room.html?mode=threads&person=nicholasbritell', external:false},
+      frame:{
+        path:'assets/films/nicholas-britell-daily-20261210.jpg', width:259, height:194,
+        label:'Nicholas Britell at the piano',
+        credit:'Photo provided by the curator'
+      }
+    },
+    '2026-12-11': {
+      externalFilm:{key:'2010-2019/a-short-film-about-love', slug:'a-short-film-about-love', title:'A Short Film About Love', year:1988, href:'awards.html?edition=2010-2019&film=a-short-film-about-love', external:false},
+      frame:{
+        path:'assets/films/a-short-film-about-love-red-cover.jpg', width:1024, height:576,
+        label:'Tomek and Magda by the red glass window',
+        credit:'Film still provided by the curator'
+      }
+    }
   };
 
   function dailyFrame(archive, date = new Date()) {
