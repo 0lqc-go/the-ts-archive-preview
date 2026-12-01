@@ -1,0 +1,1426 @@
+(() => {
+  'use strict';
+  const site = window.ArchiveSite;
+  const explore = window.ArchiveExplore;
+  const data = window.ArchiveScreeningData;
+  const editorialJourneys = window.ArchiveJourneyEditorial;
+  const round2 = window.ArchiveFeatures;
+  const refinedQuestions = round2?.enabled('12');
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
+  const nameOfMode = {frame:'Guess the Frame',palette:'Color Palette',memory:'Cinema Memory',signature:'Visual Signature',winner:'Guess the Winner',editor:'The Editor',connections:'Connections',daily:'Daily Challenge',matchup:'This or That',ballot:'My Alternate Ballot',journeys:'Film Journeys',...(window.ArchiveLabResearch?.modeLabels||{})};
+  const quizModes = new Set(['frame','palette','memory','signature','winner','editor','connections','daily']);
+  const researchModes = new Set(window.ArchiveLabResearch?.modes||[]);
+  const storageKey = 'ts-archive-screening-ballot-v1';
+  const quizHistoryStorageKey = 'ts-archive-screening-quiz-history-v2';
+  const dailyStorageKey = 'ts-archive-screening-daily-quiz-v1';
+  const matchupStorageKey = 'ts-archive-screening-matchup-v1';
+  let contextPromise;
+  let imageMedia={sizes:{},variants:{}};
+  const asset=window.ArchiveMedia;
+  const imageAttrs=(path,sizes,fallback)=>asset.attributes(imageMedia,path,sizes,fallback);
+  const getContext = () => contextPromise ??= Promise.all([
+    site.catalog(),
+    site.read('content/palette-library.json').catch(() => null)
+  ]).then(async ([catalog, paletteLibrary]) => {
+    const models=await explore.createEngine(catalog).load('all');
+    imageMedia={sizes:Object.assign({},catalog.media?.sizes,...models.map(m=>m.media.sizes)),variants:Object.assign({},catalog.media?.variants,...models.map(m=>m.media.variants))};
+    return {catalog,models,archive:data.makeArchive(models, paletteLibrary)};
+  }).catch(error => { contextPromise = null; throw error; });
+
+  const paletteSliceCache = new Map();
+  function decodePaletteSlices(b64) {
+    if (!b64) return [];
+    let cached = paletteSliceCache.get(b64);
+    if (cached) return cached;
+    try {
+      const bin = atob(b64);
+      const out = [];
+      for (let i = 0; i + 2 < bin.length; i += 3) {
+        const r0 = bin.charCodeAt(i), g0 = bin.charCodeAt(i + 1), b0 = bin.charCodeAt(i + 2);
+        const rf = Math.pow(r0 / 255, 0.8), gf = Math.pow(g0 / 255, 0.8), bf = Math.pow(b0 / 255, 0.8);
+        const lum = 0.2126 * rf + 0.7152 * gf + 0.0722 * bf;
+        const sat = 1.22;
+        const r = Math.max(0, Math.min(255, Math.round((lum + (rf - lum) * sat) * 255)));
+        const g = Math.max(0, Math.min(255, Math.round((lum + (gf - lum) * sat) * 255)));
+        const b = Math.max(0, Math.min(255, Math.round((lum + (bf - lum) * sat) * 255)));
+        const hex = '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+        out.push([r, g, b, hex]);
+      }
+      paletteSliceCache.set(b64, out);
+      return out;
+    } catch { return []; }
+  }
+
+  function paintPaletteCanvas(canvas, b64, vignette = true) {
+    const slices = decodePaletteSlices(b64);
+    if (!canvas || !slices.length) return;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(320, Math.round((rect.width || canvas.width || 640) * dpr));
+    const h = Math.max(12, Math.round((rect.height || canvas.height || 240) * dpr));
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const n = slices.length;
+    for (let i = 0; i < n; i++) {
+      const x0 = Math.floor(i * w / n);
+      const x1 = Math.max(x0 + 1, Math.floor((i + 1) * w / n));
+      ctx.fillStyle = slices[i][3];
+      ctx.fillRect(x0, 0, x1 - x0, h);
+    }
+    if (vignette && h >= 40) {
+      const shade = ctx.createLinearGradient(0, 0, 0, h);
+      shade.addColorStop(0, 'rgba(10, 9, 8, 0.22)');
+      shade.addColorStop(0.08, 'rgba(10, 9, 8, 0)');
+      shade.addColorStop(0.5, 'rgba(255, 250, 240, 0.025)');
+      shade.addColorStop(0.92, 'rgba(10, 9, 8, 0)');
+      shade.addColorStop(1, 'rgba(10, 9, 8, 0.24)');
+      ctx.fillStyle = shade;
+      ctx.fillRect(0, 0, w, h);
+    }
+  }
+
+  function paletteEmblem(entry, className = '') {
+    const swatches = entry?.swatches?.length ? entry.swatches : ['#3a332c', '#5e5144', '#867462'];
+    return `<span class="${className ? esc(className) + ' ' : ''}sr-palette-emblem" aria-hidden="true">${swatches.slice(0, 6).map(hex => `<i style="background:${esc(hex)}"></i>`).join('')}</span>`;
+  }
+
+  function poster(film, className = '') {
+    return film?.poster ? `<img${className ? ` class="${className}"` : ''} ${imageAttrs(film.poster,'120px',176)} alt="" width="80" height="120" loading="lazy" decoding="async">` : `<span class="${className} sr-poster-placeholder" aria-hidden="true"></span>`;
+  }
+
+  function paletteCardPoster(film) {
+    if (!film?.poster) return '<span class="sr-palette-card-poster sr-poster-placeholder" aria-hidden="true"></span>';
+    return `<span class="sr-palette-card-poster"><img ${imageAttrs(film.poster,'(max-width: 680px) 30vw, 180px',220)} alt="" width="220" height="330" loading="eager" decoding="async"></span>`;
+  }
+
+  function still(frame) {
+    // The filename, film title, caption and credits are not displayed before
+    // answering. The complete image itself is visible and entirely static.
+    return `<div class="sr-still"><img ${imageAttrs(frame.path,'(max-width: 680px) 94vw, (min-width: 1440px) 1050px, 84vw',960)} width="${frame.width}" height="${frame.height}" alt="Film still for the question" loading="eager" decoding="async" fetchpriority="high"><span class="sr-still-message" hidden>The frame could not be loaded. You can skip this question.</span></div>`;
+  }
+
+  function bindStillErrors(root) {
+    for (const image of $$('.sr-still img', root)) {
+      const showError = () => { $( '.sr-still-message', image.parentElement).hidden = false; };
+      image.addEventListener('error', showError, {once:true});
+      if (image.complete && !image.naturalWidth) showError();
+    }
+  }
+
+  function focusHeading(root) {
+    const heading = $('h2[tabindex="-1"]',root);
+    if (!heading) return;
+    if (!refinedQuestions) { heading.focus(); return; }
+    heading.focus({preventScroll:true});
+    const rect=heading.getBoundingClientRect(), mast=$('.masthead')?.getBoundingClientRect().bottom || 0;
+    if(rect.top<mast || rect.bottom>innerHeight) heading.scrollIntoView({block:'start',behavior:'instant'});
+  }
+
+  function updateJourneyMasthead(){
+    const hasHero=document.body.classList.contains('sr-journey-directory-page')||document.body.classList.contains('sr-threads-directory-page')||document.body.classList.contains('sr-palette-intro-page');
+    document.body.classList.toggle('sr-journey-scrolled',hasHero&&scrollY>36);
+  }
+  function setJourneyDirectoryCover(show){
+    const cover=$('#screening-journey-cover');
+    if(!cover)return;
+    cover.hidden=!show;
+    document.body.classList.toggle('sr-journey-directory-page',show);
+    if(show){
+      const art=$('.sr-journey-hero-art',cover);
+      if(!art.firstElementChild){
+        art.innerHTML='<img src="assets/films/blade-runner-2049-ceremony-cinematography.webp" srcset="assets/films/responsive/blade-runner-2049-ceremony-cinematography-640w.webp 640w, assets/films/responsive/blade-runner-2049-ceremony-cinematography-960w.webp 960w, assets/films/blade-runner-2049-ceremony-cinematography.webp 1280w" sizes="(max-width:760px) 150vw, (min-width:2240px) 2240px, 100vw" width="1280" height="546" alt="" decoding="async" fetchpriority="high" loading="eager">';
+      }
+    }
+    updateJourneyMasthead();
+  }
+  function setThreadsDirectoryCover(show){
+    const cover=$('#screening-threads-cover');
+    if(!cover)return;
+    cover.hidden=!show;
+    document.body.classList.toggle('sr-threads-directory-page',show);
+    if(show){
+      const art=$('.sr-journey-hero-art',cover);
+      if(!art.firstElementChild){
+        art.innerHTML='<img src="assets/films/responsive/the-brutalist-best-actor-cinematic-r2-1920w.webp" srcset="assets/films/responsive/the-brutalist-best-actor-cinematic-r2-640w.webp 640w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-960w.webp 960w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-1280w.webp 1280w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-1920w.webp 1920w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-2560w.webp 2560w, assets/films/the-brutalist-best-actor-cinematic-r2.webp 3840w" sizes="(max-width:760px) 150vw, (min-width:2240px) 2240px, 100vw" width="3840" height="2158" alt="" decoding="async" fetchpriority="high" loading="eager">';
+      }
+    }
+    updateJourneyMasthead();
+  }
+  function setPaletteIntroCover(show){
+    const cover=$('#screening-palette-cover');
+    if(!cover)return;
+    cover.hidden=!show;
+    document.body.classList.toggle('sr-palette-intro-page',show);
+    if(show){
+      const art=$('.sr-journey-hero-art',cover);
+      if(art&&!art.firstElementChild){
+        art.innerHTML='<img src="assets/films/la-la-land-city-of-stars-curator.webp" srcset="assets/films/responsive/la-la-land-city-of-stars-curator-640w.webp 640w, assets/films/responsive/la-la-land-city-of-stars-curator-960w.webp 960w, assets/films/responsive/la-la-land-city-of-stars-curator-1280w.webp 1280w, assets/films/la-la-land-city-of-stars-curator.webp 1920w" sizes="(max-width:760px) 150vw, (min-width:2240px) 2240px, 100vw" width="1920" height="754" alt="" decoding="async" fetchpriority="high" loading="eager">';
+      }
+    }
+    updateJourneyMasthead();
+  }
+
+  async function initDaily() {
+    const section = $('#screening-daily');
+    if (!section) return;
+    try {
+      // The home page needs only the daily rotation, not the award index,
+      // games, ballots, or both full editions. Use the build-time projection.
+      let archive;
+      try {
+        const preview = await site.read('content/home-daily.json');
+        archive = preview.archive;
+        imageMedia = preview.media;
+      } catch {
+        ({archive} = await getContext());
+      }
+      let lastDay, selectedOffset = 0, slots = [];
+      const fmtDate = d => new Intl.DateTimeFormat('en', {timeZone:'Asia/Baghdad',day:'numeric',month:'short'}).format(d);
+      const slotHint = slot => `${slot.offset === 0 ? 'Today' : slot.dateLabel} · ${slot.film.title}`;
+      function setRecentHint(slot) {
+        const activeEl = section.querySelector('.daily-recent-active');
+        if (activeEl && slot) activeEl.textContent = slotHint(slot);
+      }
+      function paintStage(animate = false) {
+        const active = slots.find(s => s.offset === selectedOffset) || slots[0];
+        if (!active) return;
+        const {film, frame, dateLabel, dateISO, offset} = active;
+        const credit = frame.credit ? ` data-photo-credit="${esc(frame.credit)}"` : '';
+        const sizes = '(max-width: 680px) 96vw, (min-width: 1440px) 780px, 54vw';
+        const attrs = frame.variants ? asset.attributes({sizes:{[frame.path]:[frame.width,frame.height]},variants:{[frame.path]:frame.variants}},frame.path,sizes,1280) : imageAttrs(frame.path,sizes,1280);
+        const headingLabel = section.querySelector('.screening-daily-label');
+        const resetBtn = section.querySelector('.screening-daily-reset');
+        const timeEl = section.querySelector('.screening-daily-heading time');
+        const card = section.querySelector('.screening-daily-card');
+        if (headingLabel) headingLabel.textContent = offset === 0 ? 'Frame of the day' : 'Archive frame';
+        if (resetBtn) resetBtn.hidden = offset === 0;
+        if (timeEl) { timeEl.dateTime = dateISO; timeEl.textContent = dateLabel; }
+        if (card) {
+          card.href = film.href;
+          if (film.external) { card.target = '_blank'; card.rel = 'noopener noreferrer'; }
+          else { card.removeAttribute('target'); card.removeAttribute('rel'); }
+          card.setAttribute('aria-label', `Explore ${film.title} (${film.year})`);
+          card.innerHTML = `<img ${attrs} width="${frame.width}" height="${frame.height}" alt=""${credit} decoding="async"><span class="screening-daily-caption"><strong>${esc(film.title)}</strong><small>${esc(film.year)}</small></span>`;
+          if (animate) {
+            card.classList.remove('daily-stage-swap');
+            void card.offsetWidth;
+            card.classList.add('daily-stage-swap');
+          }
+          const img = $('img', card);
+          img?.addEventListener('error', () => { img.hidden = true; });
+        }
+        section.querySelectorAll('.daily-recent-item').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(Number(btn.dataset.dailyOffset) === offset));
+        });
+        setRecentHint(active);
+      }
+      function draw() {
+        const now = new Date(), current = data.dailyFrame(archive, now);
+        if (!current || current.day === lastDay) return;
+        lastDay = current.day;
+        selectedOffset = 0;
+        slots = [];
+        for (let offset = 0; offset <= 7; offset++) {
+          const d = new Date(now.getTime() - offset * 86400000);
+          const item = offset === 0 ? current : data.dailyFrame(archive, d);
+          if (!item) continue;
+          slots.push({
+            offset,
+            dateLabel: fmtDate(d),
+            dateISO: data.dailyDateKey(d),
+            film: item.film,
+            frame: item.frame
+          });
+        }
+        const recentButtons = slots.map(slot => {
+          const pAttrs = slot.frame.variants
+            ? asset.attributes({sizes:{[slot.frame.path]:[slot.frame.width,slot.frame.height]},variants:{[slot.frame.path]:slot.frame.variants}},slot.frame.path,'120px',320)
+            : imageAttrs(slot.frame.path,'120px',320);
+          const label = slotHint(slot);
+          return `<button type="button" class="daily-recent-item" data-daily-offset="${slot.offset}" aria-pressed="${slot.offset === 0}" title="${esc(label)}" aria-label="Show ${esc(slot.film.title)} (${esc(slot.dateLabel)})">
+            <span class="daily-recent-thumb"><img ${pAttrs} width="${slot.frame.width}" height="${slot.frame.height}" alt="" loading="lazy" decoding="async"></span>
+          </button>`;
+        }).join('');
+        const recentMarkup = slots.length > 1
+          ? `<details class="daily-recent"><summary class="daily-recent-bar"><span class="daily-recent-title">Recent frames</span><span class="daily-recent-active"></span><svg class="daily-recent-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 4.25 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="daily-recent-strip" role="group" aria-label="Choose a recent daily frame">${recentButtons}</div></details>`
+          : '';
+        section.innerHTML = `<div class="screening-daily-heading"><div class="screening-daily-head-left"><span class="screening-daily-label">Frame of the day</span><button type="button" class="screening-daily-reset" hidden>Back to today ↺</button></div><time></time></div>
+          <a class="screening-daily-card"></a>${recentMarkup}`;
+        paintStage(false);
+      }
+      section.addEventListener('click', event => {
+        const slotBtn = event.target.closest('.daily-recent-item');
+        if (slotBtn) {
+          const next = Number(slotBtn.dataset.dailyOffset);
+          if (Number.isInteger(next) && next !== selectedOffset) {
+            selectedOffset = next;
+            paintStage(true);
+          }
+          return;
+        }
+        if (event.target.closest('.screening-daily-reset')) {
+          if (selectedOffset !== 0) {
+            selectedOffset = 0;
+            paintStage(true);
+          }
+        }
+      });
+      section.addEventListener('pointerover', event => {
+        const slotBtn = event.target.closest('.daily-recent-item');
+        if (!slotBtn) return;
+        const hovered = slots.find(s => s.offset === Number(slotBtn.dataset.dailyOffset));
+        if (hovered) setRecentHint(hovered);
+      });
+      section.addEventListener('pointerout', event => {
+        if (!event.target.closest('.daily-recent-strip')) return;
+        if (event.relatedTarget && event.relatedTarget.closest?.('.daily-recent-strip')) return;
+        setRecentHint(slots.find(s => s.offset === selectedOffset) || slots[0]);
+      });
+      section.addEventListener('focusin', event => {
+        const slotBtn = event.target.closest('.daily-recent-item');
+        if (!slotBtn) return;
+        const focused = slots.find(s => s.offset === Number(slotBtn.dataset.dailyOffset));
+        if (focused) setRecentHint(focused);
+      });
+      section.addEventListener('focusout', event => {
+        if (!event.target.closest('.daily-recent-strip')) return;
+        if (event.relatedTarget && event.relatedTarget.closest?.('.daily-recent-strip')) return;
+        setRecentHint(slots.find(s => s.offset === selectedOffset) || slots[0]);
+      });
+      draw();
+      window.addEventListener('focus', draw);
+      window.addEventListener('pageshow', draw);
+      // Also handle midnight in a tab left open without changing visibility.
+      setInterval(() => { if (!document.hidden) draw(); }, 60000);
+    } catch {
+      $('.screening-daily-loading', section).textContent = 'Today’s frame is temporarily unavailable.';
+    }
+  }
+
+  function initRoom({catalog, archive, models}) {
+    site.displayProfile(catalog);
+    const activity = $('#screening-activity');
+    const status = $('#content-status');
+    const nav = $('.screening-navigation');
+    const quizNav = $('.screening-quiz-navigation');
+    const mobileQuizPicker = $('#sr-mobile-quiz-picker'), mobileQuizMode = $('#sr-mobile-quiz-mode');
+    const initialParams = new URLSearchParams(location.search);
+    const modeParam = initialParams.get('mode');
+    let mode = modeParam==='double'?'memory':Object.hasOwn(nameOfMode, modeParam) ? modeParam : 'frame';
+    let lastQuiz = quizModes.has(mode) ? mode : 'frame';
+    const initialCategory=modeParam==='double'?'pair':initialParams.get('category');
+    const initialPaletteScope = initialParams.get('scope');
+    const validPaletteScope = (data.paletteScopes || []).some(([k]) => k === initialPaletteScope) ? initialPaletteScope : 'all';
+    const settings = {frame:{scope:'all', category:'all'},palette:{scope:validPaletteScope, category:'all'},memory:{scope:'all',category:data.memoryTypes.includes(initialCategory)?initialCategory:'all'},signature:{scope:'all',category:'all'},winner:{scope:'all',category:'all'}};
+    let paletteStarted = initialParams.get('play') === '1';
+    let difficulty = refinedQuestions && initialParams.get('difficulty') !== 'classic' ? 'challenge' : 'classic';
+    const sessions = new Map(), quizHistory = Object.create(null);
+    let activeQuizKey = '';
+    let dailySession=null;
+    const research=window.ArchiveLabResearch?.create({archive,models,activity,data,esc,poster,imageAttrs,focusHeading,read:site.read});
+    const games=window.ArchiveScreeningGames?.make({archive,activity,data,esc,poster,imageAttrs,focusHeading,research});
+    function startPaletteQuiz() {
+      paletteStarted = true;
+      setPaletteIntroCover(false);
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set('mode', 'palette');
+        url.searchParams.set('play', '1');
+        history.replaceState(history.state, '', url);
+      } catch {}
+      renderQuiz();
+      window.scrollTo({top: 0, behavior: 'instant'});
+      focusHeading(activity);
+    }
+    function openPaletteIntro() {
+      paletteStarted = false;
+      try {
+        const url = new URL(location.href);
+        url.searchParams.delete('play');
+        history.replaceState(history.state, '', url);
+      } catch {}
+      renderActivity();
+      window.scrollTo({top: 0, behavior: 'instant'});
+    }
+    for (const heroStart of $$('#screening-palette-cover [data-palette-start]')) {
+      heroStart.addEventListener('click', startPaletteQuiz);
+    }
+    function getDailySession(){
+      if(dailySession)return dailySession;
+      const date=data.dailyDateKey();
+      const questions=data.dailyQuiz(archive,date), keys=questions.map(question=>question.key);
+      dailySession={date,questions,index:0,answers:[],complete:false};
+      try{
+        const saved=JSON.parse(localStorage.getItem(dailyStorageKey)||'null');
+        if(saved?.date===date&&Array.isArray(saved.keys)&&saved.keys.length===keys.length&&saved.keys.every((key,index)=>key===keys[index])&&Array.isArray(saved.answers)){
+          const answers=[];
+          for(const [index,answer] of saved.answers.slice(0,questions.length).entries()){
+            if(answer!==null&&!questions[index].choices.some(choice=>choice.key===answer))break;
+            answers.push(answer);
+          }
+          dailySession.answers=answers;
+          dailySession.complete=Boolean(saved.complete)&&answers.length===questions.length;
+          dailySession.index=Math.max(0,Math.min(Number.isInteger(saved.index)?saved.index:0,answers.length,questions.length-1));
+        }
+      }catch{}
+      return dailySession;
+    }
+    function persistDaily(session){
+      try{
+        localStorage.setItem(dailyStorageKey,JSON.stringify({date:session.date,keys:session.questions.map(question=>question.key),index:session.index,answers:session.answers,complete:session.complete}));
+      }catch{}
+    }
+    function dailyBanner(session){
+      return `<div class="sr-daily-banner"><strong>Daily Challenge · <time datetime="${esc(session.date)}">${esc(session.date)}</time></strong><p>Five shared questions · New challenge at midnight, Baghdad time.</p></div>`;
+    }
+    function syncQuizHistory() {
+      try {
+        const record = JSON.parse(localStorage.getItem(quizHistoryStorageKey) || '{}');
+        if (record.version === 2 && record.counts && typeof record.counts === 'object') {
+          for (const [key,count] of Object.entries(record.counts)) {
+            if (Number.isSafeInteger(count) && count>0) quizHistory[key]=Math.max(quizHistory[key]||0,count);
+          }
+        }
+      } catch { /* Keep the in-memory history if storage is unavailable. */ }
+    }
+    syncQuizHistory();
+    function recordQuestion(session, question) {
+      if (session.shown.has(question.key)) return;
+      session.shown.add(question.key);
+      syncQuizHistory();
+      quizHistory[question.key]=(quizHistory[question.key]||0)+1;
+      try { localStorage.setItem(quizHistoryStorageKey,JSON.stringify({version:2,counts:quizHistory})); }
+      catch { /* The current browser session still avoids repeats. */ }
+    }
+    const matchupPairs = new Map(archive.matchups.map(pair=>[pair.id,pair]));
+    let savedMatchup;
+    try { savedMatchup = JSON.parse(localStorage.getItem(matchupStorageKey) || 'null'); } catch { /* in-memory play remains available */ }
+    let matchupRound = data.cleanMatchupRound(archive,savedMatchup);
+    let tasteCardURL='';
+    let journeyId = archive.journeys.some(journey=>journey.id===initialParams.get('journey')) ? initialParams.get('journey') : '';
+    const initialJourney=archive.journeys.find(item=>item.id===journeyId);
+    let journeyIndex = editorialJourneys?.enabled() ? Math.max(0,initialJourney?.entries.findIndex(entry=>entry.film.slug===initialParams.get('shot')) ?? 0) : 0;
+    let ballotEditionId = catalog.editions.some(item => item.id === new URLSearchParams(location.search).get('edition'))
+      ? new URLSearchParams(location.search).get('edition') : catalog.featuredEdition || catalog.editions[0]?.id;
+    let ballotView = 'vote', confirmClear = false, storageAvailable = true;
+    let stored = {};
+    try {
+      const value = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      if (value && value.version === 1 && typeof value.editions === 'object' && value.editions) stored = value.editions;
+      if (archive.ballotEditions.has(value?.lastEdition) && !new URLSearchParams(location.search).has('edition')) ballotEditionId = value.lastEdition;
+    } catch { storageAvailable = false; }
+    const records = Object.fromEntries([...archive.ballotEditions].map(([id, edition]) => [id, data.cleanBallot(edition, stored[id])]));
+
+    function persistBallot() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({version:1, lastEdition:ballotEditionId, editions:records}));
+        storageAvailable = true;
+      } catch { storageAvailable = false; }
+    }
+
+    function persistMatchup() {
+      try { localStorage.setItem(matchupStorageKey,JSON.stringify(matchupRound)); } catch { /* storage is optional */ }
+    }
+
+    function releaseTasteCard() {
+      if(tasteCardURL)URL.revokeObjectURL(tasteCardURL);
+      tasteCardURL='';
+    }
+
+    function switchMode(next, updateURL = true) {
+      if (!Object.hasOwn(nameOfMode, next)) return;
+      const hasSectionHero=()=>document.body.classList.contains('sr-journey-directory-page')||document.body.classList.contains('sr-threads-directory-page')||document.body.classList.contains('sr-palette-intro-page');
+      const wasSectionHero=hasSectionHero();
+      if(mode==='matchup'&&next!=='matchup') releaseTasteCard();
+      if(next==='daily'&&dailySession?.date!==data.dailyDateKey())dailySession=null;
+      mode = next;
+      if (quizModes.has(mode)) lastQuiz = mode;
+      for (const link of $$('[data-screening-mode]', nav)) {
+        if (link.dataset.screeningGroup === 'quizzes' ? quizModes.has(mode) : link.dataset.screeningGroup==='research' ? researchModes.has(mode) : link.dataset.screeningMode === mode) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+      quizNav.hidden = !quizModes.has(mode);
+      if(mobileQuizPicker&&mobileQuizMode){
+        mobileQuizPicker.hidden=!quizModes.has(mode);
+        if(!mobileQuizPicker.hidden)mobileQuizMode.value=mode;
+      }
+      for (const link of $$('[data-screening-mode]',quizNav)) {
+        if (link.dataset.screeningMode === mode) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+      if (matchMedia('(max-width: 680px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)').matches) {
+        requestAnimationFrame(() => {
+          for (const strip of [nav,quizNav]) {
+            if (strip.hidden || strip.scrollWidth <= strip.clientWidth) continue;
+            const active = strip.querySelector('[aria-current="page"]');
+            if (!active) continue;
+            const a=active.getBoundingClientRect(), b=strip.getBoundingClientRect();
+            if (a.left < b.left || a.right > b.right) {
+              const offset=strip.scrollLeft, activeLeft=a.left-b.left+offset;
+              const minStart=Math.max(0,activeLeft+a.width-b.width);
+              const maxStart=strip.scrollWidth-strip.clientWidth;
+              // Start on a complete tab instead of leaving a clipped label at the left.
+              const anchors=[...strip.querySelectorAll('[data-screening-mode]')].map(link=>link.getBoundingClientRect().left-b.left+offset);
+              const start=anchors.find(x=>x>=minStart-.5&&x<=Math.min(activeLeft,maxStart)+.5);
+              strip.scrollLeft=start??Math.min(activeLeft,maxStart);
+            }
+          }
+        });
+      }
+      activity.setAttribute('aria-label', nameOfMode[mode]);
+      if (updateURL) {
+        try {
+          const url = new URL(location.href);
+          url.searchParams.set('mode',mode);
+          if(mode==='memory'&&settings.memory.category!=='all')url.searchParams.set('category',settings.memory.category);
+          else url.searchParams.delete('category');
+          if(mode==='palette'&&settings.palette.scope!=='all')url.searchParams.set('scope',settings.palette.scope);
+          else url.searchParams.delete('scope');
+          if(mode==='palette'&&paletteStarted)url.searchParams.set('play','1');
+          else url.searchParams.delete('play');
+          if (mode !== 'ballot') {url.searchParams.delete('edition');url.searchParams.delete('award');}
+          if (!researchModes.has(mode)) for(const key of ['film','frame','with','with-frame','lens','credit','person','role'])url.searchParams.delete(key);
+          if(mode!=='threads')for(const key of ['person','role','credit'])url.searchParams.delete(key);
+          if (mode === 'journeys' && journeyId) url.searchParams.set('journey',journeyId);
+          else url.searchParams.delete('journey');
+          if (editorialJourneys?.enabled()) {
+            const entry=archive.journeys.find(item=>item.id===journeyId)?.entries[journeyIndex];
+            if(mode==='journeys'&&entry)url.searchParams.set('shot',entry.film.slug);else url.searchParams.delete('shot');
+          }
+          history.replaceState(history.state, '', url);
+        } catch { /* The in-page switch also works from a restricted file URL. */ }
+      }
+      renderActivity();
+      if(updateURL&&wasSectionHero!==hasSectionHero())window.scrollTo({top:0,behavior:'instant'});
+    }
+
+    function handleNav(event) {
+      const link = event.target.closest('[data-screening-mode]');
+      if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const next = link.dataset.screeningGroup === 'quizzes' ? lastQuiz : link.dataset.screeningGroup==='research'&&researchModes.has(mode)?mode:link.dataset.screeningMode;
+      if (mode !== next) switchMode(next);
+    }
+    nav.addEventListener('click',handleNav);
+    quizNav.addEventListener('click',handleNav);
+    mobileQuizMode?.addEventListener('change',()=>{if(quizModes.has(mobileQuizMode.value)&&mode!==mobileQuizMode.value)switchMode(mobileQuizMode.value);});
+
+    function currentSession(fresh = false) {
+      if(mode==='daily')return getDailySession();
+      const options = settings[mode];
+      const key = `${mode}/${options.scope}/${options.category}/${difficulty}`;
+      if (activeQuizKey!==key) {
+        sessions.clear();
+        activeQuizKey=key;
+      }
+      if (!sessions.has(key) || fresh) {
+        syncQuizHistory();
+        const questions = data.makeQuiz(archive, mode, {...options,difficulty,history:quizHistory});
+        sessions.set(key, {questions,index:0,answers:[],shown:new Set(),complete:false});
+      }
+      return sessions.get(key);
+    }
+
+    const select = (label, id, items, chosen, className = '') => `<label class="sr-field${className ? ` ${esc(className)}` : ''}" for="${id}"><span>${esc(label)}</span><span class="sr-select-wrap"><select class="sr-select" id="${id}" aria-label="${esc(label)}">${items.map(([key, text]) => `<option value="${esc(key)}"${key === chosen ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select></span></label>`;
+
+    function paletteFilters(scope) {
+      const scopes = data.paletteScopes || [['all','All cinema'],['archive','In the archive'],['2020s','2020s'],['2010s','2010s'],['classics','Classics'],['animation','Animation']];
+      return `<div class="sr-quiz-filters sr-palette-filters"><button type="button" class="sr-text-action sr-palette-guide-btn" data-palette-intro>Guide</button>${select('Collection','sr-palette-scope',scopes,scope,'sr-palette-scope-field')}</div>`;
+    }
+
+    function quizFilters(scope) {
+      if (mode === 'palette') return paletteFilters(scope);
+      const decade = select('Decade','sr-decade',[['all','All decades'],...catalog.editions.map(edition=>[edition.id,edition.period])],scope);
+      if (!refinedQuestions) return decade;
+      const level = select('Difficulty','sr-difficulty',[['challenge','Challenge'],['classic','Classic']],difficulty,'sr-difficulty-field');
+      return `<div class="sr-quiz-filters">${decade}${level}</div>`;
+    }
+
+    function quizToolbar() {
+      if(mode==='daily')return dailyBanner(getDailySession());
+      const options = settings[mode];
+        const categories = [['all','All'], ['dialogue','Dialogue'], ['music','Music'], ['scenes','Scenes'], ['details','Details'], ['pair','Double Feature']];
+      return `<div class="sr-toolbar${mode === 'memory' ? ' sr-memory-tools' : ''}">${mode === 'memory' ? `<div class="sr-segment" role="group" aria-label="Cinema memory categories">${categories.map(([key, name]) => `<button type="button" data-memory-category="${key}" aria-pressed="${options.category === key}">${name}</button>`).join('')}</div>` : ''}${quizFilters(options.scope)}</div>`;
+    }
+
+    function progress(session) {
+      return `<span class="sr-progress" role="img" aria-label="Question ${session.index+1} of ${session.questions.length}">${session.questions.map((_, index) => `<span aria-hidden="true" class="sr-progress-dot${index < session.index ? ' is-done' : index === session.index ? ' is-current' : ''}"></span>`).join('')}</span>`;
+    }
+
+    function paletteStageMarkup(question) {
+      const entry = question.paletteEntry;
+      return `<div class="sr-palette-stage">
+        <div class="sr-palette-meta-bar">
+          <span class="sr-palette-eyebrow">Full-film colour timeline</span>
+          <span class="sr-palette-readout" data-palette-readout><i class="sr-palette-dot" data-palette-dot hidden></i><span data-palette-readout-text>Opening → Finale</span></span>
+        </div>
+        <div class="sr-palette-barcode-wrap" data-palette-scrub role="img" aria-label="Full-length chronological colour timeline of the film from opening shot to final frame">
+          <canvas class="sr-palette-canvas" data-stripes="${esc(entry.stripes)}" width="960" height="360"></canvas>
+          <span class="sr-palette-cursor" data-palette-cursor hidden aria-hidden="true"></span>
+        </div>
+        <div class="sr-palette-axis" aria-hidden="true">
+          <span>Opening</span><span>Act I</span><span>Midpoint</span><span>Act III</span><span>Finale</span>
+        </div>
+        <div class="sr-palette-swatches" role="group" aria-label="Dominant colours across the film">
+          ${entry.swatches.map(hex => `<span class="sr-palette-swatch" style="--swatch:${esc(hex)}" title="${esc(hex)}"></span>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    function bindPaletteStage(root, question) {
+      const mainCanvas = $('.sr-palette-canvas', root);
+      if (!mainCanvas) return;
+      paintPaletteCanvas(mainCanvas, question.paletteEntry.stripes, true);
+      const wrap = $('[data-palette-scrub]', root);
+      const cursor = $('[data-palette-cursor]', root);
+      const dot = $('[data-palette-dot]', root);
+      const text = $('[data-palette-readout-text]', root);
+      const slices = decodePaletteSlices(question.paletteEntry.stripes);
+      if (!wrap || !slices.length) return;
+      const actLabel = ratio => ratio < 0.14 ? 'Opening' : ratio < 0.38 ? 'Act I' : ratio < 0.62 ? 'Midpoint' : ratio < 0.86 ? 'Act III' : 'Finale';
+      const updateAt = clientX => {
+        const rect = wrap.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const idx = Math.min(slices.length - 1, Math.floor(ratio * slices.length));
+        const hex = slices[idx][3];
+        if (cursor) { cursor.hidden = false; cursor.style.left = `${(ratio * 100).toFixed(2)}%`; }
+        if (dot) { dot.hidden = false; dot.style.background = hex; }
+        if (text) text.textContent = `${actLabel(ratio)} · ${Math.round(ratio * 100)}%`;
+      };
+      const reset = () => {
+        if (cursor) cursor.hidden = true;
+        if (dot) dot.hidden = true;
+        if (text) text.textContent = 'Opening → Finale';
+      };
+      wrap.addEventListener('pointermove', event => updateAt(event.clientX));
+      wrap.addEventListener('pointerdown', event => updateAt(event.clientX));
+      wrap.addEventListener('pointerleave', reset);
+      wrap.addEventListener('pointercancel', reset);
+    }
+
+    function renderPaletteIntro() {
+      const scopes = data.paletteScopes || [['all','All cinema'],['archive','In the archive'],['2020s','2020s'],['2010s','2010s'],['classics','Classics'],['animation','Animation']];
+      const activeScope = settings.palette.scope;
+      const poolSize = data.quizPool(archive, 'palette', {scope: activeScope}).length;
+      const activeLabel = scopes.find(([k]) => k === activeScope)?.[1] || 'All cinema';
+      const specimen = archive.paletteById?.get('2020-2026/poor-things-2023') || archive.palettes?.[0];
+      const specimenCards = [
+        archive.paletteById?.get('2010-2019/la-la-land'),
+        archive.paletteById?.get('cinema/the-favourite-2018'),
+        specimen
+      ].filter(Boolean);
+
+      activity.innerHTML = `<div class="sr-palette-intro">
+        <div class="sr-palette-intro-panel">
+          <div class="sr-palette-intro-copy">
+            <div class="sr-segment sr-palette-scope-pills" role="group" aria-label="Choose a film collection">
+              ${scopes.map(([key, label]) => `<button type="button" data-palette-scope-pill="${esc(key)}" aria-pressed="${activeScope === key}">${esc(label)}</button>`).join('')}
+            </div>
+            <p class="sr-palette-intro-facts"><strong>${esc(activeLabel)} · ${poolSize} connected films</strong> · Five rounds per session</p>
+            <p class="sr-palette-intro-guidance">Each round compresses an entire film chronologically from opening shot to final cut. All three film cards share a verified director, actor, composer, or cinematographer.</p>
+          </div>
+          <div class="sr-palette-intro-cta">
+            <button type="button" class="sr-primary sr-palette-start-btn" data-palette-start>Start quiz</button>
+          </div>
+        </div>
+        ${specimen ? `<section class="sr-palette-specimen" aria-labelledby="sr-palette-specimen-title">
+          <div class="sr-palette-specimen-heading">
+            <div>
+              <p class="screening-kicker">Visual guide · Reading a film in colour</p>
+              <h2 id="sr-palette-specimen-title" tabindex="-1">How to read the timeline.</h2>
+            </div>
+            <p>Scrub across the bar to trace how light and colour evolve across the story.</p>
+          </div>
+          <div class="sr-question-grid sr-palette-grid sr-palette-specimen-grid">
+            <div class="sr-palette-specimen-stage-col">
+              ${paletteStageMarkup({paletteEntry: specimen})}
+              <ol class="sr-palette-beats" aria-label="Scenes across the colour timeline">
+                <li><small>01 · Opening</small><span>Monochrome London laboratory</span></li>
+                <li><small>02 · Act I</small><span>Pastel &amp; sunlit Lisbon</span></li>
+                <li><small>03 · Midpoint</small><span>Nocturnal sea voyage</span></li>
+                <li><small>04 · Finale</small><span>Emerald conservatory garden</span></li>
+              </ol>
+            </div>
+            <div class="sr-palette-specimen-cards-col">
+              <p class="sr-scene-clue sr-palette-clue"><small>Example · Featuring Emma Stone</small><span>Every question links three works by a shared artist — match the colour arc to its film card.</span></p>
+              <div class="sr-answer-list sr-palette-cards is-specimen" aria-label="Example connected film cards">
+                ${specimenCards.map(item => {
+                  const isMatch = item.id === specimen.id;
+                  return `<div class="sr-answer sr-palette-card${isMatch ? ' is-correct' : ''} is-static">
+                    ${paletteCardPoster(item.film)}
+                    <span class="sr-palette-card-copy">
+                      <strong class="sr-palette-choice-title">${esc(item.film.title)}</strong>
+                      <small class="sr-palette-choice-year">${esc(item.film.year)}</small>
+                    </span>
+                    <canvas class="sr-palette-mini-canvas" data-specimen-mini="${esc(item.stripes)}" width="240" height="10" aria-hidden="true"></canvas>
+                    <span class="sr-answer-state">${isMatch ? 'Match' : ''}</span>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </section>` : ''}
+      </div>`;
+
+      if (specimen) bindPaletteStage(activity, {paletteEntry: specimen});
+      for (const mini of $$('[data-specimen-mini]', activity)) {
+        paintPaletteCanvas(mini, mini.dataset.specimenMini, false);
+      }
+      for (const pill of $$('[data-palette-scope-pill]', activity)) {
+        pill.addEventListener('click', () => {
+          const next = pill.dataset.paletteScopePill;
+          if (!next || settings.palette.scope === next) return;
+          settings.palette.scope = next;
+          try {
+            const url = new URL(location.href);
+            if (next === 'all') url.searchParams.delete('scope');
+            else url.searchParams.set('scope', next);
+            history.replaceState(history.state, '', url);
+          } catch {}
+          renderPaletteIntro();
+          $(`[data-palette-scope-pill="${next}"]`, activity)?.focus({preventScroll: true});
+        });
+      }
+      for (const startBtn of $$('[data-palette-start]', activity)) {
+        startBtn.addEventListener('click', startPaletteQuiz);
+      }
+    }
+
+    function clueMarkup(question) {
+      if (mode === 'frame') return still(question.frame);
+      if (question.answerKind === 'palette') return paletteStageMarkup(question);
+      if(question.answerKind==='pair')return `<div class="sr-pair-clue"><p class="screening-kicker">Double Feature · Two films, one thread</p><div class="sr-pair-clue-grid">${question.films.map(film=>`<figure>${film.frames[0]?namedFrame({film,frame:film.frames[0]},'',false,'(max-width: 680px) 46vw, 42vw'):poster(film)}<figcaption><strong>${esc(film.title)}</strong><small>${esc(film.year)}</small></figcaption></figure>`).join('')}</div></div>`;
+      if (question.frame) return still(question.frame);
+      return `<div class="sr-memory-prompt" data-quote="${Boolean(question.quote)}"><span class="sr-memory-label">${esc(question.marker)}</span><p class="sr-memory-clue">${esc(question.clue)}</p>${question.subclue ? `<p class="sr-memory-subclue">${esc(question.subclue)}</p>` : ''}</div>`;
+    }
+
+    function bindQuizToolbar() {
+      $('[data-palette-intro]', activity)?.addEventListener('click', openPaletteIntro);
+      $('#sr-palette-scope', activity)?.addEventListener('change', event => {
+        settings.palette.scope = event.target.value;
+        try {
+          const url = new URL(location.href);
+          if (settings.palette.scope === 'all') url.searchParams.delete('scope');
+          else url.searchParams.set('scope', settings.palette.scope);
+          history.replaceState(history.state, '', url);
+        } catch {}
+        renderQuiz();
+        $('#sr-palette-scope', activity)?.focus({preventScroll:true});
+      });
+      $('#sr-decade', activity)?.addEventListener('change', event => {
+        settings[mode].scope = event.target.value;
+        renderQuiz();
+        $('#sr-decade', activity)?.focus({preventScroll:true});
+      });
+      $('#sr-difficulty', activity)?.addEventListener('change', event => {
+        const level=event.target.value;
+        if (!['classic','challenge'].includes(level) || difficulty===level) return;
+        difficulty=level;
+        try {
+          const url=new URL(location.href); url.searchParams.set('difficulty',difficulty); history.replaceState(history.state,'',url);
+        } catch { /* Local file previews still switch levels in-page. */ }
+        renderQuiz();
+        $('#sr-difficulty', activity)?.focus({preventScroll:true});
+      });
+      for (const button of $$('[data-memory-category]', activity)) button.addEventListener('click', () => {
+        const key = button.dataset.memoryCategory;
+        if (settings[mode].category === key) return;
+        settings[mode].category = key;
+        if(key==='pair')settings[mode].scope='all';
+        try{const url=new URL(location.href);url.searchParams.set('mode','memory');if(key==='all')url.searchParams.delete('category');else url.searchParams.set('category',key);history.replaceState(history.state,'',url);}catch{}
+        renderQuiz();
+        $(`[data-memory-category="${key}"]`, activity)?.focus({preventScroll:true});
+      });
+    }
+
+    function renderQuiz() {
+      const session = currentSession();
+      if (!session.questions.length) {
+        activity.innerHTML = quizToolbar() + '<p class="sr-empty">There are no questions for this selection yet. Try another decade or category.</p>';
+        bindQuizToolbar();
+        return;
+      }
+      if (session.complete) { renderQuizResults(session); return; }
+      const question = session.questions[session.index];
+      if(mode!=='daily')recordQuestion(session,question);
+      if (question.answerKind === 'winner') { renderWinnerQuestion(session,question); return; }
+      const isPalette = question.answerKind === 'palette';
+      const paletteThreadLabel = question.thread?.label || 'Connected trio';
+      const answerButtonMarkup = choice => isPalette
+        ? `<button type="button" class="sr-answer sr-palette-card" data-answer="${esc(choice.key)}">${paletteCardPoster(choice.film || choice)}<span class="sr-palette-card-copy"><strong class="sr-palette-choice-title">${esc(choice.label)}</strong><small class="sr-palette-choice-year">${esc(choice.year)}</small></span><canvas class="sr-palette-mini-canvas" data-mini-stripes="${esc(choice.stripes)}" width="240" height="10" hidden aria-hidden="true"></canvas><span class="sr-answer-state" aria-hidden="true"></span></button>`
+        : `<button type="button" class="sr-answer" data-answer="${esc(choice.key)}"><span>${esc(choice.label)}</span><span class="sr-answer-state" aria-hidden="true"></span></button>`;
+      activity.innerHTML = `${mode === 'memory'||mode==='daily' ? quizToolbar() : ''}
+        <div class="sr-quiz-heading"><h2 tabindex="-1" id="sr-question-title">${esc(question.prompt)}</h2><div class="sr-quiz-heading-tools">${['frame','palette','signature'].includes(mode) ? `<div class="sr-frame-tools">${quizFilters(settings[mode].scope)}</div>` : ''}${progress(session)}</div></div>
+        <div class="sr-question-grid${isPalette ? ' sr-palette-grid' : ''}" aria-labelledby="sr-question-title">
+          ${mode==='frame'&&research?`<div class="lab-frame-question">${clueMarkup(question)}${research.secondLookMarkup(question,session)}</div>`:clueMarkup(question)}
+          <div>${isPalette ? `<p class="sr-scene-clue sr-palette-clue"><small>${esc(paletteThreadLabel)}</small><span>Match this full-runtime colour timeline to one of three connected works.</span></p>` : question.frame && question.clue ? `<p class="sr-scene-clue"><small>${esc(question.marker)}</small><span>${esc(question.clue)}</span></p>` : ''}<div class="sr-answer-list${isPalette ? ' sr-palette-cards' : ''}" role="group" aria-label="Choose an answer">${question.choices.map(answerButtonMarkup).join('')}</div>
+            <div class="sr-quiz-actions"><button type="button" class="sr-text-action" data-quiz-skip>Skip</button><button type="button" class="sr-primary" data-quiz-next hidden>${session.index === session.questions.length-1 ? 'See results' : 'Next'}</button></div>
+            <div class="sr-feedback" aria-live="polite" aria-atomic="true" hidden></div>
+          </div>
+        </div>`;
+      bindStillErrors(activity);
+      if (isPalette) bindPaletteStage(activity, question);
+      round2?.stageCut(activity,`quiz:${mode}:${question.key}:${session.index}`,'.sr-quiz-heading h2');
+      bindQuestionControls(session);
+    }
+
+    function bindQuestionControls(session) {
+      bindQuizToolbar();
+      for (const button of $$('[data-answer]', activity)) button.addEventListener('click', () => answerQuestion(button.dataset.answer));
+      $('[data-quiz-skip]', activity).addEventListener('click', () => answerQuestion(null));
+      $('[data-quiz-next]', activity).addEventListener('click', nextQuestion);
+      if(mode==='frame')research?.bindSecondLook(session.questions[session.index],session);
+      if (session.index < session.answers.length) showFeedback(session);
+    }
+
+    function renderWinnerQuestion(session,question) {
+      const scope = mode==='daily'?'':quizFilters(settings.winner.scope);
+      activity.innerHTML = `${mode==='daily'?dailyBanner(session):''}<div class="sr-winner-quiz"><div class="sr-winner-heading"><div><p class="screening-kicker">${esc(question.marker)} · ${esc(question.award.chapter)}</p><h2 tabindex="-1" id="sr-question-title">${esc(question.award.name)}</h2><p>Which did the archive choose?</p></div><div class="sr-quiz-heading-tools">${scope?`<div class="sr-frame-tools">${scope}</div>`:''}${progress(session)}</div></div>
+        <div class="sr-winner-options${mode==='daily'||difficulty==='challenge'?' is-challenge':''}" role="group" aria-labelledby="sr-question-title">${question.choices.map(choice=>{
+          const candidate = choice.candidate;
+          return `<button type="button" class="sr-answer sr-winner-option" data-answer="${esc(choice.key)}"><span class="sr-winner-posters${candidate.films.length>1?' is-portfolio':''}">${candidate.films.slice(0,4).map(film=>poster(film)).join('')}</span><span class="sr-winner-option-copy"><strong>${esc(candidate.title)}</strong>${candidate.detail ? `<small>${esc(candidate.detail)}</small>` : ''}</span><span class="sr-answer-state" aria-hidden="true"></span></button>`;
+        }).join('')}</div>
+        <div class="sr-quiz-actions"><button type="button" class="sr-text-action" data-quiz-skip>Skip</button><button type="button" class="sr-primary" data-quiz-next hidden>${session.index===session.questions.length-1?'See results':'Next'}</button></div><div class="sr-feedback" aria-live="polite" aria-atomic="true" hidden></div></div>`;
+      round2?.stageCut(activity,`quiz:${mode}:${question.key}:${session.index}`,'.sr-winner-heading h2');
+      bindQuestionControls(session);
+    }
+
+    function answerQuestion(key) {
+      const session = currentSession();
+      if (session.complete || session.index < session.answers.length) return;
+      const question = session.questions[session.index];
+      if (key !== null && !question.choices.some(choice => choice.key === key)) return;
+      session.answers.push(key);
+      if(mode==='daily')persistDaily(session);
+      showFeedback(session, true);
+    }
+
+    function showFeedback(session, moveFocus = false) {
+      const question = session.questions[session.index];
+      const answer = session.answers[session.index];
+      for (const button of $$('[data-answer]', activity)) {
+        const correct = button.dataset.answer === question.correct.key;
+        const picked = button.dataset.answer === answer;
+        button.disabled = true;
+        button.classList.toggle('is-correct', correct);
+        button.classList.toggle('is-incorrect', picked && !correct);
+        const state = correct ? 'Correct' : picked ? 'Your pick' : '';
+        $('.sr-answer-state',button).textContent = state;
+        if (state) button.setAttribute('aria-label', `${question.choices.find(choice=>choice.key===button.dataset.answer)?.label || ''} — ${state}`);
+        const miniCanvas = $('.sr-palette-mini-canvas', button);
+        if (miniCanvas) {
+          miniCanvas.hidden = false;
+          requestAnimationFrame(() => paintPaletteCanvas(miniCanvas, miniCanvas.dataset.miniStripes, false));
+        }
+      }
+      const next = $('[data-quiz-next]', activity);
+      next.hidden = false;
+      $('[data-quiz-skip]', activity).hidden = true;
+      const film = question.film;
+      const references = question.award ? [question.award] : (film.wins.length ? film.wins : film.mentions).slice(0,2);
+      const label = answer === question.correct.key ? 'That’s right.' : answer === null ? 'The answer' : 'Not quite.';
+      const feedback = $('.sr-feedback', activity);
+      feedback.hidden = false;
+      if (question.answerKind === 'winner') {
+        const candidate = question.candidate;
+        feedback.innerHTML = `<p class="sr-feedback-kicker">${label}</p><div class="sr-winner-feedback"><div><strong>${esc(candidate.title)}</strong>${candidate.detail ? `<p>${esc(candidate.detail)}</p>` : ''}</div></div>`;
+      } else if(question.answerKind==='pair') {
+        feedback.innerHTML=`<p class="sr-feedback-kicker">${label} · ${esc(question.correct.label)}</p><p class="sr-pair-explanation">${esc(question.explanation)}</p>`;
+      } else if (question.answerKind === 'palette') {
+        const entry = question.paletteEntry;
+        const credits = [question.thread?.label, entry.director && question.thread?.role !== 'director' && `Dir. ${entry.director}`, entry.cinematographer && question.thread?.role !== 'dp' && `DP ${entry.cinematographer}`].filter(Boolean).slice(0, 2).join(' · ');
+        const artMarkup = film.poster ? poster(film) : paletteEmblem(entry);
+        const archiveAction = entry.inArchive ? `<div class="sr-feedback-links"><a href="${esc(film.href)}">Open film in the archive</a></div>` : '';
+        feedback.innerHTML = `<p class="sr-feedback-kicker">${label}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${artMarkup}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${credits ? `<p>${esc(credits)}</p>` : references.length ? `<p>${references.map(item => esc(item.name)).join(' · ')}</p>` : ''}${archiveAction}</div></div>`;
+      } else feedback.innerHTML = `<p class="sr-feedback-kicker">${label}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${poster(film)}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${references.length ? `<p>${film.wins.length && !question.award ? 'Awards: ' : ''}${references.map(item => esc(item.name)).join(' · ')}</p>` : ''}</div></div>`;
+      if(research&&mode==='frame'){
+        feedback.insertAdjacentHTML('beforeend',research.answerBridge(question,mode));
+        research.afterAnswer(question,session);
+      }
+      if (moveFocus) next.focus({preventScroll:true});
+    }
+
+    function nextQuestion() {
+      const session = currentSession();
+      if (session.index >= session.answers.length) return;
+      if (session.index >= session.questions.length-1) session.complete = true;
+      else session.index++;
+      if(mode==='daily')persistDaily(session);
+      renderQuiz();
+      focusHeading(activity);
+    }
+
+    function renderQuizResults(session) {
+      const count = session.questions.filter((question,index) => question.correct.key === session.answers[index]).length;
+      const daily=mode==='daily';
+      const paletteScopeLabel = mode === 'palette' ? (data.paletteScopes || []).find(([k]) => k === settings.palette.scope)?.[1] || 'All cinema' : '';
+      const kickerMeta = mode === 'palette' ? ` · ${paletteScopeLabel}` : (!daily&&refinedQuestions?' · '+(difficulty==='challenge'?'Challenge':'Classic'):'');
+      activity.innerHTML = `${quizToolbar()}<div class="sr-results-header"><div><span class="screening-kicker">${nameOfMode[mode]}${esc(kickerMeta)}</span><h2 tabindex="-1">${count} of ${session.questions.length}.</h2><p>${daily?'Today’s screening is complete. Come back tomorrow.':mode==='palette'?'Five films read through colour and light.':'A little more of the archive to remember.'}</p></div><div class="sr-result-actions"><p id="sr-result-save-status" role="status"></p><button type="button" class="${daily?'sr-primary':'sr-secondary'}" data-quiz-download><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>Download result</button>${daily?'':'<button type="button" class="sr-primary" data-quiz-replay>Play again</button>'}</div></div><ol class="sr-result-list">${session.questions.map((question,index) => {
+        const picked = question.choices.find(choice => choice.key === session.answers[index]);
+        const match = question.correct.key === session.answers[index];
+        if (question.answerKind === 'winner') return `<li>${poster(question.film)}<div><strong><a href="${esc(question.award.href)}">${esc(question.award.name)}</a></strong><p>${esc(question.correct.label)} · ${esc(question.marker)}${!match && picked?` · You chose ${esc(picked.label)}`:''}</p></div><span class="sr-result-status${match?' is-match':''}">${match?'Correct':picked?'Missed':'Skipped'}</span></li>`;
+        if(question.answerKind==='pair')return `<li>${poster(question.film)}<div><strong>${question.films.map(film=>`<a href="${esc(film.href)}">${esc(film.title)}</a>`).join(' &amp; ')}</strong><p>${esc(question.correct.label)}${!match&&picked?` · You chose ${esc(picked.label)}`:''}</p></div><span class="sr-result-status${match?' is-match':''}">${match?'Correct':picked?'Missed':'Skipped'}</span></li>`;
+        if (question.answerKind === 'palette') {
+          const entry = question.paletteEntry;
+          const artMarkup = question.film.poster ? poster(question.film) : paletteEmblem(entry);
+          const credits = [question.film.year, question.thread?.label || (entry.director && `Dir. ${entry.director}`), !match && picked && `You chose ${picked.label}`].filter(Boolean).join(' · ');
+          const titleMarkup = entry.inArchive ? `<a href="${esc(question.film.href)}">${esc(question.film.title)}</a>` : esc(question.film.title);
+          return `<li class="sr-palette-result-row">${artMarkup}<div class="sr-palette-result-copy"><strong>${titleMarkup}</strong><p>${esc(credits)}</p><canvas class="sr-palette-result-strip" data-result-stripes="${esc(entry.stripes)}" width="360" height="12" aria-hidden="true"></canvas></div><span class="sr-result-status${match ? ' is-match' : ''}">${match ? 'Correct' : picked ? 'Missed' : 'Skipped'}</span></li>`;
+        }
+        return `<li>${poster(question.film)}<div><strong><a href="${esc(question.film.href)}">${esc(question.film.title)}</a></strong><p>${['composer','detail','credit'].includes(question.answerKind) ? `${esc(question.correct.label)}${!match && picked ? ` · You chose ${esc(picked.label)}` : ''}` : !match && picked ? `You chose ${esc(picked.label)}` : `${esc(question.film.year)}`}</p></div><span class="sr-result-status${match ? ' is-match' : ''}">${match ? 'Correct' : picked ? 'Missed' : 'Skipped'}</span></li>`;
+      }).join('')}</ol>`;
+      for (const strip of $$('[data-result-stripes]', activity)) paintPaletteCanvas(strip, strip.dataset.resultStripes, false);
+      if(research){
+        const hint=mode==='frame'&&research.hintResult(session);
+        if(hint)$('.sr-results-header > div > p',activity)?.append(' '+hint);
+        if(daily)activity.insertAdjacentHTML('beforeend',research.resultBridge(session,mode));
+      }
+      bindQuizToolbar();
+      $('[data-quiz-replay]',activity)?.addEventListener('click', () => { currentSession(true); renderQuiz(); focusHeading(activity); });
+      $('[data-quiz-download]',activity)?.addEventListener('click',async event=>{
+        const button=event.currentTarget,status=$('#sr-result-save-status',activity), quizName=nameOfMode[mode];
+        button.disabled=true;status.textContent='Preparing image…';
+        try{
+          const level=daily?'Daily Challenge':mode==='palette'?paletteScopeLabel:difficulty==='challenge'?'Challenge':'Classic';
+          const assisted=mode==='frame'&&research?.hintResult(session);
+          const blob=await createQuizResultCard(session,quizName,assisted?level+' · Second look':level);
+          const url=URL.createObjectURL(blob);
+          const anchor=document.createElement('a');anchor.href=url;anchor.download=daily?`TS-Archive-Daily-${session.date}.png`:`TS-Archive-${quizName.replace(/\s+/g,'-')}-Result.png`;document.body.append(anchor);anchor.click();anchor.remove();
+          setTimeout(()=>URL.revokeObjectURL(url),3000);status.textContent='Image ready.';
+        }catch{status.textContent='Could not save the image. Please try again.';}
+        finally{button.disabled=false;}
+      });
+    }
+
+    function edition() { return archive.ballotEditions.get(ballotEditionId) || archive.ballotEditions.values().next().value; }
+    function record() { return records[edition().id]; }
+    function ballotToolbar(current, count, review) {
+      return `<div class="sr-ballot-toolbar"><div class="sr-segment" role="group" aria-label="Ballot edition">${[...archive.ballotEditions.values()].map(item => `<button type="button" data-ballot-edition="${esc(item.id)}" aria-pressed="${item.id === current.id}">${esc(item.period)}</button>`).join('')}</div><div><span class="sr-ballot-count" aria-live="polite">${count} of ${current.awards.length} picked</span>${!review ? `<button type="button" class="sr-secondary" data-ballot-review${count ? '' : ' disabled'}>Review picks</button>` : ''}</div></div>`;
+    }
+
+    function candidateMarkup(candidate, current) {
+      return `<button type="button" class="sr-ballot-choice" data-ballot-pick="${esc(candidate.key)}" aria-pressed="${current === candidate.key}"><span class="sr-ballot-posters${candidate.films.length > 1 ? ' is-portfolio' : ''}">${candidate.films.slice(0,4).map(film => poster(film,'sr-ballot-poster')).join('') || '<span class="sr-ballot-poster sr-poster-placeholder" aria-hidden="true"></span>'}</span><span class="sr-ballot-entry"><strong>${esc(candidate.title)}</strong>${candidate.detail ? `<small>${esc(candidate.detail)}</small>` : ''}</span><span class="sr-pick-radio" aria-hidden="true"></span></button>`;
+    }
+
+    function bindEditionButtons() {
+      for (const button of $$('[data-ballot-edition]',activity)) button.addEventListener('click', () => {
+        const next = button.dataset.ballotEdition;
+        if (!archive.ballotEditions.has(next) || ballotEditionId === next) return;
+        ballotEditionId = next;
+        ballotView = 'vote'; confirmClear = false;
+        persistBallot();
+        renderBallot();
+        $(`[data-ballot-edition="${next}"]`,activity)?.focus({preventScroll:true});
+      });
+    }
+
+    function renderBallot() {
+      const current = edition(), saved = record();
+      if (!current || !saved || !current.awards.length) { activity.innerHTML = '<p class="sr-empty">There are no alternate ballot categories in this edition yet.</p>'; return; }
+      if (ballotView === 'review') { renderBallotReview(current,saved); return; }
+      let index = current.awards.findIndex(award => award.id === saved.cursor);
+      if (index < 0) index = 0;
+      const award = current.awards[index];
+      const voted = saved.votes[award.id];
+      const count = Object.keys(saved.votes).length;
+      activity.innerHTML = `<div class="sr-ballot" data-decade="${current.id.slice(0,4)}">${ballotToolbar(current,count,false)}
+        <div class="sr-ballot-heading"><div><p class="screening-kicker">${esc(award.chapter || 'The awards')}</p><h2 tabindex="-1">${esc(award.name)}</h2></div>${select('Category','sr-ballot-category',current.awards.map(item => [item.id, item.name + (saved.votes[item.id] ? ' · Picked' : '')]),award.id)}</div>
+        <div class="sr-ballot-grid" role="group" aria-label="Choose your winner">${award.candidates.map(candidate => candidateMarkup(candidate,voted)).join('')}</div>
+        <div class="sr-ballot-actions"><button type="button" class="sr-secondary" data-ballot-prev${index ? '' : ' disabled'}>Previous</button><div><button type="button" class="sr-text-action" data-ballot-remove hidden>Clear choice</button><button type="button" class="sr-primary" data-ballot-next>${index === current.awards.length-1 ? 'Review ballot' : voted ? 'Next' : 'Skip'}</button></div></div>
+        <p class="sr-ballot-note">${storageAvailable ? 'Your choices are stored on this device only.' : 'Your choices are kept for this visit.'} The archive’s original picks remain unchanged.</p></div>`;
+      bindEditionButtons();
+      $('#sr-ballot-category',activity).addEventListener('change',event => {
+        saved.cursor = event.target.value; persistBallot(); renderBallot(); $('#sr-ballot-category',activity)?.focus({preventScroll:true});
+      });
+      function setPick(key) {
+        if (key && !award.candidates.some(candidate => candidate.key === key)) return;
+        if (key) saved.votes[award.id] = key;
+        else delete saved.votes[award.id];
+        persistBallot();
+        refreshBallotPick();
+      }
+      function refreshBallotPick() {
+        const pick = saved.votes[award.id];
+        for (const button of $$('[data-ballot-pick]',activity)) button.setAttribute('aria-pressed',String(button.dataset.ballotPick === pick));
+        const number = Object.keys(saved.votes).length;
+        $('.sr-ballot-count',activity).textContent = `${number} of ${current.awards.length} picked`;
+        $('[data-ballot-review]',activity).disabled = !number;
+        $('[data-ballot-remove]',activity).hidden = !pick;
+        if (index !== current.awards.length-1) $('[data-ballot-next]',activity).textContent = pick ? 'Next' : 'Skip';
+        const selected = $('#sr-ballot-category',activity).selectedOptions[0];
+        selected.textContent = award.name + (pick ? ' · Picked' : '');
+        $('.sr-ballot-note',activity).textContent = `${storageAvailable ? 'Your choices are stored on this device only.' : 'Your choices are kept for this visit.'} The archive’s original picks remain unchanged.`;
+      }
+      for (const button of $$('[data-ballot-pick]',activity)) button.addEventListener('click',() => setPick(button.dataset.ballotPick));
+      $('[data-ballot-remove]',activity).addEventListener('click',() => setPick(null));
+      const review = () => { ballotView = 'review'; confirmClear = false; persistBallot(); renderBallot(); focusHeading(activity); };
+      $('[data-ballot-review]',activity).addEventListener('click',review);
+      $('[data-ballot-prev]',activity).addEventListener('click',() => { if (index > 0) { saved.cursor = current.awards[index-1].id; persistBallot(); renderBallot(); focusHeading(activity); } });
+      $('[data-ballot-next]',activity).addEventListener('click',() => {
+        if (index >= current.awards.length-1) review();
+        else { saved.cursor = current.awards[index+1].id; persistBallot(); renderBallot(); focusHeading(activity); }
+      });
+      refreshBallotPick();
+    }
+
+    function summaryPick(candidate, label) {
+      return `<div><span class="sr-summary-mobile-label">${label}</span><div class="sr-summary-pick">${poster(candidate.films[0])}<div><strong>${esc(candidate.title)}</strong>${candidate.detail ? `<small>${esc(candidate.detail)}</small>` : ''}</div></div></div>`;
+    }
+
+    function renderBallotReview(current,saved) {
+      const summary = data.ballotSummary(current, saved);
+      activity.innerHTML = `<div class="sr-ballot" data-decade="${current.id.slice(0,4)}">${ballotToolbar(current,summary.total,true)}
+        <div class="sr-results-header"><div><p class="screening-kicker">${esc(current.period)} · The alternate ballot</p><h2 tabindex="-1">Your ballot.</h2><p>${summary.total ? `${summary.total} ${summary.total === 1 ? 'choice' : 'choices'} · ${summary.matches} shared with the archive` : 'You haven’t made any choices yet.'}</p></div><button type="button" class="sr-secondary" data-ballot-edit>${summary.total ? 'Edit choices' : 'Start choosing'}</button></div>
+        ${summary.total ? `<div class="sr-ballot-summary" aria-label="Your choices compared with the archive"><div class="sr-summary-heading"><span>Category</span><span>Your choice</span><span>Archive choice</span></div>${summary.rows.map(({award,picked,archive:original,match}) => `<div class="sr-summary-row"><a class="sr-summary-category" href="${esc(award.href)}">${esc(award.name)}${match ? '<span class="sr-summary-match">Same choice</span>' : ''}</a>${summaryPick(picked,'Your choice')}${summaryPick(original,'Archive choice')}</div>`).join('')}</div>
+        <div class="sr-summary-actions"><button type="button" class="sr-primary" data-ballot-download title="Save only your picks with film posters">Save my ballot</button><button type="button" class="sr-text-action" data-ballot-reset>${confirmClear ? 'Keep choices' : 'Clear choices'}</button><p class="sr-download-status" role="status" hidden></p></div>${confirmClear ? `<div class="sr-reset-confirm"><span>Clear your picks for ${esc(current.period)}?</span><button type="button" class="sr-secondary" data-ballot-confirm-clear>Clear this ballot</button></div>` : ''}` : ''}</div>`;
+      bindEditionButtons();
+      $('[data-ballot-edit]',activity).addEventListener('click',() => { ballotView = 'vote'; confirmClear = false; renderBallot(); focusHeading(activity); });
+      $('[data-ballot-reset]',activity)?.addEventListener('click',() => { confirmClear = !confirmClear; renderBallot(); $('[data-ballot-reset]',activity)?.focus({preventScroll:true}); });
+      $('[data-ballot-confirm-clear]',activity)?.addEventListener('click',() => {
+        records[current.id] = data.cleanBallot(current,null); persistBallot(); ballotView = 'vote'; confirmClear = false; renderBallot(); focusHeading(activity);
+      });
+      const save = $('[data-ballot-download]',activity);
+      save?.addEventListener('click', async () => {
+        const message = $('.sr-download-status',activity);
+        save.disabled = true;
+        message.hidden = false; message.textContent = 'Preparing your image…';
+        try {
+          const blob = await createBallotCard(current,summary);
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url; link.download = `TS-Archive-My-Ballot-${current.id}.png`;
+          document.body.append(link); link.click(); link.remove();
+          setTimeout(() => URL.revokeObjectURL(url),15000);
+          message.textContent = 'Your ballot image, with your choices only, is ready to share.';
+        } catch { message.textContent = 'The image could not be saved. Please try again.'; }
+        finally { save.disabled = false; }
+      });
+    }
+
+    function namedFrame(entry, className = '', lazy = false, sizes = lazy ? '(max-width: 680px) 46vw, 320px' : '(max-width: 680px) 94vw, (min-width: 1440px) 1050px, 84vw') {
+      const {film,frame} = entry;
+      return `<img class="${className}" ${imageAttrs(frame.path,sizes,lazy?320:960)} width="${frame.width}" height="${frame.height}" alt="${esc(film.title)}" loading="${lazy?'lazy':'eager'}" decoding="async"${lazy?'':' fetchpriority="high"'}>`;
+    }
+
+    function renderMatchup() {
+      if (matchupRound.complete) { renderMatchupResults(); return; }
+      const {index,order,choices}=matchupRound, pair=matchupPairs.get(order[index]);
+      if (!pair) { activity.innerHTML='<p class="sr-empty">More cinematic matchups are coming.</p>'; return; }
+      const chosen=choices[pair.id];
+      const last=index===order.length-1;
+      activity.innerHTML = `<div class="sr-matchup"><div class="sr-matchup-heading"><div><p class="screening-kicker">${esc(pair.theme)}</p><h2 tabindex="-1">${esc(pair.prompt)}</h2></div><div class="sr-matchup-meta"><span>${refinedQuestions?'No right answer.':'No right answer. Just your cinema.'}</span><div class="sr-matchup-progress" role="progressbar" aria-label="Matchup progress" aria-valuemin="1" aria-valuemax="${order.length}" aria-valuenow="${index+1}"><span>Pair ${index+1} of ${order.length}</span><span class="sr-matchup-progress-track" aria-hidden="true"><span style="--progress:${100*(index+1)/order.length}%"></span></span></div></div></div>
+        <div class="sr-match-grid" role="group" aria-label="Choose between two films">${pair.entries.map(entry=>`<button type="button" class="sr-match-choice" data-match-choice="${esc(entry.film.key)}" aria-pressed="${chosen===entry.film.key}"><span class="sr-match-image">${namedFrame(entry,'',false,'(max-width: 680px) 94vw, 45vw')}</span><span class="sr-match-copy"><span><strong>${esc(entry.film.title)}</strong><small>${esc(entry.film.year)}</small></span><span class="sr-match-mark" aria-hidden="true"></span></span></button>`).join('')}</div>
+        <div class="sr-match-footer"><button type="button" class="sr-secondary" data-match-prev${index===0?' disabled':''}>Previous</button><div class="sr-match-buttons"><button type="button" class="sr-text-action" data-match-finish hidden>Finish round</button><button type="button" class="sr-primary" data-match-next>${last?'See my results':'Skip'}</button></div></div></div>`;
+      function updateChoice() {
+        const selected = choices[pair.id];
+        for (const button of $$('[data-match-choice]',activity)) button.setAttribute('aria-pressed',String(button.dataset.matchChoice===selected));
+        const film = pair.entries.find(entry=>entry.film.key===selected)?.film;
+        $('[data-match-next]',activity).textContent = last ? 'See my results' : film?'Next matchup':'Skip';
+        $('[data-match-finish]',activity).hidden = last || Object.keys(choices).length<4;
+      }
+      for (const button of $$('[data-match-choice]',activity)) button.addEventListener('click',()=>{
+        const key=button.dataset.matchChoice;
+        if (choices[pair.id]===key) delete choices[pair.id]; else choices[pair.id]=key;
+        persistMatchup();updateChoice();
+      });
+      $('[data-match-prev]',activity).addEventListener('click',()=>{if(index>0){matchupRound.index--;persistMatchup();renderMatchup();focusHeading(activity);}});
+      const finish=()=>{matchupRound.complete=true;persistMatchup();renderMatchupResults();focusHeading(activity);};
+      $('[data-match-finish]',activity).addEventListener('click',finish);
+      $('[data-match-next]',activity).addEventListener('click',()=>{
+        if (last) {finish();return;}
+        matchupRound.index++;persistMatchup();
+        renderMatchup();focusHeading(activity);
+      });
+      updateChoice();
+      round2?.stageCut(activity,`matchup:${pair.id}:${index}`,'.sr-matchup-heading h2');
+    }
+
+    function renderMatchupResults() {
+      releaseTasteCard();
+      const summary=data.matchupSummary(archive,matchupRound);
+      const {profile, representative, traits, picks, recommendations, total, eligible}=summary;
+      if (!profile) {
+        activity.innerHTML=`<div class="sr-results-header"><div><p class="screening-kicker">This or That</p><h2 tabindex="-1">Your cinema awaits.</h2><p>You skipped every pairing. Make a few choices to discover your cinematic taste.</p></div><button type="button" class="sr-primary" data-taste-review>Return to the pairings</button></div>`;
+      } else {
+        const film=representative.film,frame=representative.frame;
+        activity.innerHTML=`<article class="sr-taste-result" aria-label="Your cinematic taste">
+          <div class="sr-taste-hero"><div class="sr-taste-hero-art" aria-hidden="true"><img ${imageAttrs(frame.path,'(max-width: 680px) 94vw, 920px',960)} width="${frame.width}" height="${frame.height}" alt=""></div><div class="sr-taste-hero-copy"><p class="screening-kicker">Your cinematic taste · ${total} ${total===1?'choice':'choices'}</p><h2 tabindex="-1">${esc(profile.title)}.</h2><p>${total<4?'A first impression. ':''}${esc(profile.description)}</p><div class="sr-taste-signature">${traits.map(trait=>`<span>${esc(trait.label)}</span>`).join('')}</div></div><a class="sr-taste-cover-credit" href="${esc(film.href)}">${esc(film.title)} · ${esc(film.year)}</a></div>
+          <div class="sr-taste-actions"><button type="button" class="sr-primary" data-taste-download aria-controls="sr-taste-export" aria-expanded="false">Save my taste card</button><button type="button" class="sr-secondary" data-taste-review>Review choices</button><button type="button" class="sr-text-action" data-taste-restart>Start another round</button><p class="sr-download-status" role="status" hidden></p></div>
+          <section class="sr-taste-export" id="sr-taste-export" aria-label="Your shareable taste card" hidden><img alt="Your shareable cinematic taste card"><div><h3>Take your cinema with you.</h3><p>Your taste profile and every film you picked, with its poster.</p><a class="sr-primary" download="TS-Archive-My-Cinematic-Taste.png">Download PNG</a><button type="button" class="sr-text-action" data-taste-close>Close preview</button></div></section>
+          <section class="sr-taste-section"><div class="sr-taste-section-heading"><h3>What stays with you.</h3><p>A reading of the films you picked.</p></div><div class="sr-taste-traits">${traits.map(trait=>`<div class="sr-taste-trait"><a href="${esc(trait.evidence.film.href)}" aria-label="Open ${esc(trait.evidence.film.title)}">${poster(trait.evidence.film)}</a><div><strong>${esc(trait.label)}</strong><p>${esc(trait.evidence.taste.note)}</p><small>In your choices: <a href="${esc(trait.evidence.film.href)}">${esc(trait.evidence.film.title)}</a></small></div></div>`).join('')}</div></section>
+          ${recommendations.length?`<section class="sr-taste-section"><div class="sr-taste-section-heading"><h3>For your watchlist.</h3><p>Other films from the archive, inspired by your taste.</p></div><div class="sr-taste-recommendations">${recommendations.map(({film:recommended,trait,note,evidence})=>`<a class="sr-taste-recommendation" href="${esc(recommended.href)}">${poster(recommended)}<div><span class="sr-taste-rec-label">${esc(trait.label)}</span><strong>${esc(recommended.title)}</strong><small>${esc(recommended.year)}</small><p>${esc(note || evidence.join(' · ') || trait.short)}</p></div></a>`).join('')}</div></section>`:''}
+          <details class="sr-taste-picks"${total<=4?' open':''}><summary><span>Your selections <small>${total}</small></span>${chevron(1)}</summary><div class="sr-taste-picked-grid">${picks.map(pick=>`<a href="${esc(pick.film.href)}" class="sr-taste-pick">${poster(pick.film)}<div><strong>${esc(pick.film.title)}</strong><small>${esc(pick.film.year)} · ${esc(pick.pair.theme)}</small></div></a>`).join('')}</div></details>
+          <p class="sr-match-note">A playful reading of ${total} ${total===1?'selection':'selections'} from ${eligible} pairings — not a personality test. Your choices stay on this device.</p></article>`;
+      }
+      if(profile&&research)activity.insertAdjacentHTML('beforeend',research.bulkBridge(picks,'This or That','Keep my choices'));
+      $('[data-taste-review]',activity)?.addEventListener('click',()=>{releaseTasteCard();matchupRound.complete=false;matchupRound.index=0;persistMatchup();renderMatchup();focusHeading(activity);});
+      $('[data-taste-restart]',activity)?.addEventListener('click',()=>{releaseTasteCard();matchupRound=data.cleanMatchupRound(archive,null,Math.random,false);persistMatchup();renderMatchup();focusHeading(activity);});
+      const save=$('[data-taste-download]',activity);
+      save?.addEventListener('click',async()=>{
+        const message=$('.sr-download-status',activity);
+        const panel=$('#sr-taste-export',activity);
+        if(tasteCardURL){panel.hidden=false;save.setAttribute('aria-expanded','true');return;}
+        save.disabled=true;message.hidden=false;message.textContent='Preparing your image…';
+        try {
+          const blob=await createTasteCard(summary);
+          if(!save.isConnected)return;
+          tasteCardURL=URL.createObjectURL(blob);
+          $('img',panel).src=tasteCardURL;
+          $('a[download]',panel).href=tasteCardURL;
+          panel.hidden=false;save.setAttribute('aria-expanded','true');
+          message.textContent='Your taste card is ready. Download the PNG below.';
+        } catch {message.textContent='Your card could not be prepared. Please try again.';}
+        finally {save.disabled=false;}
+      });
+      $('[data-taste-close]',activity)?.addEventListener('click',()=>{$('#sr-taste-export',activity).hidden=true;save.setAttribute('aria-expanded','false');$('.sr-download-status',activity).hidden=true;save.focus({preventScroll:true});});
+    }
+
+    const chevron = direction => `<svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${direction<0?'M12.5 4.5 7 10l5.5 5.5':'M7.5 4.5 13 10l-5.5 5.5'}"/></svg>`;
+
+    function updateJourneyLocation() {
+      try {
+        const url=new URL(location.href);
+        if(journeyId)url.searchParams.set('journey',journeyId);else url.searchParams.delete('journey');
+        if(editorialJourneys?.enabled()) {
+          const entry=archive.journeys.find(item=>item.id===journeyId)?.entries[journeyIndex];
+          if(entry)url.searchParams.set('shot',entry.film.slug);else url.searchParams.delete('shot');
+        }
+        history.replaceState(history.state,'',url);
+      } catch {}
+    }
+
+    function renderJourneys(fade = false, restoreFocus = '') {
+      const journey = archive.journeys.find(item=>item.id===journeyId);
+      const curated=editorialJourneys?.enabled();
+      document.body.classList.toggle('ts-journey-active',Boolean(curated&&journey));
+      setJourneyDirectoryCover(!journey);
+      if (!journey) {
+        activity.innerHTML = `<div class="sr-journey-grid${curated?' ts-journey-grid':''}" aria-label="Film journeys">${archive.journeys.map(item=>`<button type="button" class="sr-journey-tile" data-open-journey="${esc(item.id)}"><span class="sr-journey-cover">${namedFrame(item.entries[0],'',true,'(max-width: 860px) 46vw, (min-width: 2400px) 600px, 29vw')}</span><span class="sr-journey-tile-copy"><strong>${esc(item.title)}</strong><small>${esc(item.description)}</small></span></button>`).join('')}</div>`;
+        for (const button of $$('[data-open-journey]',activity)) button.addEventListener('click',()=>{journeyId=button.dataset.openJourney;journeyIndex=0;updateJourneyLocation();renderJourneys();focusHeading(activity);});
+        if(restoreFocus){
+          const previous=$(restoreFocus,activity);
+          previous?.focus({preventScroll:true});
+          previous?.scrollIntoView({block:'nearest',behavior:'instant'});
+        }
+        return;
+      }
+      journeyIndex=Math.max(0,Math.min(journey.entries.length-1,journeyIndex));
+      const entry=journey.entries[journeyIndex];
+      const back='<button type="button" class="sr-text-action" data-journey-back>All journeys</button>';
+      const controls=`<div class="sr-journey-nav"><button type="button" class="sr-journey-control" data-journey-step="-1" aria-label="Previous film" title="Previous film"${journeyIndex===0?' disabled':''}>${chevron(-1)}</button><button type="button" class="sr-journey-control" data-journey-step="1" aria-label="Next film" title="Next film"${journeyIndex===journey.entries.length-1?' disabled':''}>${chevron(1)}</button></div>`;
+      if(curated){
+        const filmHref=esc(editorialJourneys.filmHref(journey,entry));
+        const titleLink=round2?.enabled('15')?`<a class="ts-journey-title-link" href="${filmHref}" title="Open ${esc(entry.film.title)}">${esc(entry.film.title)}</a>`:esc(entry.film.title);
+        const filmAction=round2?.enabled('15')?'':`<a href="${filmHref}" class="ts-journey-film-link">Film file <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="2.5" width="13" height="15" rx="1.5"/><path d="M7 7h6M7 10h6M7 13h4"/></svg></a>`;
+        activity.innerHTML=`<div class="sr-journey-detail ts-journey-detail"><div class="sr-journey-heading ts-journey-heading"><div>${back}<h2 tabindex="-1">${esc(journey.title)}</h2><p>${esc(journey.description)}</p></div></div>
+          <div class="sr-journey-stage${fade?' sr-journey-fade':''}" aria-label="${esc(entry.film.title)} still">${namedFrame(entry)}</div>
+          <div class="ts-journey-reading"><div class="ts-journey-reading-copy"><div><h3 lang="en">${titleLink}</h3><span>${esc(entry.film.year)}</span></div><p>${esc(entry.editorialNote||journey.description)}</p></div><div class="ts-journey-actions">${filmAction}${controls}</div></div>
+          <div class="sr-journey-reel ts-journey-reel" role="group" aria-label="Films in this journey">${journey.entries.map((item,index)=>`<button type="button" data-journey-frame="${index}" aria-label="${esc(item.film.title)}" title="${esc(item.film.title)}" aria-pressed="${journeyIndex===index}"><span class="ts-journey-thumb">${namedFrame(item,'',true)}</span><span class="ts-journey-thumb-title">${esc(item.film.title)}</span></button>`).join('')}</div>
+          <div class="ts-journey-foot"><a href="index.html?topic=${encodeURIComponent(journey.mood||'Atmosphere')}#moods">Explore ${esc(journey.mood||'Atmosphere')} in the archive</a></div></div>`;
+      }else activity.innerHTML=`<div class="sr-journey-detail"><div class="sr-journey-heading"><div>${back}<h2 tabindex="-1">${esc(journey.title)}</h2><p>${esc(journey.description)}</p></div></div>
+        <div class="sr-journey-stage${fade?' sr-journey-fade':''}" aria-label="${esc(entry.film.title)} still">${namedFrame(entry)}</div>
+        <div class="sr-journey-caption"><div><strong>${esc(entry.film.title)}</strong><small>${esc(entry.film.year)}</small><a href="${esc(entry.film.href)}">Open film</a></div>${controls}</div>
+        <div class="sr-journey-reel" role="group" aria-label="Films in this journey">${journey.entries.map((item,index)=>`<button type="button" data-journey-frame="${index}" aria-label="${esc(item.film.title)}" title="${esc(item.film.title)}" aria-pressed="${journeyIndex===index}">${namedFrame(item,'',true)}</button>`).join('')}</div></div>`;
+      $('[data-journey-back]',activity).addEventListener('click',()=>{const previous=journeyId;journeyId='';journeyIndex=0;updateJourneyLocation();renderJourneys(false,curated?`[data-open-journey="${previous}"]`:'');if(!curated)focusHeading(activity);});
+      for(const button of $$('[data-journey-step]',activity)) button.addEventListener('click',()=>stepJourney(Number(button.dataset.journeyStep),`[data-journey-step="${button.dataset.journeyStep}"]`));
+      for(const button of $$('[data-journey-frame]',activity)) button.addEventListener('click',()=>{
+        const next=Number(button.dataset.journeyFrame);if(next!==journeyIndex){journeyIndex=next;if(curated)updateJourneyLocation();renderJourneys(true,`[data-journey-frame="${next}"]`);}
+      });
+      if(restoreFocus) $(restoreFocus,activity)?.focus({preventScroll:true});
+      if(curated){
+        const rail=$('.ts-journey-reel',activity),selected=$('[data-journey-frame][aria-pressed="true"]',rail);
+        if(selected&&rail.scrollWidth>rail.clientWidth){const a=selected.getBoundingClientRect(),b=rail.getBoundingClientRect();if(a.right>b.right)rail.scrollLeft+=a.right-b.right+4;else if(a.left<b.left)rail.scrollLeft+=a.left-b.left-4;}
+      }
+      const stage=$('.sr-journey-stage',activity);
+      const fileLink=$('.ts-journey-title-link, .ts-journey-film-link, .sr-journey-caption a',activity);
+      if(fileLink)window.ArchiveContinuity?.prefetch(fileLink.href,fileLink);
+      let touch;
+      stage.addEventListener('touchstart',event=>{touch=event.touches.length===1?{x:event.touches[0].clientX,y:event.touches[0].clientY,id:event.touches[0].identifier}:null;},{passive:true});
+      stage.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+      stage.addEventListener('touchend',event=>{const start=touch;touch=null;const end=start&&[...event.changedTouches].find(item=>item.identifier===start.id);if(!end)return;const x=end.clientX-start.x,y=end.clientY-start.y;if(Math.abs(x)>=45&&Math.abs(x)>Math.abs(y)*1.4)stepJourney(x<0?1:-1);},{passive:true});
+      const next=journey.entries[journeyIndex+1];
+      if(next&&!navigator.connection?.saveData){const displayWidth=Math.min(innerWidth*.84,1050);asset.preload(asset.select(imageMedia,next.frame.path,displayWidth).src,'low');}
+    }
+
+    function stepJourney(direction,restoreFocus='') {
+      const journey=archive.journeys.find(item=>item.id===journeyId);
+      const next=journeyIndex+direction;
+      if(!journey||next<0||next>=journey.entries.length)return;
+      journeyIndex=next;
+      if(editorialJourneys?.enabled())updateJourneyLocation();
+      renderJourneys(true,restoreFocus);
+    }
+
+    function renderActivity() {
+      if(mode!=='journeys'){document.body.classList.remove('ts-journey-active');setJourneyDirectoryCover(false);}
+      const sp=new URLSearchParams(location.search);
+      setThreadsDirectoryCover(mode==='threads'&&!sp.get('person')&&!sp.get('credit')&&!sp.get('film'));
+      setPaletteIntroCover(mode==='palette'&&!paletteStarted);
+      research?.enter(mode);
+      if(researchModes.has(mode)&&research){research.render(mode);return;}
+      if (mode === 'ballot') renderBallot();
+      else if (mode === 'matchup') renderMatchup();
+      else if (mode === 'journeys') renderJourneys();
+      else if (mode === 'palette' && !paletteStarted) renderPaletteIntro();
+      else if (mode === 'editor'||mode === 'connections') {
+        if(!games)activity.innerHTML='<p class="sr-empty">This activity could not be loaded. Refresh to try again.</p>';
+        else if(mode==='editor')games.renderEditor();
+        else games.renderConnections();
+      }
+      else renderQuiz();
+    }
+
+    // Native buttons and selects work with keyboard and touch. For quick play,
+    // number keys choose the three answers without affecting the existing Index.
+    document.addEventListener('keydown',event => {
+      if (mode === 'ballot' || event.repeat || event.ctrlKey || event.metaKey || event.altKey || $('dialog[open]') || event.target.closest?.('input,textarea,select,[contenteditable="true"]')) return;
+      if (mode==='journeys'&&journeyId&&['ArrowLeft','ArrowRight'].includes(event.key)) {event.preventDefault();const direction=event.key==='ArrowRight'?1:-1;const onThumb=event.target.closest?.('[data-journey-frame]');stepJourney(direction,onThumb?`[data-journey-frame="${journeyIndex+direction}"]`:'');return;}
+      if((['frame','palette','memory','signature','winner','daily','matchup'].includes(mode))&&['1','2','3','4'].includes(event.key)) {
+        const button = $$(mode==='matchup'?'[data-match-choice]':'[data-answer]',activity)[Number(event.key)-1];
+        if (button && !button.disabled) { event.preventDefault(); button.click(); }
+      }
+    });
+
+    status.hidden = true;
+    activity.hidden = false;
+    switchMode(mode,false);
+    window.ArchiveContinuity?.register('screening',()=>true,()=>{});
+  }
+
+  async function loadPosterArt(paths) {
+    const posterPaths=[...new Set(paths.filter(Boolean))];
+    const loaded=await Promise.all(posterPaths.map(path=>new Promise(resolve=>{
+      const src=path;
+      if(!src){resolve([path,null]);return;}
+      const img=new Image();
+      img.onload=()=>resolve([path,img]);img.onerror=()=>resolve([path,null]);img.src=src;
+    })));
+    return new Map(loaded);
+  }
+
+  async function createQuizResultCard(session,title,level) {
+    try{await document.fonts.ready;await document.fonts.load('600 80px "Barlow Condensed"');await document.fonts.load('400 146px "Instrument Serif"');}catch{}
+    const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1080;
+    const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas unavailable');
+    const bg='#1d1a17',fg='#f6ede1',accent='#c9af8f',muted='#bab1a5',pad=66;
+    const isPaletteCard = session.questions.every(q => q.answerKind === 'palette' && q.paletteEntry?.stripes);
+    ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1080);
+    if (isPaletteCard) {
+      const height = 515, bandGap = 8, count = session.questions.length;
+      const bandH = Math.floor((height - bandGap * (count - 1)) / count);
+      session.questions.forEach((q, bIdx) => {
+        const slices = decodePaletteSlices(q.paletteEntry.stripes);
+        if (!slices.length) return;
+        const y0 = bIdx * (bandH + bandGap), n = slices.length;
+        for (let i = 0; i < n; i++) {
+          const x0 = Math.floor(i * 1080 / n), x1 = Math.max(x0 + 1, Math.floor((i + 1) * 1080 / n));
+          ctx.fillStyle = slices[i][3];
+          ctx.fillRect(x0, y0, x1 - x0, bandH);
+        }
+      });
+      const fade = ctx.createLinearGradient(0, 0, 0, height);
+      fade.addColorStop(0, '#1d1a1788');
+      fade.addColorStop(0.42, '#1d1a1728');
+      fade.addColorStop(0.76, '#1d1a17b8');
+      fade.addColorStop(1, bg);
+      ctx.fillStyle = fade;
+      ctx.fillRect(0, 0, 1080, height);
+    } else {
+      const cover='assets/gallery/2020-2026/drive-my-car/fa1f2432ebf0.webp';
+      const art=(await loadPosterArt([cover])).get(cover);
+      if(art){
+        const height=515,ratio=Math.max(1080/art.naturalWidth,height/art.naturalHeight),w=art.naturalWidth*ratio,h=art.naturalHeight*ratio;
+        ctx.save();ctx.beginPath();ctx.rect(0,0,1080,height);ctx.clip();
+        ctx.drawImage(art,(1080-w)/2,(height-h)/2,w,h);ctx.restore();
+        const fade=ctx.createLinearGradient(0,0,0,height);
+        fade.addColorStop(0,'#1d1a1770');fade.addColorStop(.48,'#1d1a1720');fade.addColorStop(.77,'#1d1a17a0');fade.addColorStop(1,bg);
+        ctx.fillStyle=fade;ctx.fillRect(0,0,1080,height);
+      }
+    }
+    const text=(value,x,y,size,color=fg,family='DM Sans',weight=500)=>{ctx.fillStyle=color;ctx.font=`${weight} ${size}px "${family}", Arial, sans-serif`;ctx.fillText(value,x,y);};
+    const rule=y=>{ctx.strokeStyle='#51483d';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(1080-pad,y);ctx.stroke();};
+    text('THE T.S. ARCHIVE',pad,80,35,fg,'Barlow Condensed',700);
+    text('CINEMA LAB',pad,385,24,accent,'DM Sans',600);
+    text(title,pad,460,77,fg,'Barlow Condensed',600);
+    const results=session.questions.map((question,index)=>question.correct.key===session.answers[index]?'correct':session.answers[index]===null?'skipped':'missed');
+    const score=results.filter(result=>result==='correct').length;
+    rule(505);
+    text(String(score),pad,690,168,fg,'Instrument Serif',400);
+    const scoreWidth=ctx.measureText(String(score)).width;
+    text('/ '+session.questions.length,pad+scoreWidth+26,685,76,accent,'Instrument Serif',400);
+    text(session.date||level,pad,739,28,muted);
+    const gap=17,box=(1080-2*pad-(results.length-1)*gap)/results.length,start=pad;
+    results.forEach((result,index)=>{
+      const x=start+index*(box+gap),y=787;
+      ctx.fillStyle=result==='correct'?'#607765':result==='skipped'?'#3e3934':'#79594d';
+      ctx.fillRect(x,y,box,70);
+      text(result==='correct'?'HIT':result==='skipped'?'SKIP':'MISS',x+13,y+45,23,fg,'DM Sans',600);
+      text(String(index+1).padStart(2,'0'),x,y+99,21,muted);
+    });
+    rule(972);
+    text('A personal cinema archive.',pad,1023,26,fg,'Instrument Serif',400);
+    ctx.textAlign='right';text('PLAY THE ARCHIVE',1080-pad,1023,22,accent,'DM Sans',600);
+    return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Image encoding failed')),'image/png'));
+  }
+
+  async function createTasteCard(summary) {
+    // The artwork, profile and grid are all derived from this visitor's
+    // choices. This is a local PNG export, requiring no sharing service.
+    try { await document.fonts.ready; } catch { /* fallback faces */ }
+    const {profile,traits,picks,total,eligible}=summary;
+    if(!profile||!picks.length) throw new Error('No picks to export');
+    const art=await loadPosterArt(picks.map(pick=>pick.film.poster));
+    const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+    if(!ctx)throw new Error('Canvas unavailable');
+    const width=1080,pad=62,gap=22;
+    const bg='#1b1917',fg='#f1eee6',accent='#c7ae89',muted='#b9b0a4',line='#423d37';
+    const columns=Math.min(4,picks.length),tileWidth=(width-pad*2-gap*(columns-1))/columns;
+    const posterWidth=Math.min(columns<4?180:148,tileWidth-12),posterHeight=Math.round(posterWidth*1.5),rowHeight=posterHeight+102;
+    const font=(size,weight=400,family='DM Sans')=>`${weight} ${size}px "${family}", ${family==='Instrument Serif'?'Georgia, serif':'Arial, sans-serif'}`;
+    function lines(value,maxWidth,size,weight=400,family='DM Sans',maxLines=3) {
+      ctx.font=font(size,weight,family);
+      const words=String(value||'').trim().split(/\s+/).filter(Boolean),result=[];
+      let current='';
+      for(const word of words){const next=current?`${current} ${word}`:word;if(current&&ctx.measureText(next).width>maxWidth){result.push(current);current=word;}else current=next;}
+      if(current)result.push(current);
+      const shown=result.slice(0,maxLines);
+      function shorten(text){while(text&&ctx.measureText(text+'…').width>maxWidth)text=text.slice(0,-1);return `${text}…`;}
+      return shown.map((text,index)=>result.length>maxLines&&index===maxLines-1||ctx.measureText(text).width>maxWidth?shorten(text):text);
+    }
+    const title=lines(`${profile.title}.`,width-pad*2,74,400,'Instrument Serif',2);
+    const description=lines((total<4?'A first impression. ':'')+profile.description,width-pad*2,29,400,'DM Sans',3);
+    const signature=lines(traits.map(trait=>trait.label).join('  ·  '),width-pad*2,25,500,'DM Sans',2);
+    const firstTitle=188,bodyY=firstTitle+(title.length-1)*78+53;
+    const signatureY=bodyY+(description.length-1)*38+48;
+    const gridY=signatureY+(signature.length-1)*33+100;
+    const rows=Math.ceil(picks.length/columns);
+    canvas.width=width;canvas.height=gridY+rows*rowHeight+86;
+    ctx.fillStyle='#141210';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle='rgba(235,228,216,.12)';ctx.lineWidth=2;ctx.strokeRect(20,20,canvas.width-40,canvas.height-40);
+    ctx.textBaseline='alphabetic';
+    const draw=(value,x,y,size,color=fg,weight=400,family='DM Sans',align='left')=>{ctx.font=font(size,weight,family);ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(String(value),x,y);};
+    const rule=y=>{ctx.strokeStyle=line;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(width-pad,y);ctx.stroke();};
+    draw('THE T.S. ARCHIVE',pad,72,36,fg,700,'Barlow Condensed');
+    draw('THIS OR THAT',width-pad,71,22,accent,500,'DM Sans','right');
+    rule(96);
+    draw(`Your cinematic taste  ·  ${total} of ${eligible} choices`,pad,134,24,accent,500);
+    title.forEach((text,i)=>draw(text,pad,firstTitle+i*78,74,fg,400,'Instrument Serif'));
+    description.forEach((text,i)=>draw(text,pad,bodyY+i*38,29,fg));
+    signature.forEach((text,i)=>draw(text,pad,signatureY+i*33,25,accent,500));
+    rule(gridY-52);draw('MY PICKS',pad,gridY-18,24,accent,500);
+    picks.forEach((pick,index)=>{
+      const center=pad+(index%columns)*(tileWidth+gap)+tileWidth/2,y=gridY+Math.floor(index/columns)*rowHeight;
+      const x=center-posterWidth/2,img=art.get(pick.film.poster);
+      if(img){const scale=Math.max(posterWidth/img.naturalWidth,posterHeight/img.naturalHeight),w=posterWidth/scale,h=posterHeight/scale;ctx.drawImage(img,(img.naturalWidth-w)/2,(img.naturalHeight-h)/2,w,h,x,y,posterWidth,posterHeight);}
+      else{ctx.fillStyle='#1d1b18';ctx.fillRect(x,y,posterWidth,posterHeight);}
+      ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1.5;ctx.strokeRect(x+.75,y+.75,posterWidth-1.5,posterHeight-1.5);
+      const caption=lines(pick.film.title,tileWidth-6,22,500,'DM Sans',2);
+      caption.forEach((text,i)=>draw(text,center,y+posterHeight+32+i*27,22,fg,500,'DM Sans','center'));
+      draw(pick.film.year,center,y+posterHeight+32+caption.length*27,18,muted,400,'DM Sans','center');
+    });
+    rule(canvas.height-76);
+    draw('0lqc-go.github.io/the-ts-archive',pad,canvas.height-32,21,muted,500);
+    draw('MY CINEMATIC TASTE',width-pad,canvas.height-32,20,accent,600,'DM Sans','right');
+    return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Image encoding failed')),'image/png'));
+  }
+
+  async function createBallotCard(edition, summary) {
+    // Only the visitor's picks belong on the shared image. The comparison
+    // remains in the private browser view. All artwork is on the archive’s origin.
+    try { await document.fonts.ready; } catch { /* fallback faces */ }
+    const rows=summary.rows;
+    const art=await loadPosterArt(rows.flatMap(row=>row.picked.films.map(film=>film.poster)));
+    const canvas = document.createElement('canvas');
+    const columns=rows.length===1?1:2;
+    const tileHeight=columns===1?254:222;
+    const top=278;
+    canvas.width = 1080; canvas.height = top+Math.ceil(rows.length/columns)*tileHeight+92;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas unavailable');
+    const is2010 = edition.id.startsWith('2010');
+    const bg = is2010 ? '#202019' : '#171c21', fg = '#f1eee6', muted = is2010 ? '#bcb8a7' : '#aab8c3', accent = is2010 ? '#cbbb91' : '#9abcca', line = is2010 ? '#414035' : '#37434e';
+    ctx.fillStyle = bg; ctx.fillRect(0,0,1080,canvas.height);
+    ctx.textBaseline = 'alphabetic';
+    const pad = 66;
+    const draw = (value,x,y,size,color=fg,weight=400,font='DM Sans') => { ctx.font = `${weight} ${size}px "${font}", ${font === 'Instrument Serif' ? 'Georgia, serif' : 'Arial, sans-serif'}`; ctx.fillStyle = color; ctx.fillText(String(value),x,y); };
+    const rule = y => { ctx.strokeStyle = line; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(1080-pad,y); ctx.stroke(); };
+    function wrap(value,x,y,width,size,maxLines,color=fg,weight=500) {
+      ctx.font = `${weight} ${size}px "DM Sans", Arial, sans-serif`;
+      ctx.fillStyle = color;
+      const words = String(value || '').split(/\s+/).filter(Boolean);
+      let current = '', lines = [];
+      const fit = text => { if (ctx.measureText(text).width <= width) return text; while (text && ctx.measureText(text + '…').width > width) text = text.slice(0,-1); return text + '…'; };
+      for (const word of words) {
+        if (!current || ctx.measureText(current + ' ' + word).width <= width) current += (current ? ' ' : '') + word;
+        else { lines.push(current); current = word; }
+      }
+      if (current) lines.push(current);
+      const shown = lines.slice(0,maxLines);
+      if (lines.length > maxLines) shown[shown.length-1] = fit(shown[shown.length-1] + '…');
+      shown.forEach((text,index) => ctx.fillText(fit(text),x,y+index*size*1.18));
+      return shown.length;
+    }
+    draw('THE T.S. ARCHIVE',pad,67,35,fg,700,'Barlow Condensed');
+    draw('★',980,67,27,accent,500);
+    rule(92);
+    draw('My picks.',pad,174,78,fg,400,'Instrument Serif');
+    draw(`${edition.period}  ·  ${summary.total} ${summary.total===1?'choice':'choices'}`,pad,223,29,accent,500);
+    rule(250);
+    function drawPoster(path,x,y,width,height) {
+      ctx.fillStyle=line;ctx.fillRect(x-1,y-1,width+2,height+2);
+      const img=art.get(path);
+      if(!img){ctx.fillStyle=bg;ctx.fillRect(x,y,width,height);return;}
+      const ratio=Math.max(width/img.naturalWidth,height/img.naturalHeight);
+      const w=width/ratio,h=height/ratio;
+      ctx.drawImage(img,(img.naturalWidth-w)/2,(img.naturalHeight-h)/2,w,h,x,y,width,height);
+    }
+    const gap=28,tileWidth=(1080-pad*2-gap*(columns-1))/columns;
+    rows.forEach((row,index)=>{
+      const column=index%columns,rowIndex=Math.floor(index/columns),x=pad+column*(tileWidth+gap),y=top+rowIndex*tileHeight;
+      const candidate=row.picked,films=candidate.films.slice(0,4),large=columns===1;
+      wrap(row.award.name,x,y+18,tileWidth,23,2,accent,500);
+      const imageY=y+53;
+      const areaWidth=large?150:108;
+      if(films.length<=1)drawPoster(films[0]?.poster,x,imageY,large?125:96,large?186:144);
+      else {
+        const w=large?59:49,h=Math.round(w*1.5),spacing=6;
+        films.forEach((film,i)=>drawPoster(film.poster,x+(i%2)*(w+spacing),imageY+Math.floor(i/2)*(h+spacing),w,h));
+      }
+      const textX=x+areaWidth+13,textWidth=tileWidth-areaWidth-13;
+      const titleSize=large?34:28,detailSize=large?24:21;
+      const lines=wrap(candidate.title,textX,imageY+titleSize,textWidth,titleSize,2,fg,500);
+      if(candidate.detail)wrap(candidate.detail,textX,imageY+titleSize+lines*titleSize*1.17+8,textWidth,detailSize,3,muted,400);
+      if(column===columns-1 || index===rows.length-1)rule(y+tileHeight-12);
+    });
+    draw('A personal cinema archive',pad,canvas.height-43,25,fg,500);
+    draw('MY ALTERNATE BALLOT',742,canvas.height-43,22,accent,500);
+    return new Promise((resolve,reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Image encoding failed')),'image/png'));
+  }
+
+  if (document.body.dataset.page === 'home') {
+    const load = () => initDaily();
+    const daily=$('#screening-daily');
+    // Fetch the lightweight daily rotation when the reader approaches.
+    if(daily&&(location.hash==='#screening-room'||location.hash==='#screening-daily'))load();
+    else if(daily&&'IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();load();}},{rootMargin:'500px'});
+      observer.observe(daily);
+    } else if ('requestIdleCallback' in window) requestIdleCallback(load,{timeout:1500});
+    else setTimeout(load,50);
+  } else if (document.body.dataset.page === 'screening') {
+    if(!window.ArchiveScreeningLanding?.active){
+      $('#screening-play').hidden=false;
+      const params=new URLSearchParams(location.search);
+      setJourneyDirectoryCover(params.get('mode')==='journeys'&&!params.get('journey'));
+      setThreadsDirectoryCover(params.get('mode')==='threads'&&!params.get('person')&&!params.get('credit')&&!params.get('film'));
+      setPaletteIntroCover(params.get('mode')==='palette'&&params.get('play')!=='1');
+      addEventListener('scroll',updateJourneyMasthead,{passive:true});
+      getContext().then(initRoom).catch(error => site.showError(error));
+    }
+  }
+})();
