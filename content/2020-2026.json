@@ -1919,7 +1919,8 @@
             "Nicholas Britell"
           ]
         }
-      ]
+      ],
+      "shelfHidden": true
     },
     "f1-2025": {
       "title": "F1",
@@ -1954,6 +1955,100 @@
           "role": "Original Score",
           "names": [
             "Hans Zimmer"
+          ]
+        }
+      ]
+    },
+    "all-of-a-sudden-2026": {
+      "title": "All of a Sudden",
+      "year": 2026,
+      "url": "https://letterboxd.com/film/all-of-a-sudden-2026/",
+      "kind": "Curator archive file",
+      "director": "Ryusuke Hamaguchi",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Ryusuke Hamaguchi"
+          ]
+        },
+        {
+          "role": "Screenplay",
+          "names": [
+            "Ryusuke Hamaguchi",
+            "Léa Le Dimna"
+          ]
+        },
+        {
+          "role": "Cast",
+          "names": [
+            "Virginie Efira",
+            "Tao Okamoto",
+            "Kyōzō Nagatsuka",
+            "Kodai Kurosaki"
+          ]
+        },
+        {
+          "role": "Cinematography",
+          "names": [
+            "Alan Guichaoua"
+          ]
+        },
+        {
+          "role": "Original Score",
+          "names": [
+            "Samuel Andreyev"
+          ]
+        }
+      ]
+    },
+    "mother-mary-2026": {
+      "title": "Mother Mary",
+      "year": 2026,
+      "url": "https://letterboxd.com/film/mother-mary-2026/",
+      "kind": "Curator archive file",
+      "director": "David Lowery",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "David Lowery"
+          ]
+        },
+        {
+          "role": "Screenplay",
+          "names": [
+            "David Lowery"
+          ]
+        },
+        {
+          "role": "Cast",
+          "names": [
+            "Anne Hathaway",
+            "Michaela Coel",
+            "Hunter Schafer",
+            "Sian Clifford",
+            "FKA Twigs"
+          ]
+        },
+        {
+          "role": "Cinematography",
+          "names": [
+            "Andrew Droz Palermo",
+            "Rina Yang"
+          ]
+        },
+        {
+          "role": "Original Score",
+          "names": [
+            "Daniel Hart"
+          ]
+        },
+        {
+          "role": "Original Songs",
+          "names": [
+            "Jack Antonoff",
+            "Charli XCX"
           ]
         }
       ]
@@ -2112,7 +2207,9 @@
         "poster": "assets/films/past-lives-poster.webp",
         "backdrop": "assets/films/past-lives-film-file.webp",
         "backdropSource": "https://letterboxd.com/film/past-lives/",
-        "backdropImageSource": "https://a.ltrbxd.com/resized/sm/upload/w5/vf/ru/qm/past-lives-1920-1920-1080-1080-crop-000000.jpg?v=2ff888a5e1"
+        "backdropImageSource": "https://a.ltrbxd.com/resized/sm/upload/w5/vf/ru/qm/past-lives-1920-1920-1080-1080-crop-000000.jpg?v=2ff888a5e1",
+        "shelfPoster": "assets/films/past-lives-shelf-poster.webp",
+        "dossierCover": "assets/films/past-lives-dossier-cover.webp"
       },
       "peaky-blinders-the-immortal-man": {
         "source": "https://www.imdb.com/title/tt15574124/",
@@ -2185,7 +2282,8 @@
       "the-count-of-monte-cristo-2024": {
         "source": "https://www.imdb.com/title/tt26446278/",
         "poster": "assets/films/the-count-of-monte-cristo-2024-poster.webp",
-        "backdrop": "assets/films/the-count-of-monte-cristo-2024-wide.webp"
+        "backdrop": "assets/films/the-count-of-monte-cristo-2024-cover.webp",
+        "dossierCover": "assets/films/the-count-of-monte-cristo-2024-cover.webp"
       },
       "the-flash": {
         "source": "https://www.imdb.com/title/tt0439572/",
@@ -2253,6 +2351,18 @@
         "poster": "assets/films/f1-2025-poster.webp",
         "backdrop": "assets/films/f1-2025-george-russell-daily-20261208.jpg",
         "dossierCover": "assets/films/f1-2025-george-russell-daily-20261208.jpg"
+      },
+      "all-of-a-sudden-2026": {
+        "poster": "assets/films/all-of-a-sudden-2026-poster.webp",
+        "backdrop": "assets/films/all-of-a-sudden-2026-daily-20261212.webp",
+        "dossierCover": "assets/films/all-of-a-sudden-2026-daily-20261212.webp",
+        "shelfPoster": "assets/films/all-of-a-sudden-2026-shelf-poster.webp"
+      },
+      "mother-mary-2026": {
+        "poster": "assets/films/mother-mary-2026-poster.webp",
+        "shelfPoster": "assets/films/mother-mary-2026-shelf-poster.webp",
+        "backdrop": "assets/films/mother-mary-2026-dossier-cover.webp",
+        "dossierCover": "assets/films/mother-mary-2026-dossier-cover.webp"
       }
     },
     "sizes": {
@@ -3157,8 +3267,8 @@
         450
       ],
       "assets/films/past-lives-poster.webp": [
-        300,
-        450
+        691,
+        1024
       ],
       "assets/films/peaky-blinders-the-immortal-man-poster.webp": [
         300,
@@ -3325,8 +3435,8 @@
         450
       ],
       "assets/films/the-worst-person-in-the-world-wide.webp": [
-        1920,
-        1080
+        2560,
+        1440
       ],
       "assets/films/tick-tick-boom-2021-poster.webp": [
         300,
@@ -6919,6 +7029,578 @@
       "assets/films/responsive/f1-2025-still-05-1280w.webp": [
         1280,
         653
+      ],
+      "assets/films/responsive/the-worst-person-in-the-world-wide-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/the-worst-person-in-the-world-wide-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/the-worst-person-in-the-world-wide-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/responsive/the-worst-person-in-the-world-wide-1920w.webp": [
+        1920,
+        1080
+      ],
+      "assets/films/dune-2021-lab-gesserit.webp": [
+        1920,
+        804
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-2021-lab-gesserit-320w.webp": [
+        320,
+        134
+      ],
+      "assets/films/responsive/dune-2021-lab-gesserit-640w.webp": [
+        640,
+        268
+      ],
+      "assets/films/responsive/dune-2021-lab-gesserit-960w.webp": [
+        960,
+        402
+      ],
+      "assets/films/responsive/dune-2021-lab-gesserit-1280w.webp": [
+        1280,
+        536
+      ],
+      "assets/films/the-beast-2023-lab-beast.webp": [
+        1920,
+        1080
+      ],
+      "assets/gallery/2020-2026/thumbs/the-beast-2023-lab-beast-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/the-beast-2023-lab-beast-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/the-beast-2023-lab-beast-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/the-beast-2023-lab-beast-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/aftersun-lab-aftersun.webp": [
+        1440,
+        810
+      ],
+      "assets/gallery/2020-2026/thumbs/aftersun-lab-aftersun-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/aftersun-lab-aftersun-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/aftersun-lab-aftersun-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/aftersun-lab-aftersun-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/gallery/2020-2026/thumbs/past-lives-lab-carousel-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/past-lives-lab-carousel-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/past-lives-lab-carousel-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/past-lives-lab-carousel-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/past-lives-lab-carousel.webp": [
+        1920,
+        1080
+      ],
+      "assets/gallery/2020-2026/thumbs/hamnet-lab-audience-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/hamnet-lab-audience-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/hamnet-lab-audience-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/hamnet-lab-audience-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/hamnet-lab-audience.webp": [
+        1920,
+        1080
+      ],
+      "assets/gallery/2020-2026/thumbs/past-lives-still-01-320w.webp": [
+        320,
+        179
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-01-768w.webp": [
+        768,
+        429
+      ],
+      "assets/gallery/2020-2026/thumbs/past-lives-still-02-320w.webp": [
+        320,
+        180
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-02-768w.webp": [
+        768,
+        432
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-03.webp": [
+        400,
+        216
+      ],
+      "assets/gallery/2020-2026/thumbs/past-lives-still-03-320w.webp": [
+        320,
+        173
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-04.webp": [
+        839,
+        469
+      ],
+      "assets/gallery/2020-2026/thumbs/past-lives-still-04-320w.webp": [
+        320,
+        179
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-04-768w.webp": [
+        768,
+        429
+      ],
+      "assets/gallery/2020-2026/thumbs/past-lives-still-05-320w.webp": [
+        320,
+        173
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-06.webp": [
+        1920,
+        1080
+      ],
+      "assets/gallery/2020-2026/thumbs/past-lives-still-06-320w.webp": [
+        320,
+        180
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-06-768w.webp": [
+        768,
+        432
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-06-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/past-lives-daily-20261203.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/thumbs/past-lives-daily-20261203-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/past-lives-daily-20261203-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/past-lives-daily-20261203-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/the-count-of-monte-cristo-2024-daily-20261207.webp": [
+        1024,
+        430
+      ],
+      "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-daily-20261207-320w.webp": [
+        320,
+        134
+      ],
+      "assets/films/responsive/the-count-of-monte-cristo-2024-daily-20261207-640w.webp": [
+        640,
+        269
+      ],
+      "assets/films/responsive/the-count-of-monte-cristo-2024-daily-20261207-960w.webp": [
+        960,
+        403
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-01.webp": [
+        1024,
+        431
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-01-320w.webp": [
+        320,
+        135
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-01-768w.webp": [
+        768,
+        323
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-02.webp": [
+        1024,
+        429
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-02-320w.webp": [
+        320,
+        134
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-02-768w.webp": [
+        768,
+        322
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-03.webp": [
+        1024,
+        431
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-03-320w.webp": [
+        320,
+        135
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-03-768w.webp": [
+        768,
+        323
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-04.webp": [
+        1024,
+        430
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-04-320w.webp": [
+        320,
+        134
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-04-768w.webp": [
+        768,
+        322
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-05.webp": [
+        1024,
+        430
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-05-320w.webp": [
+        320,
+        134
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-05-768w.webp": [
+        768,
+        322
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-06.webp": [
+        1024,
+        429
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-06-320w.webp": [
+        320,
+        134
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-06-768w.webp": [
+        768,
+        322
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-07.webp": [
+        1024,
+        431
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-07-320w.webp": [
+        320,
+        135
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-07-768w.webp": [
+        768,
+        323
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-08.webp": [
+        1024,
+        429
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-08-320w.webp": [
+        320,
+        134
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-08-768w.webp": [
+        768,
+        322
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-09.webp": [
+        1024,
+        429
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-09-320w.webp": [
+        320,
+        134
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-09-768w.webp": [
+        768,
+        322
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-10.webp": [
+        1024,
+        432
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-10-320w.webp": [
+        320,
+        135
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-10-768w.webp": [
+        768,
+        324
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-11.webp": [
+        1024,
+        429
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-11-320w.webp": [
+        320,
+        134
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-11-768w.webp": [
+        768,
+        322
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-12.webp": [
+        1024,
+        430
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-12-320w.webp": [
+        320,
+        134
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-12-768w.webp": [
+        768,
+        322
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-13.webp": [
+        1024,
+        430
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-13-320w.webp": [
+        320,
+        134
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-13-768w.webp": [
+        768,
+        322
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-14.webp": [
+        1024,
+        431
+      ],
+      "assets/gallery/2020-2026/thumbs/monte-cristo-still-14-320w.webp": [
+        320,
+        135
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-14-768w.webp": [
+        768,
+        323
+      ],
+      "assets/films/the-count-of-monte-cristo-2024-cover.webp": [
+        1024,
+        431
+      ],
+      "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-cover-320w.webp": [
+        320,
+        135
+      ],
+      "assets/films/responsive/the-count-of-monte-cristo-2024-cover-640w.webp": [
+        640,
+        269
+      ],
+      "assets/films/responsive/the-count-of-monte-cristo-2024-cover-960w.webp": [
+        960,
+        404
+      ],
+      "assets/films/all-of-a-sudden-2026-daily-20261212.webp": [
+        1900,
+        1265
+      ],
+      "assets/films/all-of-a-sudden-2026-poster.webp": [
+        682,
+        1024
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-01.webp": [
+        2163,
+        1438
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp": [
+        2163,
+        1438
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-03.webp": [
+        1016,
+        673
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-04.webp": [
+        2163,
+        1438
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp": [
+        1956,
+        1251
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp": [
+        1900,
+        1264
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp": [
+        1900,
+        1267
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp": [
+        1900,
+        1278
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp": [
+        1900,
+        1263
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp": [
+        1900,
+        1270
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp": [
+        1900,
+        1270
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp": [
+        1900,
+        1266
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp": [
+        1897,
+        1263
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-14.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-15.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-16.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-17.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-18.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-19.webp": [
+        1024,
+        575
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-20.webp": [
+        1024,
+        576
+      ],
+      "assets/films/all-of-a-sudden-2026-shelf-poster.webp": [
+        682,
+        1024
+      ],
+      "assets/films/past-lives-shelf-poster.webp": [
+        682,
+        1024
+      ],
+      "assets/films/past-lives-dossier-cover.webp": [
+        1024,
+        575
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp": [
+        1024,
+        576
+      ],
+      "assets/films/mother-mary-2026-shelf-poster.webp": [
+        682,
+        1024
+      ],
+      "assets/films/mother-mary-2026-poster.webp": [
+        681,
+        1024
+      ],
+      "assets/films/mother-mary-2026-dossier-cover.webp": [
+        1024,
+        576
+      ],
+      "assets/films/mother-mary-2026-daily-20261214.webp": [
+        2560,
+        1064
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-01.webp": [
+        2560,
+        1068
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-02.webp": [
+        2560,
+        1067
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-03.webp": [
+        2560,
+        1067
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-04.webp": [
+        2550,
+        1066
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-05.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-06.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-07.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-08.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-09.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-21.webp": [
+        2163,
+        1438
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-10.webp": [
+        2557,
+        1067
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-11.webp": [
+        2554,
+        1062
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp": [
+        2554,
+        1067
       ]
     },
     "variants": {
@@ -11268,8 +11950,24 @@
           "width": 320
         },
         {
-          "src": "assets/films/the-worst-person-in-the-world-wide.webp",
+          "src": "assets/films/responsive/the-worst-person-in-the-world-wide-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-worst-person-in-the-world-wide-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/the-worst-person-in-the-world-wide-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/the-worst-person-in-the-world-wide-1920w.webp",
           "width": 1920
+        },
+        {
+          "src": "assets/films/the-worst-person-in-the-world-wide.webp",
+          "width": 2560
         }
       ],
       "assets/films/the-worst-person-in-the-world-aksel-julie.webp": [
@@ -11871,6 +12569,1418 @@
           "src": "assets/gallery/2020-2026/f1-2025/f1-2025-still-05.webp",
           "width": 2048
         }
+      ],
+      "assets/films/dune-2021-lab-gesserit.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-2021-lab-gesserit-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/dune-2021-lab-gesserit-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/dune-2021-lab-gesserit-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/dune-2021-lab-gesserit-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/dune-2021-lab-gesserit.webp",
+          "width": 1920
+        }
+      ],
+      "assets/films/the-beast-2023-lab-beast.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-beast-2023-lab-beast-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-beast-2023-lab-beast-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-beast-2023-lab-beast-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/the-beast-2023-lab-beast-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/the-beast-2023-lab-beast.webp",
+          "width": 1920
+        }
+      ],
+      "assets/films/aftersun-lab-aftersun.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/aftersun-lab-aftersun-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/aftersun-lab-aftersun-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/aftersun-lab-aftersun-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/aftersun-lab-aftersun-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/aftersun-lab-aftersun.webp",
+          "width": 1440
+        }
+      ],
+      "assets/films/past-lives-lab-carousel.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-lab-carousel-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-lab-carousel-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/past-lives-lab-carousel-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/past-lives-lab-carousel-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/past-lives-lab-carousel.webp",
+          "width": 1920
+        }
+      ],
+      "assets/films/hamnet-lab-audience.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/hamnet-lab-audience-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/hamnet-lab-audience-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/hamnet-lab-audience-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/hamnet-lab-audience-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/hamnet-lab-audience.webp",
+          "width": 1920
+        }
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-03.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-03-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-03.webp",
+          "width": 400
+        }
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-04.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-04-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-04-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-04.webp",
+          "width": 839
+        }
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-06.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-06-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-06-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-06-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-06.webp",
+          "width": 1920
+        }
+      ],
+      "assets/films/past-lives-daily-20261203.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-daily-20261203-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-daily-20261203-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/past-lives-daily-20261203-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/past-lives-daily-20261203.webp",
+          "width": 1024
+        }
+      ],
+      "assets/films/the-count-of-monte-cristo-2024-daily-20261207.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-daily-20261207-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-count-of-monte-cristo-2024-daily-20261207-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-count-of-monte-cristo-2024-daily-20261207-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/the-count-of-monte-cristo-2024-daily-20261207.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-01.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-01-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-01-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-01.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-02.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-02-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-02-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-02.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-03.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-03-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-03-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-03.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-04.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-04-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-04-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-04.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-05.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-05-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-05-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-05.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-06.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-06-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-06-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-06.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-07.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-07-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-07-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-07.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-08.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-08-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-08-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-08.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-09.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-09-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-09-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-09.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-10.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-10-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-10-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-10.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-11.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-11-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-11-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-11.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-12.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-12-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-12-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-12.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-13.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-13-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-13-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-13.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-14.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/monte-cristo-still-14-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-14-768w.webp",
+          "width": 768
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-14.webp",
+          "width": 1024
+        }
+      ],
+      "assets/films/the-count-of-monte-cristo-2024-cover.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-cover-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-count-of-monte-cristo-2024-cover-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-count-of-monte-cristo-2024-cover-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/the-count-of-monte-cristo-2024-cover.webp",
+          "width": 1024
+        }
+      ],
+      "assets/films/all-of-a-sudden-2026-daily-20261212.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-daily-20261212-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-daily-20261212-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-daily-20261212-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-daily-20261212-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/all-of-a-sudden-2026-daily-20261212.webp",
+          "width": 1900
+        }
+      ],
+      "assets/films/all-of-a-sudden-2026-poster.webp": [
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-poster-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/all-of-a-sudden-2026-poster.webp",
+          "width": 682
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-01.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-01-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-01-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-01-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-01-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-01-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-01.webp",
+          "width": 2163
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-02-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-02-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-02-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-02-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-02-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp",
+          "width": 2163
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-03.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-03-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-03-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-03-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-03.webp",
+          "width": 1016
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-04.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-04-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-04-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-04-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-04-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-04-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-04.webp",
+          "width": 2163
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-05-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-05-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-05-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-05-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp",
+          "width": 1956
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-06-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-06-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-06-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-06-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp",
+          "width": 1900
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-07-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-07-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-07-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-07-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp",
+          "width": 1900
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-08-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-08-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-08-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-08-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp",
+          "width": 1900
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-09-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-09-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-09-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-09-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp",
+          "width": 1900
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-10-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-10-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-10-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-10-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp",
+          "width": 1900
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-11-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-11-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-11-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-11-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp",
+          "width": 1900
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-12-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-12-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-12-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-12-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp",
+          "width": 1900
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-13-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-13-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-13-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-13-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp",
+          "width": 1897
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-14.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-14-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-14-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-14-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-14.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-15.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-15-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-15-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-15-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-15.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-16.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-16-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-16-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-16-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-16.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-17.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-17-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-17-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-17-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-17.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-18.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-18-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-18-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-18-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-18.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-19.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-19-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-19-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-19-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-19.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-20.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-20-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-20-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-20-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-20.webp",
+          "width": 1024
+        }
+      ],
+      "assets/films/all-of-a-sudden-2026-shelf-poster.webp": [
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-shelf-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-shelf-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-shelf-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-shelf-poster-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/all-of-a-sudden-2026-shelf-poster.webp",
+          "width": 682
+        }
+      ],
+      "assets/films/past-lives-shelf-poster.webp": [
+        {
+          "src": "assets/films/responsive/past-lives-shelf-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/responsive/past-lives-shelf-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-shelf-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/past-lives-shelf-poster-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/past-lives-shelf-poster.webp",
+          "width": 682
+        }
+      ],
+      "assets/films/past-lives-poster.webp": [
+        {
+          "src": "assets/films/responsive/past-lives-poster-128w.webp",
+          "width": 128
+        },
+        {
+          "src": "assets/films/responsive/past-lives-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/responsive/past-lives-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/past-lives-poster-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/past-lives-poster.webp",
+          "width": 691
+        }
+      ],
+      "assets/films/past-lives-dossier-cover.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-dossier-cover-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-dossier-cover-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/past-lives-dossier-cover-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/past-lives-dossier-cover.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-07-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-07-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-07-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-08-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-08-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-08-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-09-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-09-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-09-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-10-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-10-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-10-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp",
+          "width": 1024
+        }
+      ],
+      "assets/films/mother-mary-2026-shelf-poster.webp": [
+        {
+          "src": "assets/films/responsive/mother-mary-2026-shelf-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-shelf-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-shelf-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-shelf-poster-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/mother-mary-2026-shelf-poster.webp",
+          "width": 682
+        }
+      ],
+      "assets/films/mother-mary-2026-poster.webp": [
+        {
+          "src": "assets/films/responsive/mother-mary-2026-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-poster-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/mother-mary-2026-poster.webp",
+          "width": 681
+        }
+      ],
+      "assets/films/mother-mary-2026-dossier-cover.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-dossier-cover-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-dossier-cover-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-dossier-cover-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/mother-mary-2026-dossier-cover.webp",
+          "width": 1024
+        }
+      ],
+      "assets/films/mother-mary-2026-daily-20261214.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-daily-20261214-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-daily-20261214-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-daily-20261214-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-daily-20261214-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-daily-20261214-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/films/mother-mary-2026-daily-20261214.webp",
+          "width": 2560
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-01.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-01-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-01-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-01-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-01-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-01-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-01.webp",
+          "width": 2560
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-02.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-02-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-02-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-02-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-02-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-02-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-02.webp",
+          "width": 2560
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-03.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-03-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-03-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-03-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-03-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-03-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-03.webp",
+          "width": 2560
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-04.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-04-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-04-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-04-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-04-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-04-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-04.webp",
+          "width": 2550
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-05.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-05-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-05-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-05-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-05.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-06.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-06-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-06-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-06-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-06.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-07.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-07-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-07-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-07-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-07.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-08.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-08-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-08-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-08-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-08.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-09.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-09-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-09-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-09-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-09.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-21.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-21-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-21-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-21-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-21-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-21-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-21.webp",
+          "width": 2163
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-10.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-10-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-10-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-10-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-10-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-10-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-10.webp",
+          "width": 2557
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-11.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-11-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-11-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-11-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-11-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-11-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-11.webp",
+          "width": 2554
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-12-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-12-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-12-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-12-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-12-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp",
+          "width": 2554
+        }
       ]
     }
   },
@@ -12087,8 +14197,8 @@
     "the-worst-person-in-the-world": [
       {
         "path": "assets/films/the-worst-person-in-the-world-wide.webp",
-        "source": "https://letterboxd.com/film/the-worst-person-in-the-world/",
-        "award": "lives-we-might-have-lived"
+        "award": "lives-we-might-have-lived",
+        "credit": "Higher-resolution film still provided by the curator"
       },
       {
         "path": "assets/films/the-worst-person-in-the-world-aksel-julie.webp",
@@ -12250,6 +14360,12 @@
         "thumbnail": "assets/gallery/2020-2026/thumbs/aftersun-7b6df2bd5a53-320w.webp",
         "source": "https://film-grab.com/2024/02/15/aftersun/",
         "imageUrl": "https://film-grab.com/wp-content/uploads/photo-gallery/Aftersun_58.jpg?bwg=1699878551"
+      },
+      {
+        "path": "assets/films/aftersun-lab-aftersun.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/aftersun-lab-aftersun-320w.webp",
+        "label": "A quiet afternoon together",
+        "credit": "Film artwork provided by the curator"
       }
     ],
     "anatomy-of-a-fall": [
@@ -12524,6 +14640,12 @@
         "thumbnail": "assets/gallery/2020-2026/thumbs/dune-2021-fb69e2a4b489-320w.webp",
         "source": "https://film-grab.com/2022/06/24/dune-2021/",
         "imageUrl": "https://film-grab.com/wp-content/uploads/photo-gallery/Dune_2021_058.jpg?bwg=1642501566"
+      },
+      {
+        "path": "assets/films/dune-2021-lab-gesserit.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-2021-lab-gesserit-320w.webp",
+        "label": "Paul and the Reverend Mother",
+        "credit": "Film artwork provided by the curator"
       }
     ],
     "dune-part-two": [
@@ -12670,6 +14792,12 @@
         "thumbnail": "assets/gallery/2020-2026/thumbs/hamnet-78eb385be5c6-320w.webp",
         "source": "https://coyotepr.uk/film/hamnet/attachment/hamnet-3/",
         "imageUrl": "https://coyotepr.uk/wp-content/uploads/2025/08/HAMNET_FP_00002_R_resize.jpg"
+      },
+      {
+        "path": "assets/films/hamnet-lab-audience.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/hamnet-lab-audience-320w.webp",
+        "label": "The crowd at the playhouse",
+        "credit": "Film still provided by the curator"
       }
     ],
     "killers-of-the-flower-moon": [
@@ -13120,11 +15248,52 @@
         "imageUrl": "https://film-grab.com/wp-content/uploads/photo-gallery/Past_Lives_46.jpg?bwg=1701089746"
       },
       {
-        "path": "assets/gallery/2020-2026/past-lives/3d1ea1b03cbd.webp",
-        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-3d1ea1b03cbd-320w.webp",
-        "label": "Nora in the dim evening light",
-        "source": "https://film-grab.com/2023/12/14/past-lives/",
-        "imageUrl": "https://film-grab.com/wp-content/uploads/photo-gallery/Past_Lives_61.jpg?bwg=1701089746"
+        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-03.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-03-320w.webp",
+        "label": "Along the Brooklyn waterfront",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-04.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-04-320w.webp",
+        "label": "A walk through the park",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-06.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-06-320w.webp",
+        "label": "Crossing the harbor on the ferry",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/past-lives-daily-20261203.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-daily-20261203-320w.webp",
+        "label": "Hae Sung and Nora by the carousel",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-07-320w.webp",
+        "label": "Hae Sung, Nora, and Arthur across the bar",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-08-320w.webp",
+        "label": "Reunion embrace in the park",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-09-320w.webp",
+        "label": "Montauk silhouettes at twilight",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-10-320w.webp",
+        "label": "Arthur waiting in the doorway",
+        "credit": "Film still provided by the curator"
       }
     ],
     "peaky-blinders-the-immortal-man": [
@@ -13655,6 +15824,12 @@
         "thumbnail": "assets/gallery/2020-2026/thumbs/the-beast-2023-curator-frame-20261126-10-320w.webp",
         "label": "Film still",
         "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/the-beast-2023-lab-beast.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-beast-2023-lab-beast-320w.webp",
+        "label": "Gabrielle and Louis at a gathering",
+        "credit": "Film artwork provided by the curator"
       }
     ],
     "the-brutalist": [
@@ -13711,10 +15886,10 @@
     ],
     "the-count-of-monte-cristo-2024": [
       {
-        "path": "assets/films/the-count-of-monte-cristo-2024-wide.webp",
-        "thumbnail": "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-2af7c9375163-320w.webp",
-        "source": "https://www.imdb.com/title/tt26446278/",
-        "context": "Film still"
+        "path": "assets/films/the-count-of-monte-cristo-2024-cover.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-cover-320w.webp",
+        "label": "Mercédès at the estate",
+        "credit": "Film still provided by the curator"
       },
       {
         "path": "assets/films/the-count-of-monte-cristo-2024-screenplay.webp",
@@ -13754,6 +15929,96 @@
         "label": "Period costume detail in the garden",
         "source": "https://film-grab.com/2025/02/07/the-count-of-monte-cristo/",
         "imageUrl": "https://film-grab.com/wp-content/uploads/photo-gallery/The_Count_of_Monte_Cristo_36.jpg?bwg=1733398769"
+      },
+      {
+        "path": "assets/films/the-count-of-monte-cristo-2024-daily-20261207.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-daily-20261207-320w.webp",
+        "label": "Mercédès and Edmond",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-01.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-01-320w.webp",
+        "label": "Mercédès in the conservatory",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-02.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-02-320w.webp",
+        "label": "Edmond beside the palms",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-03.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-03-320w.webp",
+        "label": "Edmond meeting Mercédès’s gaze",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-04.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-04-320w.webp",
+        "label": "Albert preparing for the duel at dawn",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-05.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-05-320w.webp",
+        "label": "Albert turning on the garden path",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-06.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-06-320w.webp",
+        "label": "The Count waiting in the dusk garden",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-07.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-07-320w.webp",
+        "label": "Haydée facing the Count on the grounds",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-08.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-08-320w.webp",
+        "label": "Edmond and Haydée against the twilight sky",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-09.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-09-320w.webp",
+        "label": "Haydée before the château",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-10.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-10-320w.webp",
+        "label": "Mercédès in the candlelit salon",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-11.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-11-320w.webp",
+        "label": "The Count in shadow",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-12.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-12-320w.webp",
+        "label": "Reflections in the gilded mirrors",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-13.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-13-320w.webp",
+        "label": "Mercédès at the salon",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-14.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/monte-cristo-still-14-320w.webp",
+        "label": "Edmond across the conservatory",
+        "credit": "Film still provided by the curator"
       }
     ],
     "the-flash": [
@@ -13976,8 +16241,9 @@
       {
         "path": "assets/films/the-worst-person-in-the-world-wide.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/the-worst-person-in-the-world-36108dc4d816-320w.webp",
-        "source": "https://www.imdb.com/title/tt10370710/",
-        "context": "Film still"
+        "context": "Film still",
+        "credit": "Higher-resolution film still provided by the curator",
+        "label": "A moment between strangers"
       },
       {
         "path": "assets/films/the-worst-person-in-the-world-aksel-julie.webp",
@@ -14157,6 +16423,220 @@
         "thumbnail": "assets/gallery/2020-2026/thumbs/f1-2025-still-05-320w.webp",
         "source": "https://www.formula1.com/en/page/apple-original-films-f1-movie",
         "imageUrl": "https://media.formula1.com/image/upload/f_auto/q_auto/v1740000001/fom-website/2025/F1%20movie/wide_16x9.webp"
+      }
+    ],
+    "all-of-a-sudden-2026": [
+      {
+        "path": "assets/films/all-of-a-sudden-2026-daily-20261212.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-daily-20261212-320w.webp",
+        "label": "Marie-Lou and Mari at dusk",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-01.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-01-320w.webp",
+        "label": "Beneath the park canopy",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-02-320w.webp",
+        "label": "Sunlight through the branches",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-03.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-03-320w.webp",
+        "label": "Crossing the glass terrace",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-04.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-04-320w.webp",
+        "label": "Marie-Lou along the night canal",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-05-320w.webp",
+        "label": "Silhouettes by the lit windows",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-06-320w.webp",
+        "label": "Mari through the café window",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-07-320w.webp",
+        "label": "Walking beside the Kyoto canal",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-08-320w.webp",
+        "label": "Passing Murmur Coffee in Kyoto",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-09-320w.webp",
+        "label": "Blue hour above the valley",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-10-320w.webp",
+        "label": "Marie-Lou and Mari on the ridge — I",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-11-320w.webp",
+        "label": "Marie-Lou and Mari on the ridge — II",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-12-320w.webp",
+        "label": "Mari listening at dusk",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-13-320w.webp",
+        "label": "Morning light over the misty valley",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-14.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-14-320w.webp",
+        "label": "Finger puppets in warm light",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-15.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-15-320w.webp",
+        "label": "Marie-Lou and Mari by the river at night",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-16.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-16-320w.webp",
+        "label": "Whiteboard notes on nature and democracy",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-17.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-17-320w.webp",
+        "label": "Sharing drinks on the log above the valley",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-18.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-18-320w.webp",
+        "label": "Silhouettes beneath the misty ridge at dusk",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-19.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-19-320w.webp",
+        "label": "Reading the photograph wall by phone light",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-20.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-20-320w.webp",
+        "label": "Blue-hour silhouettes overlooking the valley",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-21.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-21-320w.webp",
+        "label": "Mari smiling in the warm living room",
+        "credit": "Film still provided by the curator"
+      }
+    ],
+    "mother-mary-2026": [
+      {
+        "path": "assets/films/mother-mary-2026-daily-20261214.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-daily-20261214-320w.webp",
+        "label": "Mary and Sam in the lamplit studio",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-01.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-01-320w.webp",
+        "label": "Sam at the worktable in the barn",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-02.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-02-320w.webp",
+        "label": "Mary standing in the dim studio",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-03.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-03-320w.webp",
+        "label": "Sam turning from her sketches",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-04.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-04-320w.webp",
+        "label": "Face to face in the workshop",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-05.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-05-320w.webp",
+        "label": "Candlelit ritual beneath crimson silk",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-06.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-06-320w.webp",
+        "label": "Sam inside the empty atelier",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-07.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-07-320w.webp",
+        "label": "Mother Mary onstage in blue light",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-08.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-08-320w.webp",
+        "label": "Sam beside the crimson dress",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-09.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-09-320w.webp",
+        "label": "Beneath the arena spotlight",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-10.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-10-320w.webp",
+        "label": "Mary overwhelmed at the studio table",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-11.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-11-320w.webp",
+        "label": "Hilda in the candlelit atelier doorway",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-12-320w.webp",
+        "label": "Mother Mary beneath the turquoise stage lights",
+        "credit": "Film still provided by the curator"
       }
     ]
   }

@@ -633,8 +633,8 @@
       720
     ],
     "assets/films/past-lives-poster.webp": [
-      300,
-      450
+      691,
+      1024
     ],
     "assets/films/peaky-blinders-the-immortal-man-poster.webp": [
       300,
@@ -953,8 +953,8 @@
       450
     ],
     "assets/films/the-worst-person-in-the-world-wide.webp": [
-      1920,
-      1080
+      2560,
+      1440
     ],
     "assets/films/thelma-2017-poster.webp": [
       300,
@@ -1549,8 +1549,8 @@
       533
     ],
     "assets/films/anna-karenina-2012-daily-frame-20261130.webp": [
-      1024,
-      576
+      3840,
+      2160
     ],
     "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-640w.webp": [
       640,
@@ -1573,12 +1573,12 @@
       264
     ],
     "assets/films/three-colours-red-daily-20261201.png": [
-      1024,
-      510
+      1920,
+      957
     ],
     "assets/gallery/2010-2019/thumbs/three-colours-red-daily-20261201-320w.webp": [
       320,
-      159
+      160
     ],
     "assets/films/responsive/three-colours-red-daily-20261201-640w.webp": [
       640,
@@ -2419,6 +2419,1106 @@
     "assets/films/responsive/f1-2025-still-05-1280w.webp": [
       1280,
       653
+    ],
+    "assets/films/responsive/the-worst-person-in-the-world-wide-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/the-worst-person-in-the-world-wide-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/the-worst-person-in-the-world-wide-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/gallery/2020-2026/thumbs/the-worst-person-in-the-world-36108dc4d816-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/the-worst-person-in-the-world-wide-1920w.webp": [
+      1920,
+      1080
+    ],
+    "assets/films/responsive/three-colours-red-daily-20261201-1280w.webp": [
+      1280,
+      638
+    ],
+    "assets/films/interstellar-lab-bookshelf.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/interstellar-lab-bookshelf-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/interstellar-lab-bookshelf-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/interstellar-lab-bookshelf-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/interstellar-lab-bookshelf-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/black-swan-lab-black-swan.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/black-swan-lab-black-swan-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/black-swan-lab-black-swan-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/black-swan-lab-black-swan-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/black-swan-lab-black-swan-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/phantom-thread-lab-mushroom.webp": [
+      2735,
+      1538
+    ],
+    "assets/gallery/2010-2019/thumbs/phantom-thread-lab-mushroom-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/phantom-thread-lab-mushroom-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/phantom-thread-lab-mushroom-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/phantom-thread-lab-mushroom-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/responsive/phantom-thread-lab-mushroom-1920w.webp": [
+      1920,
+      1080
+    ],
+    "assets/films/dune-2021-lab-gesserit.webp": [
+      1920,
+      804
+    ],
+    "assets/gallery/2020-2026/thumbs/dune-2021-lab-gesserit-320w.webp": [
+      320,
+      134
+    ],
+    "assets/films/responsive/dune-2021-lab-gesserit-640w.webp": [
+      640,
+      268
+    ],
+    "assets/films/responsive/dune-2021-lab-gesserit-960w.webp": [
+      960,
+      402
+    ],
+    "assets/films/responsive/dune-2021-lab-gesserit-1280w.webp": [
+      1280,
+      536
+    ],
+    "assets/films/the-beast-2023-lab-beast.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2020-2026/thumbs/the-beast-2023-lab-beast-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/the-beast-2023-lab-beast-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/the-beast-2023-lab-beast-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/the-beast-2023-lab-beast-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/aftersun-lab-aftersun.webp": [
+      1440,
+      810
+    ],
+    "assets/gallery/2020-2026/thumbs/aftersun-lab-aftersun-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/aftersun-lab-aftersun-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/aftersun-lab-aftersun-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/aftersun-lab-aftersun-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/pulp-fiction-1994-poster.webp": [
+      1200,
+      1800
+    ],
+    "assets/films/responsive/pulp-fiction-1994-poster-176w.webp": [
+      176,
+      264
+    ],
+    "assets/films/responsive/pulp-fiction-1994-poster-320w.webp": [
+      320,
+      480
+    ],
+    "assets/films/responsive/pulp-fiction-1994-poster-480w.webp": [
+      480,
+      720
+    ],
+    "assets/films/responsive/pulp-fiction-1994-poster-640w.webp": [
+      640,
+      960
+    ],
+    "assets/films/responsive/pulp-fiction-1994-poster-960w.webp": [
+      960,
+      1440
+    ],
+    "assets/films/pulp-fiction-1994-lab-dance.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-dance-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-dance-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-dance-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-dance-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570.webp": [
+      1920,
+      810
+    ],
+    "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-320w.webp": [
+      320,
+      135
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-640w.webp": [
+      640,
+      270
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-960w.webp": [
+      960,
+      405
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-1280w.webp": [
+      1280,
+      540
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210.webp": [
+      1920,
+      810
+    ],
+    "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-320w.webp": [
+      320,
+      135
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-640w.webp": [
+      640,
+      270
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-960w.webp": [
+      960,
+      405
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-1280w.webp": [
+      1280,
+      540
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140.webp": [
+      1920,
+      810
+    ],
+    "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-320w.webp": [
+      320,
+      135
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-640w.webp": [
+      640,
+      270
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-960w.webp": [
+      960,
+      405
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-1280w.webp": [
+      1280,
+      540
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680.webp": [
+      1920,
+      810
+    ],
+    "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-320w.webp": [
+      320,
+      135
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-640w.webp": [
+      640,
+      270
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-960w.webp": [
+      960,
+      405
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-1280w.webp": [
+      1280,
+      540
+    ],
+    "assets/films/titanic-1997-poster.webp": [
+      452,
+      678
+    ],
+    "assets/films/responsive/titanic-1997-poster-176w.webp": [
+      176,
+      264
+    ],
+    "assets/films/responsive/titanic-1997-poster-320w.webp": [
+      320,
+      480
+    ],
+    "assets/films/titanic-1997-lab-jack-rose.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/titanic-1997-lab-jack-rose-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/titanic-1997-lab-jack-rose-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/titanic-1997-lab-jack-rose-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/titanic-1997-lab-jack-rose-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-titanic-1.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-titanic-1-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-1-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-1-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-1-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-titanic-main2.webp": [
+      1440,
+      810
+    ],
+    "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-titanic-main2-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-main2-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-main2-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-main2-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-fg-01.webp": [
+      1920,
+      817
+    ],
+    "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-fg-01-320w.webp": [
+      320,
+      136
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-01-640w.webp": [
+      640,
+      272
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-01-960w.webp": [
+      960,
+      408
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-01-1280w.webp": [
+      1280,
+      545
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-fg-10.webp": [
+      1920,
+      817
+    ],
+    "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-fg-10-320w.webp": [
+      320,
+      136
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-10-640w.webp": [
+      640,
+      272
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-10-960w.webp": [
+      960,
+      408
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-10-1280w.webp": [
+      1280,
+      545
+    ],
+    "assets/films/tokyo-godfathers-2003-poster.webp": [
+      1200,
+      1750
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-poster-176w.webp": [
+      176,
+      257
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-poster-320w.webp": [
+      320,
+      467
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-poster-480w.webp": [
+      480,
+      700
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-poster-640w.webp": [
+      640,
+      933
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-poster-960w.webp": [
+      960,
+      1400
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-art.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-art-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-art-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-art-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-art-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01.webp": [
+      1920,
+      1036
+    ],
+    "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-640w.webp": [
+      640,
+      345
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25.webp": [
+      1920,
+      1036
+    ],
+    "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-640w.webp": [
+      640,
+      345
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41.webp": [
+      1920,
+      1036
+    ],
+    "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-640w.webp": [
+      640,
+      345
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65.webp": [
+      1920,
+      1036
+    ],
+    "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-640w.webp": [
+      640,
+      345
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/gallery/2020-2026/thumbs/past-lives-lab-carousel-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/past-lives-lab-carousel-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/past-lives-lab-carousel-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/past-lives-lab-carousel-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/past-lives-lab-carousel.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2020-2026/thumbs/hamnet-lab-audience-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/hamnet-lab-audience-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/hamnet-lab-audience-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/hamnet-lab-audience-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/hamnet-lab-audience.webp": [
+      1920,
+      1080
+    ],
+    "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-1920w.webp": [
+      1920,
+      1080
+    ],
+    "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-2560w.webp": [
+      2560,
+      1440
+    ],
+    "assets/films/responsive/lost-in-translation-2003-176w.webp": [
+      176,
+      264
+    ],
+    "assets/palettes/lost-in-translation-2003.webp": [
+      220,
+      330
+    ],
+    "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-karaoke-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-karaoke-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-karaoke-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-karaoke-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/lost-in-translation-2003-lab-karaoke.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-18-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-18-640w.webp": [
+      640,
+      346
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-18-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-18-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-18.webp": [
+      1920,
+      1037
+    ],
+    "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-35-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-35-640w.webp": [
+      640,
+      346
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-35-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-35-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-35.webp": [
+      1920,
+      1037
+    ],
+    "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-104-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-104-640w.webp": [
+      640,
+      346
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-104-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-104-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-104.webp": [
+      1920,
+      1037
+    ],
+    "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-173-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-173-640w.webp": [
+      640,
+      346
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-173-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-173-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-173.webp": [
+      1920,
+      1037
+    ],
+    "assets/films/responsive/se7en-1995-176w.webp": [
+      176,
+      264
+    ],
+    "assets/palettes/se7en-1995.webp": [
+      220,
+      330
+    ],
+    "assets/gallery/2010-2019/thumbs/se7en-1995-lab-detectives-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/se7en-1995-lab-detectives-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/se7en-1995-lab-detectives-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/se7en-1995-lab-detectives-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/se7en-1995-lab-detectives.webp": [
+      1440,
+      810
+    ],
+    "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-14-320w.webp": [
+      320,
+      136
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-14-640w.webp": [
+      640,
+      272
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-14-960w.webp": [
+      960,
+      408
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-14-1280w.webp": [
+      1280,
+      544
+    ],
+    "assets/films/se7en-1995-lab-sl-14.webp": [
+      1920,
+      816
+    ],
+    "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-27-320w.webp": [
+      320,
+      133
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-27-640w.webp": [
+      640,
+      267
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-27-960w.webp": [
+      960,
+      400
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-27-1280w.webp": [
+      1280,
+      533
+    ],
+    "assets/films/se7en-1995-lab-sl-27.webp": [
+      1920,
+      800
+    ],
+    "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-53-320w.webp": [
+      320,
+      133
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-53-640w.webp": [
+      640,
+      267
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-53-960w.webp": [
+      960,
+      400
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-53-1280w.webp": [
+      1280,
+      533
+    ],
+    "assets/films/se7en-1995-lab-sl-53.webp": [
+      1920,
+      800
+    ],
+    "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-145-320w.webp": [
+      320,
+      133
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-145-640w.webp": [
+      640,
+      267
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-145-960w.webp": [
+      960,
+      400
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-145-1280w.webp": [
+      1280,
+      533
+    ],
+    "assets/films/se7en-1995-lab-sl-145.webp": [
+      1920,
+      800
+    ],
+    "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-176w.webp": [
+      176,
+      252
+    ],
+    "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-320w.webp": [
+      320,
+      457
+    ],
+    "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-480w.webp": [
+      480,
+      686
+    ],
+    "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-640w.webp": [
+      640,
+      915
+    ],
+    "assets/films/a-short-film-about-love-poster-curator-20261202.webp": [
+      1000,
+      1429
+    ],
+    "assets/films/past-lives-daily-20261203.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/thumbs/past-lives-daily-20261203-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/past-lives-daily-20261203-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/past-lives-daily-20261203-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/the-count-of-monte-cristo-2024-daily-20261207.webp": [
+      1024,
+      430
+    ],
+    "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-daily-20261207-320w.webp": [
+      320,
+      134
+    ],
+    "assets/films/responsive/the-count-of-monte-cristo-2024-daily-20261207-640w.webp": [
+      640,
+      269
+    ],
+    "assets/films/responsive/the-count-of-monte-cristo-2024-daily-20261207-960w.webp": [
+      960,
+      403
+    ],
+    "assets/films/the-count-of-monte-cristo-2024-cover.webp": [
+      1024,
+      431
+    ],
+    "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-cover-320w.webp": [
+      320,
+      135
+    ],
+    "assets/films/responsive/the-count-of-monte-cristo-2024-cover-640w.webp": [
+      640,
+      269
+    ],
+    "assets/films/responsive/the-count-of-monte-cristo-2024-cover-960w.webp": [
+      960,
+      404
+    ],
+    "assets/films/blade-runner-2049-daily-20261211.webp": [
+      1024,
+      426
+    ],
+    "assets/gallery/2010-2019/thumbs/blade-runner-2049-daily-20261211-320w.webp": [
+      320,
+      133
+    ],
+    "assets/films/responsive/blade-runner-2049-daily-20261211-640w.webp": [
+      640,
+      266
+    ],
+    "assets/films/responsive/blade-runner-2049-daily-20261211-960w.webp": [
+      960,
+      399
+    ],
+    "assets/films/all-of-a-sudden-2026-daily-20261212.webp": [
+      1900,
+      1265
+    ],
+    "assets/films/all-of-a-sudden-2026-poster.webp": [
+      682,
+      1024
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-01.webp": [
+      2163,
+      1438
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp": [
+      2163,
+      1438
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-03.webp": [
+      1016,
+      673
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-04.webp": [
+      2163,
+      1438
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp": [
+      1956,
+      1251
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp": [
+      1900,
+      1264
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp": [
+      1900,
+      1267
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp": [
+      1900,
+      1278
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp": [
+      1900,
+      1263
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp": [
+      1900,
+      1270
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp": [
+      1900,
+      1270
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp": [
+      1900,
+      1266
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp": [
+      1897,
+      1263
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-14.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-15.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-16.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-17.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-18.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-19.webp": [
+      1024,
+      575
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-20.webp": [
+      1024,
+      576
+    ],
+    "assets/films/all-of-a-sudden-2026-shelf-poster.webp": [
+      682,
+      1024
+    ],
+    "assets/films/past-lives-shelf-poster.webp": [
+      682,
+      1024
+    ],
+    "assets/films/past-lives-dossier-cover.webp": [
+      1024,
+      575
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp": [
+      1024,
+      576
+    ],
+    "assets/films/mother-mary-2026-shelf-poster.webp": [
+      682,
+      1024
+    ],
+    "assets/films/mother-mary-2026-poster.webp": [
+      681,
+      1024
+    ],
+    "assets/films/mother-mary-2026-dossier-cover.webp": [
+      1024,
+      576
+    ],
+    "assets/films/mother-mary-2026-daily-20261214.webp": [
+      2560,
+      1064
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-01.webp": [
+      2560,
+      1068
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-02.webp": [
+      2560,
+      1067
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-03.webp": [
+      2560,
+      1067
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-04.webp": [
+      2550,
+      1066
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-05.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-06.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-07.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-08.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-09.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-21.webp": [
+      2163,
+      1438
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-10.webp": [
+      2557,
+      1067
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-11.webp": [
+      2554,
+      1062
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp": [
+      2554,
+      1067
+    ],
+    "assets/films/blade-runner-2049-curator-frame-20261126-26.webp": [
+      3840,
+      1600
+    ],
+    "assets/films/la-la-land-daily-20261215.webp": [
+      2559,
+      1001
+    ],
+    "assets/films/rush-2013-poster.webp": [
+      1000,
+      1500
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-01.webp": [
+      2559,
+      1071
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-02.webp": [
+      2559,
+      1069
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-03.webp": [
+      2559,
+      1072
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-04.webp": [
+      2557,
+      1069
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-05.webp": [
+      2559,
+      1072
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-06.webp": [
+      2551,
+      1072
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-07.webp": [
+      2551,
+      1069
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-08.webp": [
+      2559,
+      1072
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-09.webp": [
+      2538,
+      1072
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-10.webp": [
+      2559,
+      1072
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-11.webp": [
+      2519,
+      1069
     ]
   },
   "variants": {
@@ -4584,8 +5684,20 @@
         "width": 176
       },
       {
+        "src": "assets/films/responsive/past-lives-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/past-lives-poster-640w.webp",
+        "width": 640
+      },
+      {
         "src": "assets/films/past-lives-poster.webp",
-        "width": 300
+        "width": 691
       }
     ],
     "assets/films/peaky-blinders-the-immortal-man-poster.webp": [
@@ -5836,6 +6948,10 @@
     ],
     "assets/films/the-worst-person-in-the-world-wide.webp": [
       {
+        "src": "assets/gallery/2020-2026/thumbs/the-worst-person-in-the-world-36108dc4d816-320w.webp",
+        "width": 320
+      },
+      {
         "src": "assets/films/responsive/the-worst-person-in-the-world-wide-640w.webp",
         "width": 640
       },
@@ -5848,8 +6964,12 @@
         "width": 1280
       },
       {
-        "src": "assets/films/the-worst-person-in-the-world-wide.webp",
+        "src": "assets/films/responsive/the-worst-person-in-the-world-wide-1920w.webp",
         "width": 1920
+      },
+      {
+        "src": "assets/films/the-worst-person-in-the-world-wide.webp",
+        "width": 2560
       }
     ],
     "assets/films/thelma-2017-poster.webp": [
@@ -7008,6 +8128,22 @@
       {
         "src": "assets/films/anna-karenina-2012-daily-frame-20261130.webp",
         "width": 1024
+      },
+      {
+        "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-2560w.webp",
+        "width": 2560
+      },
+      {
+        "src": "assets/films/anna-karenina-2012-daily-frame-20261130.webp",
+        "width": 3840
       }
     ],
     "assets/films/three-colours-red-poster.webp": [
@@ -7046,8 +8182,12 @@
         "width": 960
       },
       {
+        "src": "assets/films/responsive/three-colours-red-daily-20261201-1280w.webp",
+        "width": 1280
+      },
+      {
         "src": "assets/films/three-colours-red-daily-20261201.png",
-        "width": 1024
+        "width": 1920
       }
     ],
     "assets/films/three-colours-red-daily-20261207.jpg": [
@@ -7956,6 +9096,2264 @@
       {
         "src": "assets/films/a-short-film-about-love-still-11.png",
         "width": 1024
+      }
+    ],
+    "assets/films/interstellar-lab-bookshelf.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/interstellar-lab-bookshelf-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/interstellar-lab-bookshelf-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/interstellar-lab-bookshelf-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/interstellar-lab-bookshelf-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/interstellar-lab-bookshelf.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/black-swan-lab-black-swan.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/black-swan-lab-black-swan-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/black-swan-lab-black-swan-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/black-swan-lab-black-swan-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/black-swan-lab-black-swan-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/black-swan-lab-black-swan.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/phantom-thread-lab-mushroom.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/phantom-thread-lab-mushroom-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/phantom-thread-lab-mushroom-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/phantom-thread-lab-mushroom-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/phantom-thread-lab-mushroom-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/phantom-thread-lab-mushroom-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/films/phantom-thread-lab-mushroom.webp",
+        "width": 2735
+      }
+    ],
+    "assets/films/dune-2021-lab-gesserit.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/dune-2021-lab-gesserit-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/dune-2021-lab-gesserit-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/dune-2021-lab-gesserit-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/dune-2021-lab-gesserit-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/dune-2021-lab-gesserit.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/the-beast-2023-lab-beast.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/the-beast-2023-lab-beast-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/the-beast-2023-lab-beast-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/the-beast-2023-lab-beast-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/the-beast-2023-lab-beast-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/the-beast-2023-lab-beast.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/aftersun-lab-aftersun.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/aftersun-lab-aftersun-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/aftersun-lab-aftersun-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/aftersun-lab-aftersun-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/aftersun-lab-aftersun-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/aftersun-lab-aftersun.webp",
+        "width": 1440
+      }
+    ],
+    "assets/films/pulp-fiction-1994-poster.webp": [
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-poster-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/pulp-fiction-1994-poster.webp",
+        "width": 1200
+      }
+    ],
+    "assets/films/pulp-fiction-1994-lab-dance.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-dance-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-dance-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-dance-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-dance-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/pulp-fiction-1994-lab-dance.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/titanic-1997-poster.webp": [
+      {
+        "src": "assets/films/responsive/titanic-1997-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/titanic-1997-poster.webp",
+        "width": 452
+      }
+    ],
+    "assets/films/titanic-1997-lab-jack-rose.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/titanic-1997-lab-jack-rose-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-jack-rose-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-jack-rose-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-jack-rose-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/titanic-1997-lab-jack-rose.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-titanic-1.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-titanic-1-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-1-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-1-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-1-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/titanic-1997-lab-titanic-1997-titanic-1.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-titanic-main2.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-titanic-main2-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-main2-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-main2-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-main2-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/titanic-1997-lab-titanic-1997-titanic-main2.webp",
+        "width": 1440
+      }
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-fg-01.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-fg-01-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-01-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-01-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-01-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/titanic-1997-lab-titanic-1997-fg-01.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-fg-10.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-fg-10-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-10-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-10-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-10-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/titanic-1997-lab-titanic-1997-fg-10.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/tokyo-godfathers-2003-poster.webp": [
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-poster-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/tokyo-godfathers-2003-poster.webp",
+        "width": 1200
+      }
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-art.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-art-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-art-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-art-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-art-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/tokyo-godfathers-2003-lab-tokyo-art.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/past-lives-lab-carousel.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-lab-carousel-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-lab-carousel-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-lab-carousel-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/past-lives-lab-carousel-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/past-lives-lab-carousel.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/hamnet-lab-audience.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/hamnet-lab-audience-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/hamnet-lab-audience-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/hamnet-lab-audience-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/hamnet-lab-audience-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/hamnet-lab-audience.webp",
+        "width": 1920
+      }
+    ],
+    "assets/palettes/lost-in-translation-2003.webp": [
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/palettes/lost-in-translation-2003.webp",
+        "width": 220
+      }
+    ],
+    "assets/films/lost-in-translation-2003-lab-karaoke.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-karaoke-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-karaoke-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-karaoke-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-karaoke-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/lost-in-translation-2003-lab-karaoke.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-18.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-18-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-18-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-18-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-18-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/lost-in-translation-2003-lab-sl-18.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-35.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-35-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-35-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-35-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-35-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/lost-in-translation-2003-lab-sl-35.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-104.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-104-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-104-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-104-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-104-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/lost-in-translation-2003-lab-sl-104.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-173.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-173-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-173-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-173-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-173-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/lost-in-translation-2003-lab-sl-173.webp",
+        "width": 1920
+      }
+    ],
+    "assets/palettes/se7en-1995.webp": [
+      {
+        "src": "assets/films/responsive/se7en-1995-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/palettes/se7en-1995.webp",
+        "width": 220
+      }
+    ],
+    "assets/films/se7en-1995-lab-detectives.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/se7en-1995-lab-detectives-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-detectives-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-detectives-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-detectives-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/se7en-1995-lab-detectives.webp",
+        "width": 1440
+      }
+    ],
+    "assets/films/se7en-1995-lab-sl-14.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-14-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-14-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-14-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-14-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/se7en-1995-lab-sl-14.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/se7en-1995-lab-sl-27.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-27-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-27-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-27-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-27-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/se7en-1995-lab-sl-27.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/se7en-1995-lab-sl-53.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-53-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-53-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-53-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-53-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/se7en-1995-lab-sl-53.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/se7en-1995-lab-sl-145.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-145-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-145-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-145-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-145-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/se7en-1995-lab-sl-145.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/a-short-film-about-love-poster-curator-20261202.webp": [
+      {
+        "src": "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/a-short-film-about-love-poster-curator-20261202.webp",
+        "width": 1000
+      }
+    ],
+    "assets/films/past-lives-daily-20261203.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-daily-20261203-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-daily-20261203-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-daily-20261203-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/past-lives-daily-20261203.webp",
+        "width": 1024
+      }
+    ],
+    "assets/films/the-count-of-monte-cristo-2024-daily-20261207.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-daily-20261207-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/the-count-of-monte-cristo-2024-daily-20261207-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/the-count-of-monte-cristo-2024-daily-20261207-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/the-count-of-monte-cristo-2024-daily-20261207.webp",
+        "width": 1024
+      }
+    ],
+    "assets/films/the-count-of-monte-cristo-2024-cover.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-cover-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/the-count-of-monte-cristo-2024-cover-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/the-count-of-monte-cristo-2024-cover-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/the-count-of-monte-cristo-2024-cover.webp",
+        "width": 1024
+      }
+    ],
+    "assets/films/blade-runner-2049-daily-20261211.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/blade-runner-2049-daily-20261211-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/blade-runner-2049-daily-20261211-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/blade-runner-2049-daily-20261211-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/blade-runner-2049-daily-20261211.webp",
+        "width": 1024
+      }
+    ],
+    "assets/films/all-of-a-sudden-2026-daily-20261212.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-daily-20261212-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-daily-20261212-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-daily-20261212-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-daily-20261212-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/all-of-a-sudden-2026-daily-20261212.webp",
+        "width": 1900
+      }
+    ],
+    "assets/films/all-of-a-sudden-2026-poster.webp": [
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/all-of-a-sudden-2026-poster.webp",
+        "width": 682
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-01.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-01-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-01-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-01-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-01-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-01-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-01.webp",
+        "width": 2163
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-02-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-02-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-02-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-02-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-02-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp",
+        "width": 2163
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-03.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-03-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-03-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-03-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-03.webp",
+        "width": 1016
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-04.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-04-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-04-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-04-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-04-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-04-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-04.webp",
+        "width": 2163
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-05-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-05-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-05-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-05-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp",
+        "width": 1956
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-06-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-06-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-06-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-06-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp",
+        "width": 1900
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-07-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-07-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-07-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-07-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp",
+        "width": 1900
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-08-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-08-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-08-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-08-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp",
+        "width": 1900
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-09-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-09-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-09-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-09-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp",
+        "width": 1900
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-10-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-10-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-10-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-10-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp",
+        "width": 1900
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-11-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-11-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-11-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-11-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp",
+        "width": 1900
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-12-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-12-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-12-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-12-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp",
+        "width": 1900
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-13-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-13-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-13-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-13-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp",
+        "width": 1897
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-14.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-14-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-14-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-14-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-14.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-15.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-15-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-15-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-15-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-15.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-16.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-16-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-16-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-16-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-16.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-17.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-17-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-17-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-17-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-17.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-18.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-18-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-18-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-18-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-18.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-19.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-19-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-19-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-19-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-19.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-20.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-20-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-20-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-20-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-20.webp",
+        "width": 1024
+      }
+    ],
+    "assets/films/all-of-a-sudden-2026-shelf-poster.webp": [
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-shelf-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-shelf-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-shelf-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-shelf-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/all-of-a-sudden-2026-shelf-poster.webp",
+        "width": 682
+      }
+    ],
+    "assets/films/past-lives-shelf-poster.webp": [
+      {
+        "src": "assets/films/responsive/past-lives-shelf-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/past-lives-shelf-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-shelf-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/past-lives-shelf-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/past-lives-shelf-poster.webp",
+        "width": 682
+      }
+    ],
+    "assets/films/past-lives-dossier-cover.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-dossier-cover-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-dossier-cover-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-dossier-cover-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/past-lives-dossier-cover.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-still-07-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-07-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-07-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-still-08-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-08-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-08-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-still-09-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-09-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-09-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-still-10-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-10-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-10-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp",
+        "width": 1024
+      }
+    ],
+    "assets/films/mother-mary-2026-shelf-poster.webp": [
+      {
+        "src": "assets/films/responsive/mother-mary-2026-shelf-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-shelf-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-shelf-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-shelf-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/mother-mary-2026-shelf-poster.webp",
+        "width": 682
+      }
+    ],
+    "assets/films/mother-mary-2026-poster.webp": [
+      {
+        "src": "assets/films/responsive/mother-mary-2026-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/mother-mary-2026-poster.webp",
+        "width": 681
+      }
+    ],
+    "assets/films/mother-mary-2026-dossier-cover.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-dossier-cover-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-dossier-cover-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-dossier-cover-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/mother-mary-2026-dossier-cover.webp",
+        "width": 1024
+      }
+    ],
+    "assets/films/mother-mary-2026-daily-20261214.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-daily-20261214-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-daily-20261214-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-daily-20261214-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-daily-20261214-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-daily-20261214-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/films/mother-mary-2026-daily-20261214.webp",
+        "width": 2560
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-01.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-01-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-01-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-01-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-01-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-01-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-01.webp",
+        "width": 2560
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-02.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-02-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-02-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-02-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-02-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-02-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-02.webp",
+        "width": 2560
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-03.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-03-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-03-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-03-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-03-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-03-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-03.webp",
+        "width": 2560
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-04.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-04-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-04-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-04-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-04-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-04-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-04.webp",
+        "width": 2550
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-05.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-05-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-05-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-05-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-05.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-06.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-06-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-06-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-06-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-06.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-07.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-07-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-07-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-07-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-07.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-08.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-08-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-08-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-08-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-08.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-09.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-09-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-09-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-09-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-09.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-21.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-21-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-21-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-21-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-21-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-still-21-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-21.webp",
+        "width": 2163
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-10.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-10-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-10-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-10-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-10-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-10-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-10.webp",
+        "width": 2557
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-11.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-11-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-11-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-11-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-11-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-11-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-11.webp",
+        "width": 2554
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-12-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-12-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-12-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-12-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-12-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp",
+        "width": 2554
+      }
+    ],
+    "assets/films/blade-runner-2049-curator-frame-20261126-26.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/blade-runner-2049-curator-frame-20261126-26-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/blade-runner-2049-curator-frame-20261126-26-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/blade-runner-2049-curator-frame-20261126-26-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/blade-runner-2049-curator-frame-20261126-26-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/blade-runner-2049-curator-frame-20261126-26-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/films/responsive/screen-848936cd0fa7-2560w.webp",
+        "width": 2560
+      },
+      {
+        "src": "assets/films/responsive/screen-848936cd0fa7-3840w.webp",
+        "width": 3840
+      }
+    ],
+    "assets/films/la-la-land-daily-20261215.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/la-la-land-daily-20261215-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/la-la-land-daily-20261215-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/la-la-land-daily-20261215-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/la-la-land-daily-20261215-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/la-la-land-daily-20261215-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/films/la-la-land-daily-20261215.webp",
+        "width": 2559
+      }
+    ],
+    "assets/films/rush-2013-poster.webp": [
+      {
+        "src": "assets/films/responsive/rush-2013-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/rush-2013-poster.webp",
+        "width": 1000
+      }
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-01.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-01-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-01-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-01-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-01-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-01-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-01.webp",
+        "width": 2559
+      }
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-02.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-02-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-02-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-02-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-02-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-02-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-02.webp",
+        "width": 2559
+      }
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-03.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-03-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-03-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-03-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-03-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-03-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-03.webp",
+        "width": 2559
+      }
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-04.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-04-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-04-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-04-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-04-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-04-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-04.webp",
+        "width": 2557
+      }
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-05.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-05-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-05-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-05-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-05-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-05-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-05.webp",
+        "width": 2559
+      }
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-06.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-06-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-06-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-06-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-06-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-06-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-06.webp",
+        "width": 2551
+      }
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-07.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-07-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-07-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-07-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-07-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-07-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-07.webp",
+        "width": 2551
+      }
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-08.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-08-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-08-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-08-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-08-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-08-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-08.webp",
+        "width": 2559
+      }
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-09.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-09-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-09-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-09-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-09-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-09-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-09.webp",
+        "width": 2538
+      }
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-10.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-10-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-10-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-10-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-10-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-10-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-10.webp",
+        "width": 2559
+      }
+    ],
+    "assets/gallery/2010-2019/rush-2013/rush-2013-still-11.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-11-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-11-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-11-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-11-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/rush-2013-still-11-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-11.webp",
+        "width": 2519
       }
     ]
   }

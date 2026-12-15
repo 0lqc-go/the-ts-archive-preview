@@ -21,22 +21,24 @@
   <script src="archive-features.js?v=216cf5439a"></script>
   <script src="archive-continuity.js?v=a302ee3b32" defer></script>
   <script src="archive-interactions.js?v=56cb582567" defer></script>
-  <link rel="stylesheet" href="archive-core.css?v=f095e147df">
-  <link rel="stylesheet" href="screening-room.css?v=6a80fcb0f0">
+  <link rel="stylesheet" href="archive-core.css?v=d12ec8d710">
+  <link rel="stylesheet" href="screening-room.css?v=1e4f22ebf7">
   <link rel="stylesheet" href="archive-polish.css?v=2229696b26">
-  <link rel="stylesheet" href="cinematic-experience.css?v=aa8b573055">
+  <link rel="stylesheet" href="cinematic-experience.css?v=7ef9640184">
   <link rel="stylesheet" href="cinematic-round2.css?v=4a0a800194">
   <link rel="stylesheet" href="cinematic-round3.css?v=8bba4bbbae">
-  <link rel="stylesheet" href="archive-mobile.css?v=97fdc3cc9c" media="(max-width: 760px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)">
+  <link rel="stylesheet" href="archive-mobile.css?v=8c222a07f9" media="(max-width: 760px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)">
+  <link rel="stylesheet" href="footer-preview.css?v=1">
 
   <script src="archive-media.js?v=38daf2c417" defer></script>
-  <script src="archive-site.js?v=d1b70da453" defer></script>
+  <script src="archive-site.js?v=cf4e0d00d1" defer></script>
   <script src="cinematic-index.js?v=a038a40af7" defer></script>
   <script src="cinematic-journeys.js?v=cbc58038b9" defer></script>
-  <script src="screening-games-bank.js?v=6f64b8a7ca" defer></script>
+  <script src="screening-games-bank.js?v=b286bdb1e0" defer></script>
   <script src="archive-explore.js?v=816f7dde30" defer></script>
-  <script src="screening-data.js?v=3f8c86f11d" defer></script>
-  <script src="screening-room.js?v=19b5095df2" defer></script>
+  <script src="screening-data.js?v=f17a23f3df" defer></script>
+  <script src="screening-room.js?v=f1fd36e723" defer></script>
+  <script src="footer-preview.js?v=1" defer></script>
 </head>
 <body data-page="home">
 
@@ -82,7 +84,7 @@
           <div class="home-lab-copy">
             <h3 id="home-lab-title">Cinema Lab</h3>
             <p>Quizzes, connections and film exploration.</p>
-            <a class="home-lab-daily" href="screening-room.html?mode=daily">Play today's challenge</a>
+            <a class="home-lab-daily" href="screening-room.html?mode=daily">Play Daily Mix</a>
           </div>
           <span class="home-lab-credit">Babylon · 2022</span>
         </article>
@@ -96,19 +98,15 @@
       <div class="section-heading"><h2 id="lists-title">Film lists.</h2></div>
       <div class="archive-card-grid" id="list-cards"></div>
     </section>
-    <section class="archive-directory section-shell curator-shelf" id="curator-shelf" aria-labelledby="curator-shelf-title" hidden>
-      <div class="section-heading"><div><p class="eyebrow">CURATED ARCHIVE FILES</p><h2 id="curator-shelf-title">From the shelf.</h2></div></div>
-      <div class="curator-shelf-grid" id="curator-shelf-grid"></div>
-    </section>
-    <section class="section-shell screening-entry daily-frame-entry" aria-labelledby="home-threads-title">
-      <div class="daily-threads-col">
-        <div class="home-threads-heading">
-          <span>Archive index</span>
-          <span class="home-threads-meta">Works · Directors · Composers</span>
-        </div>
+    <section class="archive-directory section-shell home-archive-spread" aria-label="Curated archive and Archive Threads">
+      <section class="curator-shelf" id="curator-shelf" aria-labelledby="curator-shelf-title" hidden>
+        <div class="section-heading"><div><p class="eyebrow">CURATED ARCHIVE FILES</p><h2 id="curator-shelf-title">From the shelf.</h2></div></div>
+        <div class="curator-shelf-grid" id="curator-shelf-grid"></div>
+      </section>
+      <div class="home-threads-col">
         <a class="home-threads-card" href="screening-room.html?mode=threads" aria-labelledby="home-threads-title">
           <div class="home-threads-cover">
-            <img src="assets/films/responsive/the-brutalist-best-actor-cinematic-r2-960w.webp" srcset="assets/films/responsive/the-brutalist-best-actor-cinematic-r2-640w.webp 640w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-960w.webp 960w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-1280w.webp 1280w" sizes="(max-width: 960px) 94vw, 580px" alt="" width="3840" height="2158" loading="lazy" decoding="async">
+            <img src="assets/films/responsive/interstellar-lab-bookshelf-960w.webp" srcset="assets/films/responsive/interstellar-lab-bookshelf-640w.webp 640w, assets/films/responsive/interstellar-lab-bookshelf-960w.webp 960w, assets/films/responsive/interstellar-lab-bookshelf-1280w.webp 1280w, assets/films/interstellar-lab-bookshelf.webp 1920w" sizes="(max-width: 960px) 94vw, 45vw" alt="" width="1920" height="1080" loading="lazy" decoding="async">
             <div class="home-threads-head">
               <h2 id="home-threads-title">Archive Threads.</h2>
               <p>Top works, directors, and composers across the archive.</p>
@@ -124,16 +122,22 @@
             </div>
             <div class="home-threads-aside">
               <span class="home-threads-avatars" aria-hidden="true">
-                <img src="assets/people/christophernolan.webp" alt="" width="24" height="24" loading="lazy" decoding="async">
-                <img src="assets/people/denisvilleneuve.webp" alt="" width="24" height="24" loading="lazy" decoding="async">
-                <img src="assets/people/damienchazelle.webp" alt="" width="24" height="24" loading="lazy" decoding="async">
-                <img src="assets/people/hanszimmer.webp" alt="" width="24" height="24" loading="lazy" decoding="async">
-                <img src="assets/people/justinhurwitz.webp" alt="" width="24" height="24" loading="lazy" decoding="async">
+                <img src="assets/people/christophernolan.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+                <img src="assets/people/denisvilleneuve.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+                <img src="assets/people/damienchazelle.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+                <img src="assets/people/hanszimmer.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+                <img src="assets/people/justinhurwitz.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
               </span>
               <span class="home-threads-cta">Explore <span aria-hidden="true">→</span></span>
             </div>
           </div>
         </a>
+      </div>
+    </section>
+    <section class="section-shell screening-entry daily-frame-entry" aria-labelledby="frame-of-day-title">
+      <div class="screening-entry-copy">
+        <h2 id="frame-of-day-title">A moment from the archive.</h2>
+        <p>What remains when the lights return.</p>
       </div>
       <div class="screening-daily" id="screening-daily" aria-label="Frame of the day">
         <div class="screening-daily-heading"><span>Frame of the day</span><time id="screening-daily-date"></time></div>
