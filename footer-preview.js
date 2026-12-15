@@ -1,238 +1,105 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'ts_footer_preview_variant';
-  const SUBTITLE_KEY = 'ts_footer_preview_fotd_sub';
+  const QUOTE_KEY = 'ts_slim_footer_quote';
+  const FOTD_KEY = 'ts_fotd_typo_style';
 
-  const LB_SVG = `<svg viewBox="0 0 26 12" width="24" height="11" aria-hidden="true"><circle cx="5" cy="6" r="4.8" fill="#dc985e"/><circle cx="13" cy="6" r="4.8" fill="#60bd88"/><circle cx="21" cy="6" r="4.8" fill="#6cb5d0"/><path fill="#e5e2d8" d="M9 3.35a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Zm8 0a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Z"/></svg>`;
+  const LB_SVG = `<svg viewBox="0 0 26 12" width="23" height="11" aria-hidden="true"><circle cx="5" cy="6" r="4.8" fill="#dc985e"/><circle cx="13" cy="6" r="4.8" fill="#60bd88"/><circle cx="21" cy="6" r="4.8" fill="#6cb5d0"/><path fill="#e5e2d8" d="M9 3.35a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Zm8 0a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Z"/></svg>`;
 
-  const SHUFFLE_SVG = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h2c2.2 0 3.6 2.4 5.5 5s3.3 5 5.5 5h2m0 0-2.6-2.6M17.5 15l-2.6 2.6M2.5 15h2c1.4 0 2.5-1.1 3.6-2.6M12 7.6C13 6 14.2 5 15.5 5h2m0 0-2.6-2.6M17.5 5l-2.6 2.6"/></svg>`;
+  const SHUFFLE_SVG = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h2c2.2 0 3.6 2.4 5.5 5s3.3 5 5.5 5h2m0 0-2.6-2.6M17.5 15l-2.6 2.6M2.5 15h2c1.4 0 2.5-1.1 3.6-2.6M12 7.6C13 6 14.2 5 15.5 5h2m0 0-2.6-2.6M17.5 5l-2.6 2.6"/></svg>`;
 
-  const lbPill = (text = 'Curated by <strong>@0lqc</strong>') => `
-    <a class="ts-f-lb-pill" href="https://letterboxd.com/0lqc/" target="_blank" rel="noopener noreferrer" aria-label="0lqc on Letterboxd">
-      <span class="ts-f-lb-avatar"><img src="assets/profile.webp" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
-      <span class="ts-f-lb-dots">${LB_SVG}</span>
-      <span class="ts-f-lb-label">${text}</span>
-      <span class="ts-f-lb-arrow" aria-hidden="true">↗</span>
-    </a>`;
-
-  const discoverBtn = (label = 'Open a random dossier') => `
-    <button type="button" class="ts-f-action-btn" data-footer-discover>
-      ${SHUFFLE_SVG}
-      <span>${label}</span>
-    </button>`;
-
-  const archiveColumns = (includeDiscover = false) => `
-    <div class="ts-f-v2-cols" aria-label="Archive index">
-      <div class="ts-f-col">
-        <h3>The Archive</h3>
-        <ul>
-          <li><a href="awards.html?edition=2020-2026">2020–2026 Awards</a></li>
-          <li><a href="awards.html?edition=2010-2019">2010–2019 Awards</a></li>
-          <li><a href="snubs.html?edition=2020-2026">Oscar Snubs</a></li>
-          <li><a href="index.html#curator-shelf">From the Shelf</a></li>
-        </ul>
-      </div>
-      <div class="ts-f-col">
-        <h3>Experiences</h3>
-        <ul>
-          <li><a href="screening-room.html">Cinema Lab</a></li>
-          <li><a href="cinema-profile.html?home=1">Cinema Profile</a></li>
-          <li><a href="screening-room.html?mode=journeys">Film Journeys</a></li>
-          <li><a href="screening-room.html?mode=threads">Archive Threads</a></li>
-          ${includeDiscover ? `<li><button type="button" data-footer-discover><span class="ts-f-inline-accent">↻</span> Surprise dossier</button></li>` : ''}
-        </ul>
-      </div>
-    </div>`;
-
-  const VARIANTS = [
+  const QUOTES = [
     {
-      id: 'house-lights',
+      id: 'tarkovsky',
       num: '01',
-      short: '01 House Lights',
-      title: 'House Lights — الختام السينمائي الهادئ',
-      tag: 'Centered poetic epigraph · Letterboxd curator badge · Minimal colophon floor',
-      render: (topHref) => ({
-        className: 'ts-footer-lab ts-f-v1',
-        html: `
-          <div class="ts-footer-inner">
-            <div class="ts-f-v1-stage">
-              <span class="ts-f-v1-mark">Fin · 2010–2026</span>
-              <p class="ts-f-epigraph">What remains when the lights return.</p>
-              ${lbPill('Curated by <strong>@0lqc</strong> on Letterboxd')}
-              <nav class="ts-f-v1-links" aria-label="Footer navigation">
-                <a href="awards.html?edition=2020-2026">2020–2026</a>
-                <a href="awards.html?edition=2010-2019">2010–2019</a>
-                <a href="snubs.html?edition=2020-2026">Snubs</a>
-                <a href="screening-room.html">Cinema Lab</a>
-                <a href="cinema-profile.html?home=1">Profile</a>
-              </nav>
-            </div>
-            <div class="ts-f-floor">
-              <a class="wordmark" href="${topHref}"><b>THE T.S. ARCHIVE</b></a>
-              <p class="ts-f-note">A personal cinema archive · Independent of Letterboxd and the Academy.</p>
-              <a href="${topHref}" class="ts-f-back-top" aria-label="Back to top">↑</a>
-            </div>
-          </div>`
-      })
+      short: 'Q1 Tarkovsky',
+      name: 'Andrei Tarkovsky — السينما والزمن',
+      note: 'Authentic cinema master quote · Deeply aligned with an archive built around visual memory.',
+      text: '“Cinema is a mosaic made of time.”',
+      author: 'Andrei Tarkovsky'
     },
     {
-      id: 'editorial-colophon',
+      id: 'scorsese',
       num: '02',
-      short: '02 Colophon',
-      title: 'Editorial Colophon — الفهرس التحريري (Criterion / MUBI)',
-      tag: 'Asymmetric 2-zone spread · Serif closing line & Letterboxd left · Quiet 2-column index right',
-      render: (topHref) => ({
-        className: 'ts-footer-lab ts-f-v2',
-        html: `
-          <div class="ts-footer-inner">
-            <div class="ts-f-v2-grid">
-              <div class="ts-f-v2-lead">
-                <p class="ts-f-eyebrow">Colophon · 2010–2026</p>
-                <p class="ts-f-epigraph">What remains when the lights return.</p>
-                ${lbPill('Curated by <strong>@0lqc</strong> on Letterboxd')}
-              </div>
-              ${archiveColumns(false)}
-            </div>
-            <div class="ts-f-floor">
-              <a class="wordmark" href="${topHref}"><b>THE T.S. ARCHIVE</b></a>
-              <p class="ts-f-note">Independent of Letterboxd and the Academy.</p>
-              <a href="${topHref}" class="ts-f-back-top" aria-label="Back to top">↑</a>
-            </div>
-          </div>`
-      })
+      short: 'Q2 Scorsese',
+      name: 'Martin Scorsese — فن الانتقاء والكادر',
+      note: 'Authentic director quote · Speaks directly to curation, framing, and what gets kept.',
+      text: '“Cinema is a matter of what’s in the frame and what’s out.”',
+      author: 'Martin Scorsese'
     },
     {
-      id: 'end-credits',
+      id: 'bergman',
       num: '03',
-      short: '03 End Credits',
-      title: 'End-Credit Masthead — تتر النهاية المعماري (A24 / Print)',
-      tag: 'Compact editorial bar above · Monumental ghost display wordmark anchored at the bottom',
-      render: (topHref) => ({
-        className: 'ts-footer-lab ts-f-v3',
-        html: `
-          <div class="ts-footer-inner">
-            <div class="ts-f-v3-top">
-              <p class="ts-f-epigraph">What remains when the lights return.</p>
-              <nav class="ts-f-v3-nav" aria-label="Footer navigation">
-                <a href="awards.html?edition=2020-2026">Decades</a>
-                <a href="snubs.html?edition=2020-2026">Snubs</a>
-                <a href="screening-room.html">Cinema Lab</a>
-                <a href="cinema-profile.html?home=1">Profile</a>
-              </nav>
-              <div class="ts-f-v3-actions">
-                ${lbPill('<strong>@0lqc</strong>')}
-                <a href="${topHref}" class="ts-f-back-top" aria-label="Back to top">↑</a>
-              </div>
-            </div>
-            <div class="ts-f-v3-masthead-wrap">
-              <div class="ts-f-v3-credit-row">
-                <span>A Personal Cinema Archive · 2010–2026</span>
-                <span>Independent of Letterboxd &amp; the Academy</span>
-              </div>
-              <p class="ts-f-v3-wordmark" aria-hidden="true">THE T.S. ARCHIVE</p>
-            </div>
-          </div>`
-      })
+      short: 'Q3 Bergman',
+      name: 'Ingmar Bergman — الحلم والموسيقى',
+      note: 'Ultra-concise opening line from Laterna Magica · Poetic, musical, and razor-slim.',
+      text: '“Film as dream, film as music.”',
+      author: 'Ingmar Bergman'
     },
     {
-      id: 'living-colophon',
+      id: 'room',
       num: '04',
-      short: '04 Living Stamp',
-      title: 'Living Colophon — ختم الأرشيف الحي',
-      tag: 'Closing epigraph + live archival stamp (111 films · 2 decades) + interactive random dossier button',
-      render: (topHref) => ({
-        className: 'ts-footer-lab ts-f-v4',
-        html: `
-          <div class="ts-footer-inner">
-            <div class="ts-f-v4-spread">
-              <div class="ts-f-v4-left">
-                <p class="ts-f-epigraph">What remains when the lights return.</p>
-                <div class="ts-f-stamp" aria-label="Archive scope">
-                  <span><strong>111</strong> Films</span>
-                  <span><strong>2</strong> Decades</span>
-                  <span><strong>2010–2026</strong> Edition</span>
-                </div>
-              </div>
-              <div class="ts-f-v4-right">
-                ${discoverBtn('Open a random dossier')}
-                ${lbPill('<strong>@0lqc</strong>')}
-              </div>
-            </div>
-            <div class="ts-f-floor">
-              <a class="wordmark" href="${topHref}"><b>THE T.S. ARCHIVE</b></a>
-              <nav class="ts-f-v4-links" aria-label="Footer navigation">
-                <a href="awards.html?edition=2020-2026">2020–2026</a>
-                <a href="awards.html?edition=2010-2019">2010–2019</a>
-                <a href="snubs.html?edition=2020-2026">Snubs</a>
-                <a href="screening-room.html">Cinema Lab</a>
-                <a href="cinema-profile.html?home=1">Profile</a>
-              </nav>
-              <a href="${topHref}" class="ts-f-back-top" aria-label="Back to top">↑</a>
-            </div>
-          </div>`
-      })
+      short: 'Q4 Return',
+      name: 'عبارة أرشيفية أصلية — العودة إلى الكادر',
+      note: 'Original editorial sign-off in the site’s own voice (no author credit needed).',
+      text: 'Every frame is a room we can return to.',
+      author: ''
     },
     {
-      id: 'hybrid',
+      id: 'second-viewing',
       num: '05',
-      short: '05 Hybrid ★',
-      title: 'Hybrid Recommended — الخلطة المقترحة (الأرشيف الكامل)',
-      tag: 'Combines Editorial Colophon + Archival Stamp + Letterboxd badge + Random Dossier + clean sign-off',
-      recommended: true,
-      render: (topHref) => ({
-        className: 'ts-footer-lab ts-f-v5',
-        html: `
-          <div class="ts-footer-inner">
-            <div class="ts-f-v5-grid">
-              <div class="ts-f-v5-lead">
-                <p class="ts-f-epigraph">What remains when the lights return.</p>
-                <div class="ts-f-stamp" aria-label="Archive scope">
-                  <span><strong>111</strong> Films</span>
-                  <span><strong>2</strong> Decades</span>
-                  <span><strong>2010–2026</strong></span>
-                </div>
-                <div class="ts-f-v5-cta-row">
-                  ${lbPill('Curated by <strong>@0lqc</strong>')}
-                  ${discoverBtn('Random dossier')}
-                </div>
-              </div>
-              ${archiveColumns(false)}
-            </div>
-            <div class="ts-f-v5-ghost-band">
-              <a class="ts-f-v5-ghost-mark" href="${topHref}">THE T.S. ARCHIVE</a>
-              <p class="ts-f-v5-subline">A personal cinema archive · Independent of Letterboxd and the Academy.</p>
-              <a href="${topHref}" class="ts-f-back-top" aria-label="Back to top">↑</a>
-            </div>
-          </div>`
-      })
-    },
-    {
-      id: 'original',
-      num: '00',
-      short: 'Before',
-      title: 'Current Live Footer (Before)',
-      tag: 'Existing single-row utility footer for direct comparison',
-      render: (topHref) => ({
-        className: 'ts-f-original',
-        html: `<a class="wordmark" href="${topHref}"><b>THE T.S. ARCHIVE</b></a><p>Curated by <a class="curator-link" href="https://letterboxd.com/0lqc/" target="_blank" rel="noopener noreferrer">@0lqc ↗</a></p><a href="${topHref}" class="back-top" aria-label="Back to top">↑</a>`
-      })
+      short: 'Q5 Second Viewing',
+      name: 'عبارة أرشيفية مختزلة — المشاهدة الثانية',
+      note: 'Minimalist archival epigraph · Captures why films belong in a personal archive.',
+      text: 'Kept for the second viewing.',
+      author: ''
     }
   ];
 
-  const COMPACT_INNER_HTML = `
-    <div class="ts-footer-inner">
-      <div class="ts-f-compact-bar">
-        <a class="wordmark" href="index.html"><b>THE T.S. ARCHIVE</b></a>
-        <div class="ts-f-compact-mid">
-          <span class="ts-f-compact-quote">What remains when the lights return.</span>
-          <span class="ts-f-compact-meta">2020–2026 · Independent of Letterboxd and the Academy.</span>
-        </div>
-        <div class="ts-f-compact-right">
-          ${lbPill('<strong>@0lqc</strong>')}
-          <span class="ts-f-compact-credit">IMAGE &amp; DESIGN CREDITS</span>
-          <a href="#top" class="ts-f-back-top" aria-label="Back to top">↑</a>
-        </div>
+  const FOTD_STYLES = [
+    {
+      id: 'italic-pair',
+      short: 'FOTD A · Italic Pair',
+      label: 'Style A — Italic Serif Pair (Recommended)',
+      desc: 'Both “A moment from the archive.” and “What remains when the lights return.” in matching editorial Instrument Serif italic.'
+    },
+    {
+      id: 'kicker-quote',
+      short: 'FOTD B · Kicker + Quote',
+      label: 'Style B — Editorial Kicker + Hero Quote',
+      desc: '“A moment from the archive.” as a crisp uppercase tracked label above the large italic serif quote.'
+    },
+    {
+      id: 'roman-italic',
+      short: 'FOTD C · Roman + Italic',
+      label: 'Style C — Print Contrast (Roman + Italic)',
+      desc: 'Upright Instrument Serif title paired with a larger italic serif quote right beneath it.'
+    },
+    {
+      id: 'original',
+      short: 'FOTD Before',
+      label: 'Original (Before)',
+      desc: 'Existing styling for direct comparison.'
+    }
+  ];
+
+  const renderSlimFooterHtml = (quote) => `
+    <div class="ts-slim-inner">
+      <div class="ts-slim-quote-wrap">
+        <p class="ts-slim-quote">${quote.text}</p>
+        ${quote.author ? `<span class="ts-slim-author">— ${quote.author}</span>` : ''}
+      </div>
+      <div class="ts-slim-actions">
+        <button type="button" class="ts-f-action-btn" data-footer-discover>
+          ${SHUFFLE_SVG}
+          <span>Open a random dossier</span>
+        </button>
+        <a class="ts-f-lb-pill" href="https://letterboxd.com/0lqc/" target="_blank" rel="noopener noreferrer" aria-label="0lqc on Letterboxd">
+          <span class="ts-f-lb-avatar"><img src="assets/profile.webp" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+          <span class="ts-f-lb-dots">${LB_SVG}</span>
+          <span class="ts-f-lb-handle">@0lqc</span>
+          <span class="ts-f-lb-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>`;
 
@@ -253,45 +120,43 @@
      MODE A: Dedicated Showroom Page (footer-preview.html)
      ------------------------------------------------------------------------ */
   const initShowroom = () => {
-    const mount = document.getElementById('footer-showroom-list');
-    if (!mount) return;
+    const fotdMount = document.getElementById('fotd-showroom-grid');
+    const quoteMount = document.getElementById('footer-showroom-list');
+    if (!quoteMount) return;
 
-    const order = ['hybrid', 'house-lights', 'editorial-colophon', 'end-credits', 'living-colophon', 'original'];
-    mount.innerHTML = order.map((id) => {
-      const v = VARIANTS.find((item) => item.id === id);
-      const rendered = v.render('#top');
-      return `
-        <section class="flab-specimen" id="spec-${v.id}">
-          <div class="flab-specimen-head">
-            <div class="flab-specimen-title">
-              <span class="flab-specimen-num">${v.num}</span>
-              <h2>${v.title}</h2>
-              ${v.recommended ? '<span class="flab-specimen-badge">Recommended</span>' : ''}
+    if (fotdMount) {
+      fotdMount.innerHTML = FOTD_STYLES.filter((s) => s.id !== 'original').map((s) => `
+        <article class="fotd-card">
+          <div class="fotd-demo" data-fotd-style="${s.id}">
+            <h2>A moment from the archive.</h2>
+            <p>What remains when the lights return.</p>
+          </div>
+          <div>
+            <div class="fotd-card-meta">
+              <span class="fotd-card-label">${s.label}</span>
+              <a class="flab-specimen-link" href="index.html?fotd=${s.id}#frame-of-day-title">Test Live ↗</a>
             </div>
-            <a class="flab-specimen-link" href="index.html?footer=${v.id}#site-footer">View on Homepage ↗</a>
+            <p class="fotd-card-desc">${s.desc}</p>
           </div>
-          <div class="flab-specimen-head" style="margin-top:-8px;margin-bottom:16px;">
-            <span class="flab-specimen-tag">${v.tag}</span>
-          </div>
-          <div class="flab-specimen-frame">
-            <footer class="${rendered.className}">${rendered.html}</footer>
-          </div>
-        </section>`;
-    }).join('') + `
-      <section class="flab-specimen" id="spec-compact">
+        </article>`).join('');
+    }
+
+    quoteMount.innerHTML = QUOTES.map((q) => `
+      <section class="flab-specimen" id="quote-${q.id}">
         <div class="flab-specimen-head">
           <div class="flab-specimen-title">
-            <span class="flab-specimen-num">INNER PAGES</span>
-            <h2>Harmonized Compact Footer — للصفحات الداخلية</h2>
+            <span class="flab-specimen-num">QUOTE ${q.num}</span>
+            <span class="flab-specimen-name">${q.name}</span>
+            <span class="flab-specimen-tag">· ${q.note}</span>
           </div>
-          <span class="flab-specimen-tag">awards.html · snubs.html · screening-room.html · cinema-profile.html</span>
+          <a class="flab-specimen-link" href="index.html?quote=${q.id}#site-footer">View on Homepage ↗</a>
         </div>
         <div class="flab-specimen-frame">
-          <footer class="ts-footer-lab ts-f-compact">${COMPACT_INNER_HTML}</footer>
+          <footer class="ts-footer-slim">${renderSlimFooterHtml(q)}</footer>
         </div>
-      </section>`;
+      </section>`).join('');
 
-    bindDiscoverButtons(mount);
+    bindDiscoverButtons(quoteMount);
   };
 
   /* ------------------------------------------------------------------------
@@ -304,65 +169,68 @@
     footer.id = 'site-footer';
 
     const params = new URLSearchParams(window.location.search);
-    const urlChoice = params.get('footer');
-    const savedChoice = (() => { try { return localStorage.getItem(STORAGE_KEY); } catch { return null; } })();
-    const validIds = new Set(VARIANTS.map((v) => v.id));
+    const validQuotes = new Set(QUOTES.map((q) => q.id));
+    const validFotd = new Set(FOTD_STYLES.map((s) => s.id));
 
-    let activeId = validIds.has(urlChoice) ? urlChoice
-      : validIds.has(savedChoice) ? savedChoice
-      : 'hybrid';
+    const urlQuote = params.get('quote');
+    const urlFotd = params.get('fotd');
+    const savedQuote = (() => { try { return localStorage.getItem(QUOTE_KEY); } catch { return null; } })();
+    const savedFotd = (() => { try { return localStorage.getItem(FOTD_KEY); } catch { return null; } })();
 
-    let hideDuplicateSub = (() => {
-      try {
-        const v = localStorage.getItem(SUBTITLE_KEY);
-        return v === null ? true : v === 'hidden';
-      } catch {
-        return true;
-      }
-    })();
+    let activeQuote = validQuotes.has(urlQuote) ? urlQuote
+      : validQuotes.has(savedQuote) ? savedQuote
+      : 'tarkovsky';
 
-    const applySubtitleState = () => {
-      const effectiveHidden = activeId !== 'original' && hideDuplicateSub;
-      document.body.dataset.fotdSubtitle = effectiveHidden ? 'hidden' : 'shown';
-    };
+    let activeFotd = validFotd.has(urlFotd) ? urlFotd
+      : validFotd.has(savedFotd) ? savedFotd
+      : 'italic-pair';
 
-    const renderFooter = (id) => {
-      activeId = validIds.has(id) ? id : 'hybrid';
-      const variant = VARIANTS.find((v) => v.id === activeId);
-      const rendered = variant.render('#top');
-      footer.className = rendered.className;
-      footer.innerHTML = rendered.html;
+    const applyQuote = (id) => {
+      activeQuote = validQuotes.has(id) ? id : 'tarkovsky';
+      const q = QUOTES.find((item) => item.id === activeQuote);
+      footer.className = 'ts-footer-slim';
+      footer.innerHTML = renderSlimFooterHtml(q);
       bindDiscoverButtons(footer);
-      applySubtitleState();
-      try { localStorage.setItem(STORAGE_KEY, activeId); } catch {}
-
-      document.querySelectorAll('.ts-flab-btn[data-variant]').forEach((btn) => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.variant === activeId));
+      try { localStorage.setItem(QUOTE_KEY, activeQuote); } catch {}
+      document.querySelectorAll('.ts-flab-btn[data-quote]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.quote === activeQuote));
       });
-      const subBtn = document.querySelector('.ts-flab-btn[data-toggle-sub]');
-      if (subBtn) {
-        const isHidden = document.body.dataset.fotdSubtitle === 'hidden';
-        subBtn.textContent = isHidden ? 'FOTD line: Off' : 'FOTD line: On';
-        subBtn.setAttribute('aria-pressed', String(isHidden));
-      }
     };
 
-    // Build floating lab bar
+    const applyFotd = (id) => {
+      activeFotd = validFotd.has(id) ? id : 'italic-pair';
+      if (activeFotd === 'original') {
+        delete document.body.dataset.fotdStyle;
+      } else {
+        document.body.dataset.fotdStyle = activeFotd;
+      }
+      try { localStorage.setItem(FOTD_KEY, activeFotd); } catch {}
+      document.querySelectorAll('.ts-flab-btn[data-fotd]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.fotd === activeFotd));
+      });
+    };
+
     const bar = document.createElement('aside');
     bar.className = 'ts-flab-bar';
-    bar.setAttribute('aria-label', 'Footer design preview switcher');
+    bar.setAttribute('aria-label', 'Slim footer & Frame of the Day typography switcher');
 
-    const buttonsHtml = VARIANTS.map((v) =>
-      `<button type="button" class="ts-flab-btn" data-variant="${v.id}" aria-pressed="${v.id === activeId}">${v.short}</button>`
+    const quoteBtns = QUOTES.map((q) =>
+      `<button type="button" class="ts-flab-btn" data-quote="${q.id}" aria-pressed="${q.id === activeQuote}">${q.short}</button>`
+    ).join('');
+
+    const fotdBtns = FOTD_STYLES.map((s) =>
+      `<button type="button" class="ts-flab-btn" data-fotd="${s.id}" aria-pressed="${s.id === activeFotd}">${s.short}</button>`
     ).join('');
 
     bar.innerHTML = `
       <div class="ts-flab-items">
-        <span class="ts-flab-badge">Footer Preview</span>
-        ${buttonsHtml}
+        <span class="ts-flab-badge">Footer</span>
+        ${quoteBtns}
         <span class="ts-flab-sep" aria-hidden="true"></span>
-        <button type="button" class="ts-flab-btn" data-toggle-sub title="Toggle duplicate 'What remains when the lights return.' line in Frame of the Day">FOTD line: Off</button>
-        <a class="ts-flab-link" href="footer-preview.html">All 5 ↗</a>
+        <span class="ts-flab-badge">FOTD Type</span>
+        ${fotdBtns}
+        <span class="ts-flab-sep" aria-hidden="true"></span>
+        <a class="ts-flab-link" href="footer-preview.html">Compare All ↗</a>
       </div>
       <button type="button" class="ts-flab-toggle" data-collapse aria-expanded="true">Hide</button>`;
 
@@ -370,24 +238,24 @@
     document.body.classList.add('has-footer-lab-bar');
 
     bar.addEventListener('click', (e) => {
-      const varBtn = e.target.closest('[data-variant]');
-      if (varBtn) {
-        renderFooter(varBtn.dataset.variant);
+      const qBtn = e.target.closest('[data-quote]');
+      if (qBtn) {
+        applyQuote(qBtn.dataset.quote);
         const url = new URL(window.location.href);
-        url.searchParams.set('footer', varBtn.dataset.variant);
+        url.searchParams.set('quote', qBtn.dataset.quote);
         history.replaceState(null, '', url.toString());
         footer.scrollIntoView({ behavior: 'smooth', block: 'end' });
         return;
       }
 
-      const subBtn = e.target.closest('[data-toggle-sub]');
-      if (subBtn) {
-        hideDuplicateSub = !hideDuplicateSub;
-        try { localStorage.setItem(SUBTITLE_KEY, hideDuplicateSub ? 'hidden' : 'shown'); } catch {}
-        applySubtitleState();
-        const isHidden = document.body.dataset.fotdSubtitle === 'hidden';
-        subBtn.textContent = isHidden ? 'FOTD line: Off' : 'FOTD line: On';
-        subBtn.setAttribute('aria-pressed', String(isHidden));
+      const fBtn = e.target.closest('[data-fotd]');
+      if (fBtn) {
+        applyFotd(fBtn.dataset.fotd);
+        const url = new URL(window.location.href);
+        url.searchParams.set('fotd', fBtn.dataset.fotd);
+        history.replaceState(null, '', url.toString());
+        const fotdSection = document.querySelector('.daily-frame-entry');
+        if (fotdSection) fotdSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
 
@@ -395,15 +263,21 @@
       if (colBtn) {
         const collapsed = bar.classList.toggle('is-collapsed');
         colBtn.setAttribute('aria-expanded', String(!collapsed));
-        colBtn.textContent = collapsed ? 'Footer Lab' : 'Hide';
+        colBtn.textContent = collapsed ? 'Preview Lab' : 'Hide';
         document.body.classList.toggle('has-footer-lab-bar', !collapsed);
       }
     });
 
-    renderFooter(activeId);
+    applyQuote(activeQuote);
+    applyFotd(activeFotd);
 
-    if (window.location.hash === '#site-footer' || urlChoice) {
-      setTimeout(() => footer.scrollIntoView({ behavior: 'smooth', block: 'end' }), 350);
+    if (window.location.hash === '#site-footer' || urlQuote || urlFotd) {
+      setTimeout(() => {
+        const target = window.location.hash === '#frame-of-day-title'
+          ? document.querySelector('.daily-frame-entry')
+          : footer;
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      }, 350);
     }
   };
 

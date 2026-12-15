@@ -1,66 +1,116 @@
 /* ==========================================================================
-   THE T.S. ARCHIVE — Footer Editorial Preview Lab (Staging Preview Only)
+   THE T.S. ARCHIVE — Slim Editorial Footer + FOTD Typography Study (Preview)
    ========================================================================== */
 
-footer.ts-footer-lab {
+/* --------------------------------------------------------------------------
+   1. SLIM EDITORIAL FOOTER (Single sleek band — zero extra rows)
+   -------------------------------------------------------------------------- */
+footer.ts-footer-slim {
   display: block;
   padding: 0 !important;
   background: var(--deep);
   border-top: 1px solid rgba(255, 255, 255, 0.085);
   color: var(--text);
   position: relative;
-  overflow: hidden;
 }
 
-footer.ts-footer-lab p {
+footer.ts-footer-slim p {
   order: 0;
   flex-basis: auto;
+  margin: 0;
 }
 
-.ts-footer-lab a {
-  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
-}
-
-.ts-footer-inner {
+.ts-slim-inner {
   width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px clamp(20px, 3.5vw, 48px);
+  padding-block: clamp(22px, 2.4vw, 30px);
 }
 
-/* Shared editorial pieces */
-footer.ts-footer-lab .ts-f-eyebrow {
-  margin: 0;
-  color: var(--paper-accent);
-  font: 600 0.68rem/1.3 var(--body);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.ts-slim-quote-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  min-width: 0;
 }
 
-footer.ts-footer-lab .ts-f-epigraph {
-  margin: 0;
+footer.ts-footer-slim .ts-slim-quote {
   color: var(--text);
-  font: italic 400 clamp(1.75rem, 3.1vw, 2.75rem)/1.06 var(--serif);
-  letter-spacing: 0.005em;
+  font: italic 400 clamp(1.32rem, 2.05vw, 1.85rem)/1.14 var(--serif);
+  letter-spacing: 0.006em;
   text-wrap: balance;
+}
+
+.ts-slim-author {
+  color: rgba(192, 179, 161, 0.8);
+  font: 600 0.64rem/1 var(--body);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ts-slim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex: none;
+}
+
+/* Action pills */
+.ts-f-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 240, 232, 0.14);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text);
+  font: 500 0.77rem/1 var(--body);
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.ts-f-action-btn:hover,
+.ts-f-action-btn:focus-visible {
+  border-color: rgba(192, 179, 161, 0.58);
+  background: rgba(192, 179, 161, 0.09);
+  color: var(--text);
+}
+
+.ts-f-action-btn svg {
+  color: var(--paper-accent);
+  flex: none;
 }
 
 .ts-f-lb-pill {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 14px 6px 7px;
+  gap: 9px;
+  height: 36px;
+  padding: 0 13px 0 6px;
   border-radius: 999px;
   border: 1px solid rgba(244, 240, 232, 0.14);
   background: rgba(255, 255, 255, 0.025);
   color: var(--text);
-  font: 500 0.8rem/1 var(--body);
+  font: 500 0.78rem/1 var(--body);
   letter-spacing: 0.015em;
-  width: fit-content;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .ts-f-lb-pill:hover,
 .ts-f-lb-pill:focus-visible {
-  border-color: rgba(192, 179, 161, 0.55);
-  background: rgba(192, 179, 161, 0.08);
+  border-color: rgba(192, 179, 161, 0.58);
+  background: rgba(192, 179, 161, 0.09);
 }
 
 .ts-f-lb-avatar {
@@ -84,474 +134,85 @@ footer.ts-footer-lab .ts-f-epigraph {
   flex: none;
 }
 
-.ts-f-lb-label {
-  color: var(--muted);
-  font-size: 0.77rem;
-}
-
-.ts-f-lb-label strong {
+.ts-f-lb-handle {
   color: var(--text);
   font-weight: 600;
+  font-size: 0.77rem;
 }
 
 .ts-f-lb-arrow {
   color: var(--paper-accent);
-  font-size: 0.82rem;
-  margin-left: 1px;
+  font-size: 0.8rem;
 }
 
-.ts-f-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 15px;
-  border-radius: 999px;
-  border: 1px solid rgba(244, 240, 232, 0.15);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text);
-  font: 500 0.78rem/1 var(--body);
-  letter-spacing: 0.02em;
-  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
-}
+/* --------------------------------------------------------------------------
+   2. FRAME OF THE DAY ("A moment from the archive.") TYPOGRAPHY STYLES
+   Keeps exact placement — upgrades typography to match the editorial footer
+   -------------------------------------------------------------------------- */
 
-.ts-f-action-btn:hover,
-.ts-f-action-btn:focus-visible {
-  border-color: var(--paper-accent);
-  background: rgba(192, 179, 161, 0.1);
-  color: var(--text);
-}
-
-.ts-f-action-btn svg {
-  color: var(--paper-accent);
-  flex: none;
-}
-
-.ts-f-floor {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 24px;
-  padding: 18px 0 26px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.ts-f-note {
+/* Style A (Default): Editorial Italic Serif Pair */
+body[data-fotd-style="italic-pair"] .daily-frame-entry .screening-entry-copy h2,
+.fotd-demo[data-fotd-style="italic-pair"] h2 {
   margin: 0;
-  color: rgba(172, 183, 194, 0.76);
-  font: 400 0.74rem/1.45 var(--body);
-  letter-spacing: 0.015em;
-}
-
-.ts-f-floor-right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.ts-f-back-top {
-  display: inline-grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(244, 240, 232, 0.16);
-  color: var(--muted);
-  font-size: 0.92rem;
-  flex: none;
-}
-
-.ts-f-back-top:hover,
-.ts-f-back-top:focus-visible {
-  color: var(--paper-accent);
-  border-color: var(--paper-accent);
-  transform: translateY(-2px);
-}
-
-/* --------------------------------------------------------------------------
-   01 — HOUSE LIGHTS (Quiet Cinematic Epigraph)
-   -------------------------------------------------------------------------- */
-.ts-f-v1 {
-  background:
-    radial-gradient(62% 110% at 50% 0%, rgba(198, 170, 146, 0.065) 0%, transparent 72%),
-    var(--deep);
-}
-
-.ts-f-v1-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 22px;
-  padding: clamp(54px, 7.2vw, 92px) 0 clamp(42px, 5.5vw, 68px);
-}
-
-.ts-f-v1-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--paper-accent);
-  font: 600 0.66rem/1 var(--body);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
-
-.ts-f-v1-mark::before,
-.ts-f-v1-mark::after {
-  content: '';
-  width: 28px;
-  height: 1px;
-  background: rgba(192, 179, 161, 0.35);
-}
-
-.ts-f-v1-stage .ts-f-epigraph {
-  font-size: clamp(2rem, 3.8vw, 3.25rem);
-  max-width: 19ch;
-}
-
-.ts-f-v1-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 22px;
-  padding-top: 2px;
-}
-
-.ts-f-v1-links a {
-  color: var(--muted);
-  font: 500 0.72rem/1.2 var(--body);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.ts-f-v1-links a:hover {
+  max-width: 18ch;
   color: var(--text);
+  font: italic 400 clamp(2.15rem, 3.35vw, 3.15rem)/1.03 var(--serif);
+  letter-spacing: 0.005em;
+  text-wrap: balance;
 }
 
-/* --------------------------------------------------------------------------
-   02 — EDITORIAL COLOPHON (Criterion / MUBI Quiet Index)
-   -------------------------------------------------------------------------- */
-.ts-f-v2-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: start;
-  padding: clamp(48px, 6vw, 78px) 0 clamp(36px, 4.5vw, 54px);
+body[data-fotd-style="italic-pair"] .daily-frame-entry .screening-entry-copy > p,
+.fotd-demo[data-fotd-style="italic-pair"] > p {
+  margin: 12px 0 0;
+  max-width: 30ch;
+  color: rgba(192, 179, 161, 0.88);
+  font: italic 400 clamp(1.2rem, 1.65vw, 1.55rem)/1.22 var(--serif);
+  letter-spacing: 0.008em;
 }
 
-.ts-f-v2-lead {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.ts-f-v2-cols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px clamp(24px, 4vw, 52px);
-  padding-top: 4px;
-}
-
-.ts-f-col h3 {
-  margin: 0 0 14px;
-  color: var(--paper-accent);
-  font: 600 0.67rem/1.2 var(--body);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.ts-f-col ul {
-  list-style: none;
+/* Style B: Editorial Kicker + Hero Italic Serif Quote */
+body[data-fotd-style="kicker-quote"] .daily-frame-entry .screening-entry-copy h2,
+.fotd-demo[data-fotd-style="kicker-quote"] h2 {
   margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-
-.ts-f-col a,
-.ts-f-col button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 0;
-  padding: 0;
-  background: none;
-  color: var(--muted);
-  font: 400 0.86rem/1.3 var(--body);
-  text-align: left;
-  transition: color 0.16s ease, transform 0.16s ease;
-}
-
-.ts-f-col a:hover,
-.ts-f-col button:hover {
-  color: var(--text);
-  transform: translateX(2px);
-}
-
-.ts-f-col .ts-f-inline-accent {
+  max-width: none;
   color: var(--paper-accent);
-  font-size: 0.82rem;
-}
-
-/* --------------------------------------------------------------------------
-   03 — END-CREDIT MASTHEAD (A24 / Print Monograph)
-   -------------------------------------------------------------------------- */
-.ts-f-v3-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) auto auto;
-  align-items: center;
-  gap: 20px clamp(20px, 3.5vw, 44px);
-  padding: clamp(36px, 4.8vw, 54px) 0 clamp(26px, 3.2vw, 38px);
-}
-
-.ts-f-v3-top .ts-f-epigraph {
-  font-size: clamp(1.5rem, 2.3vw, 2.05rem);
-}
-
-.ts-f-v3-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-}
-
-.ts-f-v3-nav a {
-  color: var(--muted);
-  font: 600 0.72rem/1 var(--body);
-  letter-spacing: 0.12em;
+  font: 600 0.72rem/1.3 var(--body);
+  letter-spacing: 0.17em;
   text-transform: uppercase;
 }
 
-.ts-f-v3-nav a:hover {
+body[data-fotd-style="kicker-quote"] .daily-frame-entry .screening-entry-copy > p,
+.fotd-demo[data-fotd-style="kicker-quote"] > p {
+  margin: 12px 0 0;
+  max-width: 18ch;
   color: var(--text);
+  font: italic 400 clamp(2.05rem, 3.2vw, 2.95rem)/1.05 var(--serif);
+  letter-spacing: 0.005em;
+  text-wrap: balance;
 }
 
-.ts-f-v3-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  justify-self: end;
-}
-
-.ts-f-v3-masthead-wrap {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: clamp(18px, 2.8vw, 34px) 0 18px;
-}
-
-.ts-f-v3-credit-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 18px;
-  margin-bottom: clamp(10px, 1.6vw, 18px);
-  color: rgba(172, 183, 194, 0.65);
-  font: 600 0.66rem/1.3 var(--body);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.ts-f-v3-wordmark {
+/* Style C: Roman Editorial Serif Title + Large Italic Subtitle */
+body[data-fotd-style="roman-italic"] .daily-frame-entry .screening-entry-copy h2,
+.fotd-demo[data-fotd-style="roman-italic"] h2 {
   margin: 0;
-  font: 800 clamp(3.15rem, 11.1vw, 10.6rem)/0.82 var(--display);
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  text-align: center;
-  user-select: none;
-  background: linear-gradient(180deg, rgba(244, 240, 232, 0.22) 0%, rgba(244, 240, 232, 0.045) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-bottom: 4px;
-}
-
-/* --------------------------------------------------------------------------
-   04 — LIVING COLOPHON (Archive Stamp + Random Dossier)
-   -------------------------------------------------------------------------- */
-.ts-f-v4-spread {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 28px clamp(24px, 4vw, 56px);
-  padding: clamp(46px, 5.8vw, 72px) 0 clamp(32px, 4vw, 48px);
-}
-
-.ts-f-v4-left {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.ts-f-stamp {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 0;
-  color: var(--muted);
-  font: 600 0.69rem/1.2 var(--body);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.ts-f-stamp span {
-  display: inline-flex;
-  align-items: center;
-}
-
-.ts-f-stamp span + span::before {
-  content: '';
-  display: inline-block;
-  width: 1px;
-  height: 10px;
-  margin-inline: 12px;
-  background: rgba(192, 179, 161, 0.34);
-}
-
-.ts-f-stamp strong {
-  color: var(--paper-accent);
-  font-weight: 700;
-  margin-right: 4px;
-}
-
-.ts-f-v4-right {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-.ts-f-v4-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 20px;
-}
-
-.ts-f-v4-links a {
-  color: var(--muted);
-  font: 500 0.74rem/1.2 var(--body);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.ts-f-v4-links a:hover {
+  max-width: 18ch;
   color: var(--text);
+  font: 400 clamp(2.15rem, 3.2vw, 3rem)/1.02 var(--serif);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+body[data-fotd-style="roman-italic"] .daily-frame-entry .screening-entry-copy > p,
+.fotd-demo[data-fotd-style="roman-italic"] > p {
+  margin: 12px 0 0;
+  max-width: 28ch;
+  color: rgba(244, 240, 232, 0.76);
+  font: italic 400 clamp(1.3rem, 1.8vw, 1.68rem)/1.2 var(--serif);
+  letter-spacing: 0.005em;
 }
 
 /* --------------------------------------------------------------------------
-   05 — HYBRID RECOMMENDED (Editorial Colophon + Living Stamp + Quiet Sign-Off)
-   -------------------------------------------------------------------------- */
-.ts-f-v5 {
-  background:
-    radial-gradient(55% 85% at 15% 0%, rgba(198, 170, 146, 0.055) 0%, transparent 72%),
-    var(--deep);
-}
-
-.ts-f-v5-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: start;
-  padding: clamp(50px, 6.2vw, 80px) 0 clamp(34px, 4.4vw, 52px);
-}
-
-.ts-f-v5-lead {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.ts-f-v5-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
-  margin-top: 6px;
-}
-
-.ts-f-v5-ghost-band {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 18px 0 24px;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 14px 24px;
-}
-
-.ts-f-v5-ghost-mark {
-  font: 800 clamp(1.35rem, 2.2vw, 1.95rem)/0.95 var(--display);
-  letter-spacing: 0.04em;
-  color: rgba(244, 240, 232, 0.88);
-}
-
-.ts-f-v5-ghost-mark:hover {
-  color: var(--paper-accent);
-}
-
-.ts-f-v5-subline {
-  margin: 0;
-  color: rgba(172, 183, 194, 0.7);
-  font: 400 0.74rem/1.4 var(--body);
-  text-align: center;
-}
-
-/* --------------------------------------------------------------------------
-   COMPACT INNER-PAGE FOOTER PREVIEW (For awards / snubs / screening-room)
-   -------------------------------------------------------------------------- */
-.ts-f-compact {
-  background: var(--deep);
-  border-top: 1px solid rgba(255, 255, 255, 0.085);
-}
-
-.ts-f-compact-bar {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 16px clamp(16px, 3vw, 36px);
-  padding: 24px 0;
-}
-
-.ts-f-compact-mid {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-}
-
-.ts-f-compact-quote {
-  color: rgba(244, 240, 232, 0.8);
-  font: italic 400 1.15rem/1.1 var(--serif);
-}
-
-.ts-f-compact-meta {
-  color: var(--muted);
-  font: 400 0.75rem/1.35 var(--body);
-}
-
-.ts-f-compact-right {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.ts-f-compact-credit {
-  color: var(--muted);
-  font: 700 0.63rem/1 var(--body);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.ts-f-compact-credit:hover {
-  color: var(--text);
-}
-
-/* --------------------------------------------------------------------------
-   HIDE DUPLICATE FOTD SUBTITLE WHEN TESTING NEW FOOTERS
-   -------------------------------------------------------------------------- */
-body[data-fotd-subtitle="hidden"] .daily-frame-entry .screening-entry-copy p {
-  display: none;
-}
-
-/* --------------------------------------------------------------------------
-   FLOATING PREVIEW LAB SWITCHER (Staging Preview Only)
+   3. FLOATING PREVIEW LAB SWITCHER (Staging Preview Only)
    -------------------------------------------------------------------------- */
 body.has-footer-lab-bar {
   padding-bottom: 72px;
@@ -570,9 +231,9 @@ body.has-footer-lab-bar {
   padding: 6px 8px;
   border-radius: 999px;
   border: 1px solid rgba(192, 179, 161, 0.32);
-  background: rgba(16, 17, 20, 0.92);
+  background: rgba(16, 17, 20, 0.94);
   backdrop-filter: blur(16px);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.58);
   font-family: var(--body);
 }
 
@@ -601,10 +262,10 @@ body.has-footer-lab-bar {
 
 .ts-flab-badge {
   color: var(--paper-accent);
-  font: 700 0.64rem/1 var(--body);
+  font: 700 0.62rem/1 var(--body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  padding: 0 8px 0 6px;
+  padding: 0 6px;
   white-space: nowrap;
 }
 
@@ -613,8 +274,8 @@ body.has-footer-lab-bar {
   background: transparent;
   color: var(--muted);
   border-radius: 999px;
-  padding: 7px 11px;
-  font: 600 0.72rem/1 var(--body);
+  padding: 7px 10px;
+  font: 600 0.71rem/1 var(--body);
   white-space: nowrap;
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
@@ -641,11 +302,11 @@ body.has-footer-lab-bar {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 7px 11px;
+  padding: 7px 10px;
   border-radius: 999px;
   border: 1px solid rgba(244, 240, 232, 0.15);
   color: var(--text);
-  font: 600 0.71rem/1 var(--body);
+  font: 600 0.7rem/1 var(--body);
   white-space: nowrap;
 }
 
@@ -671,17 +332,18 @@ body.has-footer-lab-bar {
 }
 
 /* --------------------------------------------------------------------------
-   DEDICATED COMPARISON SHOWROOM PAGE (footer-preview.html)
+   4. COMPARISON SHOWROOM PAGE (footer-preview.html)
    -------------------------------------------------------------------------- */
 .flab-showroom {
   background: var(--ink);
   color: var(--text);
+  padding-bottom: 72px;
 }
 
 .flab-hero {
   width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
-  padding: clamp(34px, 5vw, 60px) 0 clamp(24px, 3vw, 36px);
+  padding: clamp(32px, 4.5vw, 54px) 0 clamp(22px, 2.8vw, 32px);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -690,81 +352,136 @@ body.has-footer-lab-bar {
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 }
 
+.flab-eyebrow {
+  margin: 0;
+  color: var(--paper-accent);
+  font: 600 0.68rem/1.3 var(--body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
 .flab-hero h1 {
   margin: 8px 0 6px;
-  font: 700 clamp(2rem, 4.2vw, 3.4rem)/0.94 var(--display);
+  font: 700 clamp(2rem, 4vw, 3.2rem)/0.94 var(--display);
   letter-spacing: 0.01em;
 }
 
 .flab-hero p.flab-sub {
   color: var(--muted);
-  font: 400 0.92rem/1.5 var(--body);
-  max-width: 58ch;
+  font: 400 0.9rem/1.5 var(--body);
+  max-width: 60ch;
 }
 
-.flab-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.flab-specimen {
-  padding-top: clamp(34px, 4.5vw, 56px);
-}
-
-.flab-specimen-head {
+.flab-section-bar {
   width: calc(100% - 2 * var(--gutter));
-  margin: 0 auto 14px;
+  margin: clamp(34px, 4.5vw, 52px) auto 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px 20px;
+  gap: 8px 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.flab-section-bar h2 {
+  margin: 0;
+  font: 700 1.4rem/1 var(--display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.flab-section-bar span {
+  color: var(--muted);
+  font: 400 0.82rem/1.3 var(--body);
+}
+
+/* FOTD Typography Comparison Grid */
+.fotd-compare-grid {
+  width: calc(100% - 2 * var(--gutter));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fotd-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 24px 24px 20px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: var(--deep);
+}
+
+.fotd-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.fotd-card-label {
+  color: var(--paper-accent);
+  font: 600 0.67rem/1.2 var(--body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fotd-card-desc {
+  color: var(--muted);
+  font: 400 0.77rem/1.4 var(--body);
+  margin-top: 4px;
+}
+
+.flab-specimen {
+  padding-top: 22px;
+}
+
+.flab-specimen-head {
+  width: calc(100% - 2 * var(--gutter));
+  margin: 0 auto 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
 }
 
 .flab-specimen-title {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px 14px;
+  gap: 8px 12px;
 }
 
 .flab-specimen-num {
   color: var(--paper-accent);
-  font: 700 0.72rem/1 var(--body);
-  letter-spacing: 0.16em;
+  font: 700 0.7rem/1 var(--body);
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
-.flab-specimen-head h2 {
-  margin: 0;
-  font: 700 1.45rem/1 var(--display);
-  letter-spacing: 0.02em;
+.flab-specimen-name {
+  color: var(--text);
+  font: 600 0.88rem/1.2 var(--body);
 }
 
 .flab-specimen-tag {
   color: var(--muted);
-  font: 400 0.82rem/1.3 var(--body);
-}
-
-.flab-specimen-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(192, 179, 161, 0.4);
-  background: rgba(192, 179, 161, 0.1);
-  color: var(--paper-accent);
-  font: 600 0.66rem/1.2 var(--body);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font: 400 0.78rem/1.3 var(--body);
 }
 
 .flab-specimen-link {
   color: var(--paper-accent);
-  font: 600 0.72rem/1 var(--body);
+  font: 600 0.7rem/1 var(--body);
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .flab-specimen-link:hover {
@@ -775,80 +492,46 @@ body.has-footer-lab-bar {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Original footer preview frame */
-.ts-f-original {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px clamp(14px, 3vw, 35px);
-  padding: 27px var(--gutter);
-  background: var(--deep);
-}
-
-.ts-f-original p {
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.ts-f-original p a {
-  color: var(--text);
-}
-
 /* --------------------------------------------------------------------------
    RESPONSIVE
    -------------------------------------------------------------------------- */
-@media (max-width: 900px) {
-  .ts-f-v2-grid,
-  .ts-f-v5-grid,
-  .ts-f-v3-top,
-  .ts-f-v4-spread {
+@media (max-width: 960px) {
+  .fotd-compare-grid {
     grid-template-columns: 1fr;
   }
 
-  .ts-f-v3-actions,
-  .ts-f-v4-right {
-    justify-self: start;
+  .ts-slim-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-block: 22px;
+  }
+
+  .ts-slim-actions {
     justify-content: flex-start;
-  }
-
-  .ts-f-v5-ghost-band {
-    grid-template-columns: 1fr auto;
-  }
-
-  footer.ts-footer-lab .ts-f-v5-subline {
-    grid-column: 1 / -1;
-    order: 3;
-    text-align: left;
-  }
-
-  .ts-f-compact-bar {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .ts-f-compact-right {
-    justify-content: space-between;
   }
 }
 
 @media (max-width: 600px) {
-  .ts-f-v2-cols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 20px;
+  footer.ts-footer-slim .ts-slim-quote {
+    font-size: 1.38rem;
   }
 
-  footer.ts-footer-lab .ts-f-v3-wordmark {
-    font-size: clamp(2.2rem, 11.4vw, 3.6rem);
+  .ts-slim-actions {
+    gap: 8px;
   }
 
-  .ts-f-floor {
-    padding: 16px 0 22px;
-    gap: 12px 16px;
+  .ts-f-action-btn {
+    height: 34px;
+    padding: 0 11px;
+    gap: 6px;
+    font-size: 0.73rem;
   }
 
-  footer.ts-footer-lab .ts-f-floor .ts-f-note {
-    order: 3;
-    flex-basis: 100%;
+  .ts-f-lb-pill {
+    height: 34px;
+    padding: 0 10px 0 5px;
+    gap: 7px;
   }
 
   .ts-flab-badge {
